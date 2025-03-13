@@ -5,6 +5,13 @@ import { RouterProvider } from "react-router/dom";
 
 import { paths } from "@/config/paths";
 
+// the root directly imported
+import {
+  default as AppRoot,
+  ErrorBoundary as AppRootErrorBoundary,
+} from "./routes/app/root";
+import { ProtectedRoute } from "@/components/shared/protected-route";
+
 const convert = () => (m: any) => {
   const { clientLoader, clientAction, default: Component, ...rest } = m;
 
@@ -33,6 +40,25 @@ const createAppRouter = () =>
     {
       path: "*",
       lazy: () => import("./routes/not-found").then(convert()),
+    },
+    {
+      path: paths.app.root.path,
+      element: (
+        <ProtectedRoute>
+          <AppRoot />
+        </ProtectedRoute>
+      ),
+      ErrorBoundary: AppRootErrorBoundary,
+      children: [
+        {
+          path: paths.app.dashboard.path,
+          lazy: () => import("./routes/app/dashboard").then(convert()),
+        },
+        {
+          path: paths.app.assets.path,
+          lazy: () => import("./routes/app/assets").then(convert()),
+        },
+      ],
     },
   ]);
 

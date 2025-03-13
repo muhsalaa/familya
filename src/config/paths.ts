@@ -20,4 +20,18 @@ export const paths = {
         }`,
     },
   },
+  app: {
+    root: {
+      path: "/app",
+      getHref: () => "/app",
+    },
+    dashboard: {
+      path: "",
+      getHref: () => "/app",
+    },
+    assets: {
+      path: "assets",
+      getHref: () => "/app/assets",
+    },
+  },
 } as const;
