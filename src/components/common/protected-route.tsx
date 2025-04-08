@@ -1,12 +1,13 @@
 import { paths } from "@/config/paths";
-import { useUser } from "@/lib/auth";
+import { useSession } from "@/lib/auth";
+
 import { Navigate, useLocation } from "react-router";
 
 export const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
-  const user = useUser();
+  const session = useSession();
   const location = useLocation();
 
-  if (!user.data) {
+  if (!session.data) {
     return (
       <Navigate to={paths.auth.login.getHref(location.pathname)} replace />
     );

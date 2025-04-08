@@ -3,8 +3,11 @@ export const paths = {
     path: "/",
     getHref: () => "/",
   },
-
   auth: {
+    root: {
+      path: "/auth",
+      getHref: () => "/auth",
+    },
     register: {
       path: "/auth/register",
       getHref: (redirectTo?: string | null | undefined) =>
@@ -18,6 +21,10 @@ export const paths = {
         `/auth/login${
           redirectTo ? `?redirectTo=${encodeURIComponent(redirectTo)}` : ""
         }`,
+    },
+    verify: {
+      path: "/auth/verify",
+      getHref: () => "/auth/verify",
     },
   },
   app: {

@@ -21,29 +21,41 @@ import {
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
-import { RegisterInput, registerInputSchema, useRegister } from "@/lib/auth";
+import { RegisterInput, registerInputSchema, signUp } from "@/lib/auth";
 import { paths } from "@/config/paths";
+import { toast } from "sonner";
 
 export function RegisterForm() {
   const [isLoading, setIsLoading] = React.useState(false);
   const [emailSent, setEmailSent] = React.useState(false);
 
-  const register = useRegister();
   const [searchParams] = useSearchParams();
   const form = useForm<RegisterInput>({
     resolver: zodResolver(registerInputSchema),
     defaultValues: {
       email: "",
-      full_name: "",
+      name: "",
     },
   });
 
   const redirectTo = searchParams.get("redirectTo");
 
-  async function handleSubmit(data: RegisterInput) {
+  async function handleSubmit(input: RegisterInput) {
     setIsLoading(true);
 
-    await register.mutateAsync(data);
+    // empty password for boiler plate because we use magic link instead
+    const { data, error } = await signUp.email({
+      ...input,
+      password: "12345678",
+    });
+
+    if (error) {
+      setIsLoading(false);
+      toast.error(error.message);
+      return;
+    }
+
+    console.log({ data });
 
     setEmailSent(true);
     setIsLoading(false);
@@ -64,8 +76,14 @@ export function RegisterForm() {
           <div className="text-center">
             <p className="font-bold"> Registration successful!</p>
             <p className="text-sm text-muted-foreground">
-              A confirmation link has been sent to your email address. Please
-              check your inbox.
+              You can go back to{" "}
+              <Link
+                to={paths.auth.login.getHref(redirectTo)}
+                className="underline underline-offset-4"
+              >
+                Sign in
+              </Link>{" "}
+              page and submit your email to get the magic link.
             </p>
           </div>
         ) : (
@@ -93,23 +111,19 @@ export function RegisterForm() {
               />
               <FormField
                 control={form.control}
-                name="full_name"
+                name="name"
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Full Name</FormLabel>
                     <FormControl>
-                      <Input
-                        type="full_name"
-                        placeholder="Terrence Arnault"
-                        {...field}
-                      />
+                      <Input placeholder="Terrence Arnault" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
               />
               <Button disabled={isLoading}>
-                {isLoading ? "Loading" : "Create Account"}
+                {isLoading ? "Signing up..." : "Create Account"}
               </Button>
               <div className="text-center text-sm">
                 Already have an account?{" "}

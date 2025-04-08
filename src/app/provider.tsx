@@ -3,12 +3,12 @@ import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import * as React from "react";
 import { ErrorBoundary } from "react-error-boundary";
 
-import { MainErrorFallback } from "@/components/shared/main-error-boundary";
+import { MainErrorFallback } from "@/components/common/main-error-boundary";
 import { Spinner } from "@/components/ui/spinner";
-import { AuthLoader } from "@/lib/auth";
 import { queryConfig } from "@/lib/react-query";
 import { Toaster } from "@/components/ui/sonner";
 import { AlertCircle } from "lucide-react";
+import { AuthLoader } from "@/components/common/auth-loader";
 
 type AppProviderProps = {
   children: React.ReactNode;
@@ -35,18 +35,10 @@ export const AppProvider = ({ children }: AppProviderProps) => {
           {import.meta.env.DEV && <ReactQueryDevtools />}
           <Toaster
             icons={{
-              error: <AlertCircle className="h-5 w-5 mt-2" />,
+              error: <AlertCircle className="h-5 w-5 mt-1" />,
             }}
           />
-          <AuthLoader
-            renderLoading={() => (
-              <div className="flex h-screen w-screen items-center justify-center">
-                <Spinner size="xl" />
-              </div>
-            )}
-          >
-            {children}
-          </AuthLoader>
+          <AuthLoader>{children}</AuthLoader>
         </QueryClientProvider>
       </ErrorBoundary>
     </React.Suspense>

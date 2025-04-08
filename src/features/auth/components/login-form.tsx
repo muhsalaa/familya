@@ -22,22 +22,16 @@ import {
 
 import { Link, useSearchParams } from "react-router";
 import { paths } from "@/config/paths";
-import { LoginInput, loginInputSchema, useLogin } from "@/lib/auth";
-
-type LoginFormProps = {
-  onSuccess: () => void;
-};
+import { LoginInput, loginInputSchema, signIn } from "@/lib/auth";
+import { toast } from "sonner";
 
 const COUNTDOWN_DURATION = 120; // seconds
 
-export function LoginForm({ onSuccess }: LoginFormProps) {
+export function LoginForm() {
   const [isLoading, setIsLoading] = React.useState(false);
   const [emailSent, setEmailSent] = React.useState(false);
   const [countdown, setCountdown] = React.useState(0);
 
-  const login = useLogin({
-    onSuccess,
-  });
   const [searchParams] = useSearchParams();
   const form = useForm<LoginInput>({
     resolver: zodResolver(loginInputSchema),
@@ -48,14 +42,22 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
 
   const redirectTo = searchParams.get("redirectTo");
 
-  async function submitHandler(data: LoginInput) {
+  async function submitHandler(input: LoginInput) {
     setIsLoading(true);
 
-    await login.mutateAsync({
-      email: data.email,
+    const { error } = await signIn.magicLink({
+      email: input.email,
+      callbackURL: redirectTo || paths.app.dashboard.getHref(),
     });
 
+    if (error) {
+      setIsLoading(false);
+      toast.error(error.message);
+      return;
+    }
+
     setEmailSent(true);
+    setIsLoading(false);
     setCountdown(COUNTDOWN_DURATION);
     form.reset();
 
@@ -115,9 +117,9 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
         <CardContent>
           {emailSent ? (
             <div className="text-center">
-              <p className="font-bold">Magic link sent!</p>
+              <p className="font-bold mb-1">Magic link sent!</p>
               <p className="text-sm text-muted-foreground">
-                Check your email for a login link.
+                Check your registered email for a login link.
               </p>
               {countdown > 0 && (
                 <p className="text-sm text-muted-foreground mt-4">
