@@ -1,14 +1,15 @@
-import { z } from "zod";
-import { createAuthClient } from "better-auth/react";
-import { env } from "@/config/env";
-import { magicLinkClient } from "better-auth/client/plugins";
+import { magicLinkClient } from 'better-auth/client/plugins';
+import { createAuthClient } from 'better-auth/react';
+import { z } from 'zod';
+
+import { env } from '@/config/env';
 
 export const loginInputSchema = z.object({
-  email: z.string().min(1, "Required").email("Invalid email"),
+  email: z.string().min(1, 'Required').email('Invalid email'),
 });
 export const registerInputSchema = z.object({
-  email: z.string().min(1, "Required").email("Invalid email"),
-  name: z.string().min(1, "Required"),
+  email: z.string().min(1, 'Required').email('Invalid email'),
+  name: z.string().min(1, 'Required'),
 });
 
 export type LoginInput = z.infer<typeof loginInputSchema>;

@@ -1,15 +1,17 @@
-import * as React from "react";
+import { zodResolver } from '@hookform/resolvers/zod';
+import * as React from 'react';
+import { useForm } from 'react-hook-form';
+import { Link, useSearchParams } from 'react-router';
+import { toast } from 'sonner';
 
-import { Button } from "@/components/ui/button";
+import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Link, useSearchParams } from "react-router";
+} from '@/components/ui/card';
 import {
   Form,
   FormControl,
@@ -17,13 +19,10 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "@/components/ui/form";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-
-import { RegisterInput, registerInputSchema, signUp } from "@/lib/auth";
-import { paths } from "@/config/paths";
-import { toast } from "sonner";
+} from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import { paths } from '@/config/paths';
+import { RegisterInput, registerInputSchema, signUp } from '@/lib/auth';
 
 export function RegisterForm() {
   const [isLoading, setIsLoading] = React.useState(false);
@@ -33,12 +32,12 @@ export function RegisterForm() {
   const form = useForm<RegisterInput>({
     resolver: zodResolver(registerInputSchema),
     defaultValues: {
-      email: "",
-      name: "",
+      email: '',
+      name: '',
     },
   });
 
-  const redirectTo = searchParams.get("redirectTo");
+  const redirectTo = searchParams.get('redirectTo');
 
   async function handleSubmit(input: RegisterInput) {
     setIsLoading(true);
@@ -46,7 +45,7 @@ export function RegisterForm() {
     // empty password for boiler plate because we use magic link instead
     const { data, error } = await signUp.email({
       ...input,
-      password: "12345678",
+      password: '12345678',
     });
 
     if (error) {
@@ -64,8 +63,8 @@ export function RegisterForm() {
   return (
     <Card>
       {!emailSent && (
-        <CardHeader>
-          <CardTitle>Create an account</CardTitle>
+        <CardHeader className="text-center">
+          <CardTitle className="text-xl">Create an account</CardTitle>
           <CardDescription>
             Enter your email below to create your account
           </CardDescription>
@@ -76,13 +75,13 @@ export function RegisterForm() {
           <div className="text-center">
             <p className="font-bold"> Registration successful!</p>
             <p className="text-sm text-muted-foreground">
-              You can go back to{" "}
+              You can go back to{' '}
               <Link
                 to={paths.auth.login.getHref(redirectTo)}
                 className="underline underline-offset-4"
               >
                 Sign in
-              </Link>{" "}
+              </Link>{' '}
               page and submit your email to get the magic link.
             </p>
           </div>
@@ -123,10 +122,10 @@ export function RegisterForm() {
                 )}
               />
               <Button disabled={isLoading}>
-                {isLoading ? "Signing up..." : "Create Account"}
+                {isLoading ? 'Signing up...' : 'Create Account'}
               </Button>
               <div className="text-center text-sm">
-                Already have an account?{" "}
+                Already have an account?{' '}
                 <Link
                   to={paths.auth.login.getHref(redirectTo)}
                   className="underline underline-offset-4"

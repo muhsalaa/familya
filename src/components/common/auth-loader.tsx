@@ -1,6 +1,7 @@
-import { Spinner } from "@/components/ui/spinner";
-import { useSession } from "@/lib/auth";
-import * as React from "react";
+import * as React from 'react';
+
+import { Spinner } from '@/components/ui/spinner';
+import { useSession } from '@/lib/auth';
 
 export const AuthLoader = ({ children }: { children: React.ReactNode }) => {
   const session = useSession();

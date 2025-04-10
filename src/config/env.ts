@@ -1,17 +1,17 @@
-import * as z from "zod";
+import * as z from 'zod';
 
 const createEnv = () => {
   const EnvSchema = z.object({
     API_URL: z.string(),
-    BETTER_AUTH_URL: z.string().optional().default("http://localhost:3000"),
+    BETTER_AUTH_URL: z.string().optional().default('http://localhost:3000'),
   });
 
   const envVars = Object.entries(import.meta.env).reduce<
     Record<string, string>
   >((acc, curr) => {
     const [key, value] = curr;
-    if (key.startsWith("VITE_")) {
-      acc[key.replace("VITE_", "")] = value;
+    if (key.startsWith('VITE_')) {
+      acc[key.replace('VITE_', '')] = value;
     }
     return acc;
   }, {});
@@ -24,8 +24,8 @@ const createEnv = () => {
 The following variables are missing or invalid:
 ${Object.entries(parsedEnv.error.flatten().fieldErrors)
   .map(([k, v]) => `- ${k}: ${v}`)
-  .join("\n")}
-`
+  .join('\n')}
+`,
     );
   }
 

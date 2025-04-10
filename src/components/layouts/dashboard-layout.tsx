@@ -1,5 +1,6 @@
-import { paths } from "@/config/paths";
-import { Link } from "react-router";
+import { Link } from 'react-router';
+
+import { paths } from '@/config/paths';
 
 export function DashboardLayout({ children }: { children: React.ReactNode }) {
   return (

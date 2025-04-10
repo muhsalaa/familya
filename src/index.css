@@ -117,8 +117,19 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .font-jomhur {
+    font-family: "Jomhuria", serif;
+    font-weight: 400;
+    font-style: normal;
   }
 }

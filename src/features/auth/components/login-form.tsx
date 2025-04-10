@@ -1,16 +1,16 @@
-import * as React from "react";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
+/* eslint-disable import/order */
+import { zodResolver } from '@hookform/resolvers/zod';
+import * as React from 'react';
+import { useForm } from 'react-hook-form';
 
-import { Button } from "@/components/ui/button";
+import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
+} from '@/components/ui/card';
 import {
   Form,
   FormControl,
@@ -18,12 +18,13 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "@/components/ui/form";
+} from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
 
-import { Link, useSearchParams } from "react-router";
-import { paths } from "@/config/paths";
-import { LoginInput, loginInputSchema, signIn } from "@/lib/auth";
-import { toast } from "sonner";
+import { Link, useSearchParams } from 'react-router';
+import { paths } from '@/config/paths';
+import { LoginInput, loginInputSchema, signIn } from '@/lib/auth';
+import { toast } from 'sonner';
 
 const COUNTDOWN_DURATION = 120; // seconds
 
@@ -36,11 +37,11 @@ export function LoginForm() {
   const form = useForm<LoginInput>({
     resolver: zodResolver(loginInputSchema),
     defaultValues: {
-      email: "",
+      email: '',
     },
   });
 
-  const redirectTo = searchParams.get("redirectTo");
+  const redirectTo = searchParams.get('redirectTo');
 
   async function submitHandler(input: LoginInput) {
     setIsLoading(true);
@@ -63,17 +64,17 @@ export function LoginForm() {
 
     // Store the end time in localStorage
     const endTime = Date.now() + COUNTDOWN_DURATION * 1000;
-    localStorage.setItem("magicLinkCountdownEnd", endTime.toString());
+    localStorage.setItem('magicLinkCountdownEnd', endTime.toString());
   }
 
   const formatTime = (seconds: number): string => {
     const mins = Math.floor(seconds / 60);
     const secs = seconds % 60;
-    return `${mins}:${secs.toString().padStart(2, "0")}`;
+    return `${mins}:${secs.toString().padStart(2, '0')}`;
   };
 
   React.useEffect(() => {
-    const storedEndTime = localStorage.getItem("magicLinkCountdownEnd");
+    const storedEndTime = localStorage.getItem('magicLinkCountdownEnd');
     if (storedEndTime) {
       const endTime = parseInt(storedEndTime, 10);
       const now = Date.now();
@@ -81,7 +82,7 @@ export function LoginForm() {
         setEmailSent(true);
         setCountdown(Math.floor((endTime - now) / 1000));
       } else {
-        localStorage.removeItem("magicLinkCountdownEnd");
+        localStorage.removeItem('magicLinkCountdownEnd');
       }
     }
   }, []);
@@ -92,7 +93,7 @@ export function LoginForm() {
       timer = window.setInterval(() => {
         setCountdown((prev) => {
           if (prev <= 1) {
-            localStorage.removeItem("magicLinkCountdownEnd");
+            localStorage.removeItem('magicLinkCountdownEnd');
             setEmailSent(false);
             return 0;
           }
@@ -147,10 +148,10 @@ export function LoginForm() {
                   )}
                 />
                 <Button type="submit" className="w-full" disabled={isLoading}>
-                  {isLoading ? "Sending..." : "Send Magic Link"}
+                  {isLoading ? 'Sending...' : 'Send Magic Link'}
                 </Button>
                 <div className="text-center text-sm">
-                  Don&apos;t have an account?{" "}
+                  Don&apos;t have an account?{' '}
                   <Link
                     to={paths.auth.register.getHref(redirectTo)}
                     className="underline underline-offset-4"

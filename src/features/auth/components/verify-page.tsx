@@ -1,18 +1,18 @@
-import * as React from "react";
+import * as React from 'react';
+import { Link, Navigate, useSearchParams } from 'react-router';
 
-import { Spinner } from "@/components/ui/spinner";
-import { paths } from "@/config/paths";
-import { Link, Navigate, useSearchParams } from "react-router";
-import { useSession, verifyToken } from "@/lib/auth";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent } from '@/components/ui/card';
+import { Spinner } from '@/components/ui/spinner';
+import { paths } from '@/config/paths';
+import { useSession, verifyToken } from '@/lib/auth';
 
 export function VerifyPage() {
   const [searchParams] = useSearchParams();
   const [error, setError] = React.useState(false);
   const session = useSession();
 
-  const token = searchParams.get("token");
-  const callbackURL = searchParams.get("callbackURL");
+  const token = searchParams.get('token');
+  const callbackURL = searchParams.get('callbackURL');
 
   React.useEffect(() => {
     const handleTokenVerification = async (token: string) => {
@@ -39,13 +39,13 @@ export function VerifyPage() {
           <CardContent>
             <p className="font-bold mb-1">Authentication Failed</p>
             <p className="text-sm text-muted-foreground">
-              Token is Invalid or Expired. Request a new one at{" "}
+              Token is Invalid or Expired. Request a new one at{' '}
               <Link
                 to={paths.auth.login.getHref()}
                 className="text-primary underline"
               >
                 Sign In
-              </Link>{" "}
+              </Link>{' '}
               page.
             </p>
           </CardContent>

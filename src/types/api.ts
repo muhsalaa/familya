@@ -10,7 +10,7 @@ export type Entity<T> = {
 export type User = Entity<{
   full_name: string;
   email: string;
-  role: "ADMIN" | "USER";
+  role: 'ADMIN' | 'USER';
 }>;
 
 export type AuthResponse = {

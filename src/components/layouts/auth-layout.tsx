@@ -1,8 +1,8 @@
-import { GalleryVerticalEnd } from "lucide-react";
-import { useSession } from "@/lib/auth";
-import { Navigate } from "react-router";
+import { Navigate } from 'react-router';
 
-import { paths } from "@/config/paths";
+import FamilyaIcon from '@/assets/images/logo-familya.svg?react';
+import { paths } from '@/config/paths';
+import { useSession } from '@/lib/auth';
 
 export function AuthLayout({ children }: { children: React.ReactNode }) {
   const session = useSession();
@@ -12,15 +12,26 @@ export function AuthLayout({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="flex min-h-svh flex-col items-center justify-center gap-6 bg-muted p-6 md:p-10">
-      <div className="flex w-full max-w-sm flex-col gap-6">
-        <a href="#" className="flex items-center gap-2 self-center font-medium">
-          <div className="flex h-6 w-6 items-center justify-center rounded-md bg-primary text-primary-foreground">
-            <GalleryVerticalEnd className="size-4" />
+    <div className="grid min-h-svh lg:grid-cols-2">
+      <div className="flex flex-col gap-4 p-6 md:p-10">
+        <div className="flex justify-center gap-2 md:justify-start">
+          <div className="flex items-center gap-2 self-center">
+            <div className="flex h-10 w-10 items-center justify-center">
+              <FamilyaIcon />
+            </div>
+            <p className="font-jomhur text-6xl leading-none -mb-3.5">familya</p>
           </div>
-          Acme Inc.
-        </a>
-        {children}
+        </div>
+        <div className="flex flex-1 items-center justify-center">
+          <div className="w-full max-w-sm">{children}</div>
+        </div>
+      </div>
+      <div className="relative hidden bg-muted lg:block">
+        <img
+          src="/auth-hero.jpg"
+          alt="Image"
+          className="absolute inset-0 h-full w-full object-cover grayscale"
+        />
       </div>
     </div>
   );

@@ -1,7 +1,7 @@
-import { paths } from "@/config/paths";
-import { useSession } from "@/lib/auth";
+import { Navigate, useLocation } from 'react-router';
 
-import { Navigate, useLocation } from "react-router";
+import { paths } from '@/config/paths';
+import { useSession } from '@/lib/auth';
 
 export const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
   const session = useSession();
