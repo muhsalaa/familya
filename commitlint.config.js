@@ -15,7 +15,6 @@ export default {
         'test',
         'perf',
         'revert',
-        'vercel',
       ],
     ],
   },

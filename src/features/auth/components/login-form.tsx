@@ -1,7 +1,8 @@
-/* eslint-disable import/order */
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as React from 'react';
 import { useForm } from 'react-hook-form';
+import { Link, useSearchParams } from 'react-router';
+import { toast } from 'sonner';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -20,11 +21,8 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
-
-import { Link, useSearchParams } from 'react-router';
 import { paths } from '@/config/paths';
 import { LoginInput, loginInputSchema, signIn } from '@/lib/auth';
-import { toast } from 'sonner';
 
 const COUNTDOWN_DURATION = 120; // seconds
 

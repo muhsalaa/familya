@@ -1,6 +1,6 @@
 import { Outlet } from 'react-router';
 
-import { DashboardLayout } from '@/components/layouts/dashboard-layout';
+import { DashboardLayout } from '@/components/layouts/dashboard/dashboard-layout';
 
 export const ErrorBoundary = () => {
   return <div>Something went wrong!</div>;

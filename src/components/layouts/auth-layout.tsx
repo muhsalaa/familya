@@ -8,7 +8,7 @@ export function AuthLayout({ children }: { children: React.ReactNode }) {
   const session = useSession();
 
   if (session.data) {
-    return <Navigate to={paths.app.root.getHref()} replace />;
+    return <Navigate to={paths.app.dashboard.getHref()} replace />;
   }
 
   return (

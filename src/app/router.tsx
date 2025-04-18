@@ -1,12 +1,12 @@
-import { createBrowserRouter } from 'react-router';
+import { createBrowserRouter, Navigate } from 'react-router';
 import { RouterProvider } from 'react-router/dom';
 
-// the root directly imported
 import {
   default as AppRoot,
   ErrorBoundary as AppRootErrorBoundary,
 } from './routes/app/root';
 
+import FamilyRoot from '@/app/routes/app/family/root';
 import { ProtectedRoute } from '@/components/common/protected-route';
 import { paths } from '@/config/paths';
 
@@ -25,7 +25,7 @@ const createAppRouter = () =>
   createBrowserRouter([
     {
       path: paths.home.path,
-      lazy: () => import('./routes/landing').then(convert()),
+      Component: () => <Navigate to={paths.auth.login.path} replace />,
     },
     {
       path: paths.auth.register.path,
@@ -53,8 +53,28 @@ const createAppRouter = () =>
           lazy: () => import('./routes/app/dashboard').then(convert()),
         },
         {
-          path: paths.app.assets.path,
-          lazy: () => import('./routes/app/assets').then(convert()),
+          path: paths.app.archive.path,
+          lazy: () => import('./routes/app/archive').then(convert()),
+        },
+        {
+          path: paths.app.family.root.path,
+          element: <FamilyRoot />,
+          children: [
+            {
+              index: true,
+              Component: () => (
+                <Navigate to={paths.app.family.profile.path} replace />
+              ),
+            },
+            {
+              path: paths.app.family.profile.path,
+              lazy: () => import('./routes/app/family/profile').then(convert()),
+            },
+            {
+              path: paths.app.family.member.path,
+              lazy: () => import('./routes/app/family/member').then(convert()),
+            },
+          ],
         },
       ],
     },
