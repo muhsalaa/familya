@@ -29,7 +29,7 @@ export function AuthLayout({ children }: { children: React.ReactNode }) {
       <div className="relative hidden bg-muted lg:block">
         <img
           src="/auth-hero.jpg"
-          alt="Image"
+          alt="hero of auth page"
           className="absolute inset-0 h-full w-full object-cover grayscale"
         />
       </div>

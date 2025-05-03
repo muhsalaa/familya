@@ -1,14 +1,14 @@
 import { createBrowserRouter, Navigate } from 'react-router';
 import { RouterProvider } from 'react-router/dom';
 
+import FamilyRoot from '@/app/routes/app/family/root';
+import { ProtectedRoute } from '@/components/common/protected-route';
+import { paths } from '@/config/paths';
+
 import {
   default as AppRoot,
   ErrorBoundary as AppRootErrorBoundary,
 } from './routes/app/root';
-
-import FamilyRoot from '@/app/routes/app/family/root';
-import { ProtectedRoute } from '@/components/common/protected-route';
-import { paths } from '@/config/paths';
 
 const convert = () => (m: any) => {
   const { clientLoader, clientAction, default: Component, ...rest } = m;

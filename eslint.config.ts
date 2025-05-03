@@ -28,7 +28,7 @@ const ignoresConfig = [
     name: 'custom/eslint/ignores',
     // the ignores option needs to be in a separate configuration object
     // replaces the .eslintignore file
-    ignores: ['.vscode/', 'public/', 'dist'],
+    ignores: ['.vscode/', 'public/', 'dist', '**/*.svg', '**/*.css'],
   },
 ] as FlatConfig.Config[];
 

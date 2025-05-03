@@ -122,7 +122,8 @@ export function LoginForm() {
               </p>
               {countdown > 0 && (
                 <p className="text-sm text-muted-foreground mt-4">
-                  Didn't receive your email? Resend in {formatTime(countdown)}
+                  Didn&apos;t receive your email? Resend in{' '}
+                  {formatTime(countdown)}
                 </p>
               )}
             </div>

@@ -1,8 +1,6 @@
 import React from 'react';
 import { useLocation, Link } from 'react-router';
 
-import { AppSidebar } from './app-sidebar';
-
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -18,6 +16,8 @@ import {
   SidebarTrigger,
 } from '@/components/ui/sidebar';
 import { breadcrumbList } from '@/config/paths';
+
+import { AppSidebar } from './app-sidebar';
 
 interface BreadcrumbItem {
   label: string;
