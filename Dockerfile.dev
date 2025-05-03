@@ -1,0 +1,22 @@
+# use the official Bun image
+# see all versions at https://hub.docker.com/r/oven/bun/tags
+FROM oven/bun:1
+WORKDIR /app
+
+# Install Python and build dependencies (for better sqlite3)
+RUN apt-get update && apt-get install -y \
+    python3 \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+# copy package files
+COPY package.json bun.lock ./
+
+# install dependencies
+RUN bun install
+
+# copy source code
+COPY . .
+
+# start the app
+CMD ["bun", "run", "dev"]

@@ -1,0 +1,20 @@
+import { User } from "@/entity/user";
+import { db } from "@/lib/db";
+import { user } from "@/lib/db/schema";
+import { eq } from "drizzle-orm";
+
+export const updateUserData = async (
+  userId: string,
+  userData: Partial<User>
+) => {
+  await db.update(user).set(userData).where(eq(user.id, userId));
+};
+
+export const getUserWithFamilyData = async (userId: string) => {
+  return db.query.user.findFirst({
+    where: eq(user.id, userId),
+    with: {
+      family: true,
+    },
+  });
+};
