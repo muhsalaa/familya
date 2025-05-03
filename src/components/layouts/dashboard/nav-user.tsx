@@ -7,6 +7,7 @@ import {
   Send,
 } from 'lucide-react';
 
+import { useGetUser } from '@/api/user';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import {
   DropdownMenu,
@@ -28,19 +29,20 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
-import { signOut } from '@/lib/auth';
+import { signOut, useSession } from '@/lib/auth';
 
-export function NavUser({
-  user,
-}: {
-  user: {
-    name: string;
-    email: string;
-    avatar: string;
+export function NavUser() {
+  const { data: session } = useSession();
+  const user = {
+    name: session?.user?.name || '',
+    email: session?.user?.email || '',
+    avatar: session?.user?.image || '',
   };
-}) {
   const { isMobile } = useSidebar();
   const familyNameDisplay = user.name.split(' ').slice(-1)[0] + ' family';
+
+  const { data } = useGetUser();
+  console.log(data);
 
   return (
     <SidebarMenu>

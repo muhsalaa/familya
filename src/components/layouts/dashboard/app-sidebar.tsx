@@ -1,9 +1,5 @@
-import { Command, Home, UsersRound } from 'lucide-react';
+import { Banknote, Cog, Command, Home, UsersRound } from 'lucide-react';
 import * as React from 'react';
-
-import { NavMain } from './nav-main';
-import { NavSecondary } from './nav-secondary';
-import { NavUser } from './nav-user';
 
 import {
   Sidebar,
@@ -15,7 +11,10 @@ import {
   SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { paths } from '@/config/paths';
-import { useSession } from '@/lib/auth';
+
+import { NavMain } from './nav-main';
+import { NavSecondary } from './nav-secondary';
+import { NavUser } from './nav-user';
 
 const data = {
   user: {
@@ -44,17 +43,27 @@ const data = {
         },
       ],
     },
+    {
+      title: 'Keuangan',
+      url: '#',
+      icon: Banknote,
+      items: [],
+    },
+    {
+      title: 'Alat',
+      url: '#',
+      icon: Cog,
+      items: [
+        {
+          title: 'Kalkulator Waris',
+          url: '#',
+        },
+      ],
+    },
   ],
 };
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
-  const { data: session } = useSession();
-  const user = {
-    name: session?.user?.name || '',
-    email: session?.user?.email || '',
-    avatar: session?.user?.image || '',
-  };
-
   return (
     <Sidebar collapsible="icon" {...props}>
       <SidebarHeader>
@@ -79,7 +88,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <NavSecondary className="mt-auto" />
       </SidebarContent>
       <SidebarFooter>
-        <NavUser user={user} />
+        <NavUser />
       </SidebarFooter>
     </Sidebar>
   );

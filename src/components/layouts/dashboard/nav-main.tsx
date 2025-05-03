@@ -89,7 +89,7 @@ export function NavMain({
                 <CollapsibleContent>
                   <SidebarMenuSub>
                     {item.items?.map((subItem) => (
-                      <Link to={subItem.url}>
+                      <Link to={subItem.url} key={subItem.title}>
                         <SidebarMenuButton
                           tooltip={subItem.title}
                           isActive={checkActiveSubPath(subItem.url)}
@@ -103,7 +103,7 @@ export function NavMain({
               </SidebarMenuItem>
             </Collapsible>
           ) : (
-            <SidebarMenuItem>
+            <SidebarMenuItem key={item.title}>
               <Link to={item.url}>
                 <SidebarMenuButton
                   tooltip={item.title}

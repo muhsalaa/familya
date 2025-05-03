@@ -43,9 +43,10 @@ export function RegisterForm() {
     setIsLoading(true);
 
     // empty password for boiler plate because we use magic link instead
-    const { data, error } = await signUp.email({
+    const { error } = await signUp.email({
       ...input,
-      password: '12345678',
+      password:
+        Math.random().toString() + Date.now() + Math.random().toString(),
     });
 
     if (error) {
@@ -53,8 +54,6 @@ export function RegisterForm() {
       toast.error(error.message);
       return;
     }
-
-    console.log({ data });
 
     setEmailSent(true);
     setIsLoading(false);

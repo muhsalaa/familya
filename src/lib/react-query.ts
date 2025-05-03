@@ -24,3 +24,8 @@ export type MutationConfig<
   Error,
   Parameters<MutationFnType>[0]
 >;
+
+export const queryKeys = {
+  user: ['user'],
+  withFamily: () => [...queryKeys.user, 'with-family'],
+};
