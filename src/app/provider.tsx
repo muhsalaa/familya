@@ -6,6 +6,7 @@ import { ErrorBoundary } from 'react-error-boundary';
 
 import { AuthLoader } from '@/components/common/auth-loader';
 import { MainErrorFallback } from '@/components/common/main-error-boundary';
+import { ThemeProvider } from '@/components/common/theme-provider';
 import { Toaster } from '@/components/ui/sonner';
 import { Spinner } from '@/components/ui/spinner';
 import { queryConfig } from '@/lib/react-query';
@@ -38,7 +39,9 @@ export const AppProvider = ({ children }: AppProviderProps) => {
               error: <AlertCircle className="h-5 w-5 mt-1" />,
             }}
           />
-          <AuthLoader>{children}</AuthLoader>
+          <ThemeProvider>
+            <AuthLoader>{children}</AuthLoader>
+          </ThemeProvider>
         </QueryClientProvider>
       </ErrorBoundary>
     </React.Suspense>

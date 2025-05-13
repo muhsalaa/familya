@@ -13,7 +13,7 @@ import {
 import { paths } from '@/config/paths';
 
 import { NavMain } from './nav-main';
-import { NavSecondary } from './nav-secondary';
+// import { NavSecondary } from './nav-secondary';
 import { NavUser } from './nav-user';
 
 const data = {
@@ -85,7 +85,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       </SidebarHeader>
       <SidebarContent>
         <NavMain items={data.navMain} />
-        <NavSecondary className="mt-auto" />
+        {/* <NavSecondary className="mt-auto" /> */}
       </SidebarContent>
       <SidebarFooter>
         <NavUser />

@@ -61,7 +61,7 @@ export function NavMain({
                   <Link
                     to={
                       state === 'collapsed'
-                        ? item.items[0].url
+                        ? item.items[0]?.url
                         : // stay to current page on collapsible collapsed
                           location.pathname
                     }

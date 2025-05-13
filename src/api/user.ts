@@ -4,7 +4,7 @@ import { api } from '@/lib/api-client';
 import { QueryConfig, queryKeys } from '@/lib/react-query';
 import { User } from '@/types/api';
 
-export const getUser = (): Promise<{ data: User }> => {
+export const getUser = (): Promise<User> => {
   return api.get('/user/with-family');
 };
 
@@ -16,7 +16,8 @@ export const useGetUser = ({
   return useQuery({
     queryKey: queryKeys.withFamily(),
     queryFn: getUser,
-    retry: false,
+    retry: 2,
+    staleTime: Infinity,
     ...queryConfig,
   });
 };

@@ -7,13 +7,14 @@ import {
   Send,
 } from 'lucide-react';
 
-import { useGetUser } from '@/api/user';
+import { ModeToggle } from '@/components/layouts/dashboard/mode-toggle';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
+  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
@@ -29,20 +30,18 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
-import { signOut, useSession } from '@/lib/auth';
+import { useUser } from '@/hooks/use-user';
+import { signOut } from '@/lib/auth';
 
 export function NavUser() {
-  const { data: session } = useSession();
-  const user = {
-    name: session?.user?.name || '',
-    email: session?.user?.email || '',
-    avatar: session?.user?.image || '',
-  };
   const { isMobile } = useSidebar();
-  const familyNameDisplay = user.name.split(' ').slice(-1)[0] + ' family';
+  const { userData, isLoading } = useUser();
 
-  const { data } = useGetUser();
-  console.log(data);
+  if (isLoading) {
+    return (
+      <div className="h-12 w-full bg-loading animate-pulse rounded-sm"></div>
+    );
+  }
 
   return (
     <SidebarMenu>
@@ -54,14 +53,19 @@ export function NavUser() {
               className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
             >
               <Avatar className="h-8 w-8 rounded-lg">
-                <AvatarImage src={user.avatar} alt={user.name} />
-                <AvatarFallback className="rounded-lg">CN</AvatarFallback>
+                <AvatarImage
+                  src={userData.familyImage}
+                  alt={userData.familyNameDisplay}
+                />
+                <AvatarFallback className="rounded-lg">
+                  {userData.name?.[0]}
+                </AvatarFallback>
               </Avatar>
               <div className="grid flex-1 text-left text-sm leading-tight">
                 <span className="truncate font-semibold">
-                  {familyNameDisplay}
+                  {userData.familyNameDisplay}
                 </span>
-                <span className="truncate text-xs">{user.email}</span>
+                <span className="truncate text-xs">{userData.name}</span>
               </div>
               <ChevronsUpDown className="ml-auto size-4" />
             </SidebarMenuButton>
@@ -72,30 +76,76 @@ export function NavUser() {
             align="end"
             sideOffset={4}
           >
-            <DropdownMenuGroup className="flex items-center w-full">
-              <DropdownMenuItem className="w-full">
-                <Sparkles className="mr-2" />
-                Upgrade to Pro
-              </DropdownMenuItem>
-              <TooltipProvider>
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <HelpCircle className="mx-2 flex-shrink-0 size-4 text-muted-foreground hover:text-foreground" />
-                  </TooltipTrigger>
-                  <TooltipContent>
-                    <div>
-                      <p className="font-medium text-base">Pro benefits:</p>
-                      <ul className="list-disc pl-4 text-sm">
-                        <li>Unlimited family members</li>
-                        <li>Advanced asset tracking</li>
-                        <li>Priority support</li>
-                        <li>Custom reports</li>
-                      </ul>
+            <DropdownMenuGroup>
+              <DropdownMenuLabel className="text-xs text-muted-foreground">
+                Keluarga
+              </DropdownMenuLabel>
+              <div className="flex flex-col gap-1">
+                {userData.familyMembers?.map((member) => (
+                  <DropdownMenuItem
+                    className={
+                      userData.activeFamilyId === member.familyId
+                        ? 'bg-sidebar-accent hover:!bg-sidebar-accent'
+                        : ''
+                    }
+                    key={member.id}
+                  >
+                    <Avatar className="h-8 w-8 rounded-lg">
+                      <AvatarImage
+                        src={member.family?.familyImage}
+                        alt={member.family?.familyName}
+                      />
+                      <AvatarFallback className="rounded-lg">
+                        {member.family?.familyName[0]}
+                      </AvatarFallback>
+                    </Avatar>
+                    <div className="grid flex-1 text-left text-sm leading-tight">
+                      <span className="truncate font-semibold">
+                        {member.family?.familyName}
+                      </span>
+                      <span className="truncate text-xs">{member.role}</span>
                     </div>
-                  </TooltipContent>
-                </Tooltip>
-              </TooltipProvider>
+                  </DropdownMenuItem>
+                ))}
+              </div>
             </DropdownMenuGroup>
+            <DropdownMenuSeparator />
+            <DropdownMenuGroup>
+              <DropdownMenuLabel className="text-xs text-muted-foreground">
+                Tema
+              </DropdownMenuLabel>
+              <ModeToggle />
+            </DropdownMenuGroup>
+            {userData.isFamilyHead && (
+              <>
+                <DropdownMenuSeparator />
+                <div className="flex items-center w-full">
+                  <DropdownMenuItem className="w-full">
+                    <Sparkles className="mr-2" />
+                    Upgrade to Pro
+                  </DropdownMenuItem>
+                  <TooltipProvider>
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <HelpCircle className="mx-2 flex-shrink-0 size-4 text-muted-foreground hover:text-foreground" />
+                      </TooltipTrigger>
+                      <TooltipContent>
+                        <div>
+                          <p className="font-medium text-base">Pro benefits:</p>
+                          <ul className="list-disc pl-4 text-sm">
+                            <li>Unlimited family members</li>
+                            <li>Advanced asset tracking</li>
+                            <li>Priority support</li>
+                            <li>Custom reports</li>
+                          </ul>
+                        </div>
+                      </TooltipContent>
+                    </Tooltip>
+                  </TooltipProvider>
+                </div>
+              </>
+            )}
+
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
               <DropdownMenuItem>
