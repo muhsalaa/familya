@@ -11,7 +11,7 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
       <AppSidebar />
       <SidebarInset>
         <Header />
-        <div className="p-4">{children}</div>
+        {children}
       </SidebarInset>
     </SidebarProvider>
   );

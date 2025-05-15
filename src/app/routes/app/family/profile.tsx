@@ -1,15 +1,30 @@
-import React from 'react';
+import { Edit } from 'lucide-react';
+import { Link } from 'react-router';
+
+import { AppLayout } from '@/components/layouts/app-layout';
+import { Button } from '@/components/ui/button';
+import { paths } from '@/config/paths';
+import { FamilyDisplay } from '@/features/family/components/family-display';
+import { useUser } from '@/hooks/use-user';
 
 export default function ProfileRoute() {
-  const [num, setnum] = React.useState(0);
-  console.log('asdfasdfasdf');
+  const { userData } = useUser();
 
   return (
-    <div className="flex flex-col items-center gap-6 p-6">
-      <h1 className="text-3xl font-bold">Profile</h1>
-      <p>Welcome to the profile!</p>
-      <button onClick={() => setnum(num + 1)}>Click me</button>
-      <p>Number: {num}</p>
-    </div>
+    <AppLayout
+      title="Profil"
+      action={
+        userData.isFamilyHead && (
+          <Link to={paths.app.family.profile.edit.getHref()}>
+            <Button variant="ghost">
+              <Edit className="h-4 w-4" />
+              Rubah
+            </Button>
+          </Link>
+        )
+      }
+    >
+      <FamilyDisplay />
+    </AppLayout>
   );
 }

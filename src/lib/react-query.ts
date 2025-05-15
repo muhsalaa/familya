@@ -27,5 +27,5 @@ export type MutationConfig<
 
 export const queryKeys = {
   user: ['user'],
-  withFamily: () => [...queryKeys.user, 'with-family'],
+  getUser: () => [...queryKeys.user, 'get-user'],
 };

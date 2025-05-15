@@ -40,8 +40,7 @@ export function NavMain({
   };
 
   const checkActiveSubPath = (url: string) => {
-    if (url === '/app') return location.pathname === url;
-    return location.pathname === url;
+    return location.pathname.includes(url);
   };
 
   return (

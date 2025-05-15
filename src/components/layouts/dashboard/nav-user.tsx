@@ -7,6 +7,7 @@ import {
   Send,
 } from 'lucide-react';
 
+import { useUpdateUser } from '@/api/user';
 import { ModeToggle } from '@/components/layouts/dashboard/mode-toggle';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import {
@@ -35,9 +36,18 @@ import { signOut } from '@/lib/auth';
 
 export function NavUser() {
   const { isMobile } = useSidebar();
-  const { userData, isLoading } = useUser();
+  const { userData, isLoading, isRefetching } = useUser();
+  const { mutate: updateUser } = useUpdateUser();
 
-  if (isLoading) {
+  const updateUserActiveFamily = (familyId: string) => {
+    if (familyId !== userData.activeFamilyId) {
+      updateUser({
+        activeFamilyId: familyId,
+      });
+    }
+  };
+
+  if (isLoading || isRefetching) {
     return (
       <div className="h-12 w-full bg-loading animate-pulse rounded-sm"></div>
     );
@@ -58,7 +68,7 @@ export function NavUser() {
                   alt={userData.familyNameDisplay}
                 />
                 <AvatarFallback className="rounded-lg">
-                  {userData.name?.[0]}
+                  {userData.familyName?.[0]}
                 </AvatarFallback>
               </Avatar>
               <div className="grid flex-1 text-left text-sm leading-tight">
@@ -89,6 +99,9 @@ export function NavUser() {
                         : ''
                     }
                     key={member.id}
+                    onClick={() => {
+                      updateUserActiveFamily(member.familyId);
+                    }}
                   >
                     <Avatar className="h-8 w-8 rounded-lg">
                       <AvatarImage

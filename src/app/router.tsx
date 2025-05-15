@@ -63,16 +63,21 @@ const createAppRouter = () =>
             {
               index: true,
               Component: () => (
-                <Navigate to={paths.app.family.profile.path} replace />
+                <Navigate to={paths.app.family.profile.root.path} replace />
               ),
             },
             {
-              path: paths.app.family.profile.path,
+              path: paths.app.family.profile.root.path,
               lazy: () => import('./routes/app/family/profile').then(convert()),
             },
             {
               path: paths.app.family.member.path,
               lazy: () => import('./routes/app/family/member').then(convert()),
+            },
+            {
+              path: paths.app.family.profile.edit.path,
+              lazy: () =>
+                import('./routes/app/family/profile-edit').then(convert()),
             },
           ],
         },

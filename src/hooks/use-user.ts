@@ -3,8 +3,6 @@ import { useGetUser } from '@/api/user';
 export const useUser = () => {
   const { data, ...restResponse } = useGetUser();
 
-  console.log(data);
-
   const defaultFamilyName = data?.name.split(' ').slice(-1)[0];
   const familyName = data?.family?.familyName || defaultFamilyName;
   const familyNameDisplay = 'Keluarga ' + familyName;
@@ -21,7 +19,12 @@ export const useUser = () => {
     familyNameDisplay,
     familyImage: data?.family?.familyImage,
     familyMembers: data?.familyMembers,
+    familyVision: data?.family?.familyVision,
+    familyMission: data?.family?.familyMission,
+    homeAddress: data?.family?.homeAddress,
+    postalCode: data?.family?.postalCode,
     activeFamilyId: data?.activeFamilyId,
+    family: data?.family,
     isFamilyHead,
   };
 

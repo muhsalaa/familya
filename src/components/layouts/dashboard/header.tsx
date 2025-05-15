@@ -12,32 +12,36 @@ import {
 } from '@/components/ui/breadcrumb';
 import { Separator } from '@/components/ui/separator';
 import { SidebarTrigger } from '@/components/ui/sidebar';
-import { breadcrumbList } from '@/config/paths';
+import { buildCrumbs, paths as pathsConfig } from '@/config/paths';
 import { useUser } from '@/hooks/use-user';
 
 interface BreadcrumbItem {
   label: string;
   href: string;
+  static?: boolean;
 }
 
 const getBreadcrumbs = (pathname: string): BreadcrumbItem[] => {
-  const paths = pathname.split('/').filter(Boolean);
+  const paths = pathname.split('/').filter(Boolean).slice(1);
 
-  // Remove first path if there are more than one segments
-  if (paths.length > 1) {
-    paths.shift();
+  // if no paths, then its home
+  if (!paths.length) {
+    return [
+      {
+        label: 'Beranda',
+        href: '/app',
+      },
+    ];
   }
 
-  return paths.map((path) => {
-    return breadcrumbList[path as keyof typeof breadcrumbList];
-  });
+  return buildCrumbs(paths, pathsConfig.app);
 };
 
 export function Header() {
   const location = useLocation();
   const breadcrumbs = getBreadcrumbs(location.pathname);
 
-  const { userData, isLoading } = useUser();
+  const { userData, isLoading, isRefetching } = useUser();
 
   return (
     <header className="flex h-16 shrink-0 items-center gap-2 transition-[width,height] border-b ease-linear group-has-[[data-collapsible=icon]]/sidebar-wrapper:h-12">
@@ -49,10 +53,10 @@ export function Header() {
             {breadcrumbs.map((item, index) => (
               <React.Fragment key={item.href}>
                 <BreadcrumbItem>
-                  {index < breadcrumbs.length + 1 ? (
+                  {index === breadcrumbs.length - 1 || item.static ? (
                     <BreadcrumbPage>{item.label}</BreadcrumbPage>
                   ) : (
-                    <BreadcrumbLink>
+                    <BreadcrumbLink asChild>
                       <Link to={item.href}>{item.label}</Link>
                     </BreadcrumbLink>
                   )}
@@ -64,7 +68,7 @@ export function Header() {
         </Breadcrumb>
       </div>
       <div className="ml-auto mr-4">
-        {isLoading ? (
+        {isLoading || isRefetching ? (
           <div className="h-10 w-10 rounded-lg bg-loading animate-pulse"></div>
         ) : (
           <Avatar className="h-10 w-10 rounded-lg">
@@ -73,7 +77,7 @@ export function Header() {
               alt={userData.familyNameDisplay}
             />
             <AvatarFallback className="rounded-lg">
-              {userData.name?.[0]}
+              {userData.familyName?.[0]}
             </AvatarFallback>
           </Avatar>
         )}

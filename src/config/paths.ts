@@ -48,11 +48,20 @@ export const paths = {
         path: 'family',
         getHref: () => '/app/family',
         name: 'Keluarga',
+        // indicating this is a static breadcrumb
+        static: true,
       },
       profile: {
-        path: 'profile',
-        getHref: () => '/app/family/profile',
-        name: 'Profil',
+        root: {
+          path: 'profile',
+          getHref: () => '/app/family/profile',
+          name: 'Profil',
+        },
+        edit: {
+          path: 'profile/edit',
+          getHref: () => '/app/family/profile/edit',
+          name: 'Rubah Profil',
+        },
       },
       member: {
         path: 'member',
@@ -63,21 +72,57 @@ export const paths = {
   },
 } as const;
 
-export const breadcrumbList = {
-  app: {
-    label: paths.app.dashboard.name,
-    href: paths.app.dashboard.getHref(),
-  },
-  family: {
-    label: paths.app.family.root.name,
-    href: paths.app.family.root.getHref(),
-  },
-  profile: {
-    label: paths.app.family.profile.name,
-    href: paths.app.family.profile.getHref(),
-  },
-  member: {
-    label: paths.app.family.member.name,
-    href: paths.app.family.member.getHref(),
-  },
+type BreadcrumbItem = {
+  label: string;
+  href: string;
+  static?: boolean;
+};
+
+type RouteConfig = {
+  path: string;
+  getHref: () => string;
+  name: string;
+  static?: boolean;
+};
+
+type PathObject = {
+  root?: RouteConfig;
+  [key: string]: RouteConfig | PathObject | undefined;
+};
+
+export const buildCrumbs = (
+  paths: string[],
+  pathObject: PathObject,
+  crumbs: BreadcrumbItem[] = [],
+): BreadcrumbItem[] => {
+  console.log(paths); // ['family', 'profile', 'edit']
+
+  const currentPath = paths[0];
+  const nextPath = paths[1];
+
+  const currentPathConfig = pathObject[currentPath];
+
+  if (
+    currentPathConfig &&
+    'root' in currentPathConfig &&
+    currentPathConfig.root
+  ) {
+    crumbs.push({
+      label: currentPathConfig.root.name,
+      href: currentPathConfig.root.getHref(),
+      static: currentPathConfig.root.static,
+    });
+  } else if (currentPathConfig) {
+    crumbs.push({
+      label: (currentPathConfig as RouteConfig).name,
+      href: (currentPathConfig as RouteConfig).getHref(),
+      static: (currentPathConfig as RouteConfig).static,
+    });
+  }
+
+  if (nextPath && currentPathConfig) {
+    return buildCrumbs(paths.slice(1), currentPathConfig as PathObject, crumbs);
+  }
+
+  return crumbs;
 };

@@ -35,7 +35,7 @@ const data = {
       items: [
         {
           title: 'Profil',
-          url: paths.app.family.profile.getHref(),
+          url: paths.app.family.profile.root.getHref(),
         },
         {
           title: 'Anggota',

@@ -14,34 +14,35 @@ enum InvitationStatus {
   REJECTED = 'REJECTED',
 }
 
-interface IFamilyMember {
-  id?: string; // UUID
+export interface IFamilyMember {
+  id: string;
+  createdAt: Date;
+  updatedAt: Date;
   familyId: string; // UUID, references family.id
   userId?: string; // UUID, references user.id
   role: UserRole;
   invitationStatus?: InvitationStatus;
   invitationEmail?: string; // Email used for invitation
   invitationExpiry: Date; // Invitation expiry date
-  createdAt?: Date;
-  updatedAt?: Date;
   family: IFamily | null;
 }
 
-interface IFamily {
-  id?: string; // UUID
+export interface IFamily {
+  id: string;
+  createdAt: Date;
+  updatedAt: Date;
   familyHeadId: string; // UUID, references user.id
   familyName: string;
   familyVision?: string;
   familyMission?: string;
   familyImage?: string;
   homeAddress?: string;
+  postalCode?: string;
   familyMembers: IFamilyMember[];
-  createdAt?: Date;
-  updatedAt?: Date;
 }
 
-interface IUser {
-  id: string; // UUID
+export interface IUser {
+  id: string;
   name: string;
   email: string;
   emailVerified: boolean;
@@ -50,22 +51,11 @@ interface IUser {
   activeFamilyId: string | null;
   family: IFamily | null;
   familyMembers: IFamilyMember[];
-  createdAt?: Date;
-  updatedAt?: Date;
+  createdAt: Date;
+  updatedAt: Date;
 }
-
-export type BaseEntity = {
-  id: string;
-  created_at: number;
-};
-
-export type Entity<T> = {
-  [K in keyof T]: T[K];
-} & BaseEntity;
-
-export type User = Entity<IUser>;
 
 export type AuthResponse = {
   jwt: string;
-  user: User;
+  user: IUser;
 };
