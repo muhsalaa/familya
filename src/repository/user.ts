@@ -14,7 +14,27 @@ export const getUserWithFamilyData = async (userId: string) => {
   return db.query.user.findFirst({
     where: eq(user.id, userId),
     with: {
-      family: true,
+      family: {
+        with: {
+          head: {
+            columns: {
+              id: true,
+              name: true,
+            },
+          },
+        },
+      },
+      familyMembers: {
+        with: {
+          family: {
+            columns: {
+              familyName: true,
+              familyImage: true,
+            },
+          },
+        },
+        orderBy: (familyMember, { asc }) => [asc(familyMember.createdAt)],
+      },
     },
   });
 };

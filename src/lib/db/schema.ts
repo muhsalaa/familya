@@ -77,6 +77,7 @@ export const family = pgTable("family", {
   familyMission: text("family_mission"),
   familyImage: text("family_image"),
   homeAddress: text("home_address"),
+  postalCode: text("postal_code"),
   createdAt: timestamp("created_at").notNull().defaultNow(),
   updatedAt: timestamp("updated_at").notNull().defaultNow(),
 });
@@ -91,6 +92,9 @@ export const familyRoleEnum = pgEnum("family_role", [
   "FATHER",
   "MOTHER",
   "CHILDREN",
+  "ADMIN",
+  "SUPER_ADMIN",
+  "MEMBER",
 ]);
 
 export const invitationStatusEnum = pgEnum("invitation_status", [
@@ -139,8 +143,12 @@ export const familyMemberRelations = relations(familyMember, ({ one }) => ({
   }),
 }));
 
-export const familyRelations = relations(family, ({ many }) => ({
+export const familyRelations = relations(family, ({ many, one }) => ({
   familyMembers: many(familyMember),
+  head: one(user, {
+    fields: [family.familyHeadId],
+    references: [user.id],
+  }),
 }));
 
 export const userRelations = relations(user, ({ one, many }) => ({
@@ -148,4 +156,5 @@ export const userRelations = relations(user, ({ one, many }) => ({
     fields: [user.activeFamilyId],
     references: [family.id],
   }),
+  familyMembers: many(familyMember),
 }));

@@ -8,14 +8,9 @@ import { resend } from "./email-client";
 import { user, session, account, verification } from "./db/schema";
 import { devAndProd } from "../utils/dev-and-prod";
 import { EMAIL_PROVIDER_WHITELIST } from "../configs/auth";
-import {
-  checkUserInvitation,
-  createNewUserFamilyMember,
-} from "@/services/family-member";
+import { createNewUserFamilyMember } from "@/services/family-member";
 import { createNewFamily } from "@/services/family";
 import { updateUser } from "@/services/user";
-import { Context } from "vm";
-import { Next } from "hono";
 
 export const auth = betterAuth({
   trustedOrigins: devAndProd(

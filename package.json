@@ -7,12 +7,13 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:push": "drizzle-kit push",
-    "db:studio": "drizzle-kit studio --port 3000"
+    "db:studio": "drizzle-kit studio --port 3000",
+    "docker:start": "drizzle-kit push && bun --hot run src/index.ts"
   },
   "dependencies": {
     "better-auth": "^1.2.7",
     "dotenv": "^16.5.0",
-    "drizzle-orm": "^0.40.1",
+    "drizzle-orm": "^0.43.1",
     "hono": "^4.7.7",
     "pg": "^8.14.1",
     "resend": "^4.3.0"
@@ -22,7 +23,7 @@
     "@types/bun": "^1.2.10",
     "@types/node": "^22.14.1",
     "@types/pg": "^8.11.13",
-    "drizzle-kit": "^0.30.6",
+    "drizzle-kit": "^0.31.1",
     "tsx": "^4.19.3"
   }
 }

@@ -5,6 +5,7 @@ interface Family {
   familyVision?: string;
   familyMission?: string;
   homeAddress?: string;
+  familyImage?: string;
   createdAt?: Date;
   updatedAt?: Date;
 }

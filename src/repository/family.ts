@@ -10,5 +10,7 @@ export const createFamily = async (familyData: Family) => {
 };
 
 export const getFamily = async (familyId: string) => {
-  return db.select().from(family).where(eq(family.id, familyId));
+  return db.query.family.findFirst({
+    where: eq(family.id, familyId),
+  });
 };

@@ -19,4 +19,4 @@ RUN bun install
 COPY . .
 
 # start the app
-CMD ["bun", "run", "dev"]
+CMD ["bun", "run", "docker:start"]
