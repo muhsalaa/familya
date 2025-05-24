@@ -81,6 +81,10 @@ const createAppRouter = () =>
             },
           ],
         },
+        {
+          path: '*',
+          lazy: () => import('./routes/not-found').then(convert()),
+        },
       ],
     },
     {

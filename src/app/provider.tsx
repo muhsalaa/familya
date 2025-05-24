@@ -5,15 +5,13 @@ import * as React from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 
 import { AuthLoader } from '@/components/common/auth-loader';
+import { Loader } from '@/components/common/loader';
 import { MainErrorFallback } from '@/components/common/main-error-boundary';
 import { ThemeProvider } from '@/components/common/theme-provider';
 import { Toaster } from '@/components/ui/sonner';
-import { Spinner } from '@/components/ui/spinner';
 import { queryConfig } from '@/lib/react-query';
 
-type AppProviderProps = {
-  children: React.ReactNode;
-};
+type AppProviderProps = React.PropsWithChildren;
 
 export const AppProvider = ({ children }: AppProviderProps) => {
   const [queryClient] = React.useState(
@@ -24,13 +22,7 @@ export const AppProvider = ({ children }: AppProviderProps) => {
   );
 
   return (
-    <React.Suspense
-      fallback={
-        <div className="flex h-screen w-screen items-center justify-center">
-          <Spinner size="xl" />
-        </div>
-      }
-    >
+    <React.Suspense fallback={<Loader />}>
       <ErrorBoundary FallbackComponent={MainErrorFallback}>
         <QueryClientProvider client={queryClient}>
           {import.meta.env.DEV && <ReactQueryDevtools />}

@@ -16,6 +16,7 @@ import {
   SidebarMenuSub,
   useSidebar,
 } from '@/components/ui/sidebar';
+import { useStore } from '@/lib/store';
 
 export function NavMain({
   items,
@@ -31,15 +32,18 @@ export function NavMain({
     }[];
   }[];
 }) {
+  const isNotFound = useStore((state) => state.isNotFound);
   const location = useLocation();
   const { state } = useSidebar();
 
   const checkActivePath = (url: string) => {
+    if (isNotFound) return false;
     if (url === '/app') return location.pathname === url;
     return location.pathname.startsWith(url);
   };
 
   const checkActiveSubPath = (url: string) => {
+    if (isNotFound) return false;
     return location.pathname.includes(url);
   };
 

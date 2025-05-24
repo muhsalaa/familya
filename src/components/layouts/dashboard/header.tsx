@@ -14,6 +14,7 @@ import { Separator } from '@/components/ui/separator';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { buildCrumbs, paths as pathsConfig } from '@/config/paths';
 import { useUser } from '@/hooks/use-user';
+import { useStore } from '@/lib/store';
 
 interface BreadcrumbItem {
   label: string;
@@ -39,33 +40,38 @@ const getBreadcrumbs = (pathname: string): BreadcrumbItem[] => {
 
 export function Header() {
   const location = useLocation();
-  const breadcrumbs = getBreadcrumbs(location.pathname);
-
+  const isNotFound = useStore((state) => state.isNotFound);
   const { userData, isLoading, isRefetching } = useUser();
+
+  const breadcrumbs = getBreadcrumbs(location.pathname);
 
   return (
     <header className="flex h-16 shrink-0 items-center gap-2 transition-[width,height] border-b ease-linear group-has-[[data-collapsible=icon]]/sidebar-wrapper:h-12">
       <div className="flex items-center gap-2 px-4 h-4">
         <SidebarTrigger className="-ml-1" />
         <Separator orientation="vertical" className="mr-2 h-4" />
-        <Breadcrumb>
-          <BreadcrumbList>
-            {breadcrumbs.map((item, index) => (
-              <React.Fragment key={item.href}>
-                <BreadcrumbItem>
-                  {index === breadcrumbs.length - 1 || item.static ? (
-                    <BreadcrumbPage>{item.label}</BreadcrumbPage>
-                  ) : (
-                    <BreadcrumbLink asChild>
-                      <Link to={item.href}>{item.label}</Link>
-                    </BreadcrumbLink>
-                  )}
-                </BreadcrumbItem>
-                {index < breadcrumbs.length - 1 && <BreadcrumbSeparator />}
-              </React.Fragment>
-            ))}
-          </BreadcrumbList>
-        </Breadcrumb>
+        {isNotFound ? (
+          <span>Halaman tidak ditemukan</span>
+        ) : (
+          <Breadcrumb>
+            <BreadcrumbList>
+              {breadcrumbs.map((item, index) => (
+                <React.Fragment key={item.href}>
+                  <BreadcrumbItem>
+                    {index === breadcrumbs.length - 1 || item.static ? (
+                      <BreadcrumbPage>{item.label}</BreadcrumbPage>
+                    ) : (
+                      <BreadcrumbLink asChild>
+                        <Link to={item.href}>{item.label}</Link>
+                      </BreadcrumbLink>
+                    )}
+                  </BreadcrumbItem>
+                  {index < breadcrumbs.length - 1 && <BreadcrumbSeparator />}
+                </React.Fragment>
+              ))}
+            </BreadcrumbList>
+          </Breadcrumb>
+        )}
       </div>
       <div className="ml-auto mr-4">
         {isLoading || isRefetching ? (
@@ -75,6 +81,7 @@ export function Header() {
             <AvatarImage
               src={userData.familyImage}
               alt={userData.familyNameDisplay}
+              className="object-cover"
             />
             <AvatarFallback className="rounded-lg">
               {userData.familyName?.[0]}

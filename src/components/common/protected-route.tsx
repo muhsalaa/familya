@@ -3,7 +3,7 @@ import { Navigate, useLocation } from 'react-router';
 import { paths } from '@/config/paths';
 import { useSession } from '@/lib/auth';
 
-export const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
+export const ProtectedRoute = ({ children }: React.PropsWithChildren) => {
   const session = useSession();
   const location = useLocation();
 

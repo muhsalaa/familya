@@ -14,14 +14,17 @@ export const updateUser = (user: Partial<IUser>): Promise<IUser> => {
 
 export const useGetUser = ({
   queryConfig,
+  enabled = true,
 }: {
   queryConfig?: QueryConfig<typeof getUser>;
+  enabled?: boolean;
 } = {}) => {
   return useQuery({
     queryKey: queryKeys.getUser(),
     queryFn: getUser,
     retry: 2,
     staleTime: Infinity,
+    enabled,
     ...queryConfig,
   });
 };

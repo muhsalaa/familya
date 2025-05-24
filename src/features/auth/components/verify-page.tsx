@@ -1,8 +1,8 @@
 import * as React from 'react';
 import { Link, Navigate, useSearchParams } from 'react-router';
 
+import { Loader } from '@/components/common/loader';
 import { Card, CardContent } from '@/components/ui/card';
-import { Spinner } from '@/components/ui/spinner';
 import { paths } from '@/config/paths';
 import { useSession, verifyToken } from '@/lib/auth';
 
@@ -51,9 +51,7 @@ export function VerifyPage() {
           </CardContent>
         </Card>
       ) : (
-        <div className="flex h-screen w-screen items-center justify-center">
-          <Spinner size="xl" />
-        </div>
+        <Loader />
       )}
     </>
   );

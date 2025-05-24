@@ -6,6 +6,7 @@ import {
   HelpCircle,
   Send,
 } from 'lucide-react';
+import { useNavigate } from 'react-router';
 
 import { useUpdateUser } from '@/api/user';
 import { ModeToggle } from '@/components/layouts/dashboard/mode-toggle';
@@ -37,13 +38,15 @@ import { signOut } from '@/lib/auth';
 export function NavUser() {
   const { isMobile } = useSidebar();
   const { userData, isLoading, isRefetching } = useUser();
-  const { mutate: updateUser } = useUpdateUser();
+  const { mutateAsync: updateUser } = useUpdateUser();
+  const navigate = useNavigate();
 
-  const updateUserActiveFamily = (familyId: string) => {
+  const updateUserActiveFamily = async (familyId: string) => {
     if (familyId !== userData.activeFamilyId) {
-      updateUser({
+      await updateUser({
         activeFamilyId: familyId,
       });
+      navigate('/app');
     }
   };
 
@@ -66,6 +69,7 @@ export function NavUser() {
                 <AvatarImage
                   src={userData.familyImage}
                   alt={userData.familyNameDisplay}
+                  className="object-cover"
                 />
                 <AvatarFallback className="rounded-lg">
                   {userData.familyName?.[0]}
@@ -107,6 +111,7 @@ export function NavUser() {
                       <AvatarImage
                         src={member.family?.familyImage}
                         alt={member.family?.familyName}
+                        className="object-cover"
                       />
                       <AvatarFallback className="rounded-lg">
                         {member.family?.familyName[0]}

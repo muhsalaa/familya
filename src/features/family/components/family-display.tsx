@@ -1,5 +1,12 @@
 import clsx from 'clsx';
-import { Copy, Home, ListCheck, MapPinned, Telescope } from 'lucide-react';
+import {
+  Copy,
+  Home,
+  ListCheck,
+  MapPinned,
+  Telescope,
+  User,
+} from 'lucide-react';
 import { toast } from 'sonner';
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -24,6 +31,7 @@ export function FamilyDisplay() {
               <AvatarImage
                 src={userData.familyImage}
                 alt={userData.familyNameDisplay}
+                className="object-cover"
               />
               <AvatarFallback className="rounded-lg">
                 {userData.familyName?.[0]}
@@ -46,6 +54,14 @@ export function FamilyDisplay() {
       <Card>
         <CardContent>
           <dl className="flex flex-col gap-6">
+            <InfoDisplay
+              title={
+                <>
+                  <User /> Kepala Keluarga
+                </>
+              }
+              text={userData.familyHeadName}
+            />
             <InfoDisplay
               title={
                 <>
@@ -106,6 +122,7 @@ const InfoDisplay = ({
       <dd
         className={clsx(
           text ? 'text-primary' : 'text-muted-foreground/40 italic',
+          'text-lg',
         )}
       >
         {text || emptyText}

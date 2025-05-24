@@ -6,10 +6,10 @@ export const useUser = () => {
   const defaultFamilyName = data?.name.split(' ').slice(-1)[0];
   const familyName = data?.family?.familyName || defaultFamilyName;
   const familyNameDisplay = 'Keluarga ' + familyName;
-  const isFamilyHead =
-    data?.familyMembers?.find(
-      (member) => member.familyId === data?.activeFamilyId,
-    )?.role === 'FATHER';
+  const roleInFamily = data?.familyMembers?.find(
+    (member) => member.familyId === data?.activeFamilyId,
+  )?.role;
+  const isFamilyHead = roleInFamily === 'FATHER';
 
   const userData = {
     name: data?.name,
@@ -21,14 +21,20 @@ export const useUser = () => {
     familyMembers: data?.familyMembers,
     familyVision: data?.family?.familyVision,
     familyMission: data?.family?.familyMission,
+    familyHeadName: data?.family?.head.name,
     homeAddress: data?.family?.homeAddress,
     postalCode: data?.family?.postalCode,
     activeFamilyId: data?.activeFamilyId,
     family: data?.family,
     isFamilyHead,
+    roleInFamily,
   };
 
-  return { ...restResponse, userData };
+  return {
+    ...restResponse,
+    userData,
+    isLoading: restResponse.isLoading || restResponse.isRefetching,
+  };
 };
 
 // {

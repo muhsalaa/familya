@@ -1,3 +1,5 @@
+import { UserRole } from '@/types/api';
+
 export const paths = {
   home: {
     path: '/',
@@ -61,6 +63,7 @@ export const paths = {
           path: 'profile/edit',
           getHref: () => '/app/family/profile/edit',
           name: 'Rubah Profil',
+          rolesAccess: [UserRole.FATHER, UserRole.MOTHER],
         },
       },
       member: {
@@ -95,8 +98,6 @@ export const buildCrumbs = (
   pathObject: PathObject,
   crumbs: BreadcrumbItem[] = [],
 ): BreadcrumbItem[] => {
-  console.log(paths); // ['family', 'profile', 'edit']
-
   const currentPath = paths[0];
   const nextPath = paths[1];
 

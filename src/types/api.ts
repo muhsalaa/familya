@@ -1,5 +1,5 @@
 // Interfaces
-enum UserRole {
+export enum UserRole {
   FATHER = 'FATHER',
   MOTHER = 'MOTHER',
   CHILDREN = 'CHILDREN',
@@ -27,6 +27,12 @@ export interface IFamilyMember {
   family: IFamily | null;
 }
 
+export interface IFamilyHead {
+  id: string;
+  name: string;
+  image: string | null;
+}
+
 export interface IFamily {
   id: string;
   createdAt: Date;
@@ -38,6 +44,7 @@ export interface IFamily {
   familyImage?: string;
   homeAddress?: string;
   postalCode?: string;
+  head: IFamilyHead;
   familyMembers: IFamilyMember[];
 }
 

@@ -4,7 +4,7 @@ import FamilyaIcon from '@/assets/images/logo-familya.svg?react';
 import { paths } from '@/config/paths';
 import { useSession } from '@/lib/auth';
 
-export function AuthLayout({ children }: { children: React.ReactNode }) {
+export function AuthLayout({ children }: React.PropsWithChildren) {
   const session = useSession();
 
   if (session.data) {
