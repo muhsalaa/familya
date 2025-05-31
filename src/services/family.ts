@@ -1,4 +1,5 @@
-import { createFamily } from "@/repository/family";
+import { Family } from "@/entity/family";
+import { createFamily, updateFamily } from "@/repository/family";
 
 export const createNewFamily = async (
   familyHeadId: string,
@@ -8,4 +9,11 @@ export const createNewFamily = async (
     familyHeadId,
     familyName,
   });
+};
+
+export const updateFamilyData = async (
+  familyId: string,
+  familyData: Partial<Family>
+) => {
+  return updateFamily(familyId, familyData);
 };

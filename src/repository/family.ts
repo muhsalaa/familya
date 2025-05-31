@@ -14,3 +14,10 @@ export const getFamily = async (familyId: string) => {
     where: eq(family.id, familyId),
   });
 };
+
+export const updateFamily = async (
+  familyId: string,
+  familyData: Partial<Family>
+) => {
+  await db.update(family).set(familyData).where(eq(family.id, familyId));
+};

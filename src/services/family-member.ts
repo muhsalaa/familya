@@ -1,7 +1,9 @@
 import {
   createFamilyMember,
   getFamilyMemberByEmail,
+  getFamilyMemberByUserId,
 } from "@/repository/family-member";
+import { getUserActiveFamilyId } from "@/repository/user";
 
 export const checkUserInvitation = async (email: string) => {
   const invitation = await getFamilyMemberByEmail(email);
@@ -31,4 +33,14 @@ export const createNewUserFamilyMember = async (
     invitationStatus: "ACCEPTED",
     invitationExpiry: new Date(),
   });
+};
+
+export const findUserRole = async (userId: string) => {
+  const user = await getUserActiveFamilyId(userId);
+  const familyMembers = await getFamilyMemberByUserId(userId);
+
+  return (
+    familyMembers?.find((member) => member.familyId === user?.activeFamilyId)
+      ?.role || "GUEST"
+  );
 };

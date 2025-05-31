@@ -10,7 +10,7 @@ export const updateUserData = async (
   await db.update(user).set(userData).where(eq(user.id, userId));
 };
 
-export const getUserWithFamilyData = async (userId: string) => {
+export const getUserWithFamily = async (userId: string) => {
   return db.query.user.findFirst({
     where: eq(user.id, userId),
     with: {
@@ -35,6 +35,15 @@ export const getUserWithFamilyData = async (userId: string) => {
         },
         orderBy: (familyMember, { asc }) => [asc(familyMember.createdAt)],
       },
+    },
+  });
+};
+
+export const getUserActiveFamilyId = async (userId: string) => {
+  return db.query.user.findFirst({
+    where: eq(user.id, userId),
+    columns: {
+      activeFamilyId: true,
     },
   });
 };

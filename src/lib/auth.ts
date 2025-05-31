@@ -1,6 +1,6 @@
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
-import { magicLink } from "better-auth/plugins";
+import { customSession, magicLink } from "better-auth/plugins";
 import { createAuthMiddleware, APIError } from "better-auth/api";
 
 import { db } from "./db";
@@ -8,7 +8,10 @@ import { resend } from "./email-client";
 import { user, session, account, verification } from "./db/schema";
 import { devAndProd } from "../utils/dev-and-prod";
 import { EMAIL_PROVIDER_WHITELIST } from "../configs/auth";
-import { createNewUserFamilyMember } from "@/services/family-member";
+import {
+  createNewUserFamilyMember,
+  findUserRole,
+} from "@/services/family-member";
 import { createNewFamily } from "@/services/family";
 import { updateUser } from "@/services/user";
 

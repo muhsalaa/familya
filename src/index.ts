@@ -2,6 +2,7 @@ import { Hono } from "hono";
 
 import { authRoutes } from "@/routes/auth";
 import { userRoutes } from "@/routes/user";
+import { familyRoutes } from "@/routes/family";
 
 import { SessionType, UserType } from "@/lib/auth";
 import { corsMiddleware } from "@/middleware/cors";
@@ -30,5 +31,6 @@ app.use("*", authMiddleware);
 // routes
 app.route("/auth", authRoutes);
 app.route("/user", userRoutes);
+app.route("/family", familyRoutes);
 
 export default app;

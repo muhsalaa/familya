@@ -12,3 +12,9 @@ export const getFamilyMemberByEmail = async (email: string) => {
     where: eq(familyMember.invitationEmail, email),
   });
 };
+
+export const getFamilyMemberByUserId = async (userId: string) => {
+  return await db.query.familyMember.findMany({
+    where: eq(familyMember.userId, userId),
+  });
+};
