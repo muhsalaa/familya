@@ -1,19 +1,19 @@
 import { magicLinkClient } from 'better-auth/client/plugins';
 import { createAuthClient } from 'better-auth/react';
-import { z } from 'zod';
+import { string, object, email, pipe, minLength, InferOutput } from 'valibot';
 
 import { env } from '@/config/env';
 
-export const loginInputSchema = z.object({
-  email: z.string().min(1, 'Required').email('Invalid email'),
+export const loginInputSchema = object({
+  email: pipe(string(), email('Invalid email')),
 });
-export const registerInputSchema = z.object({
-  email: z.string().min(1, 'Required').email('Invalid email'),
-  name: z.string().min(1, 'Required'),
+export const registerInputSchema = object({
+  email: pipe(string(), email('Invalid email')),
+  name: pipe(string(), minLength(3, 'Name must be at least 3 characters long')),
 });
 
-export type LoginInput = z.infer<typeof loginInputSchema>;
-export type RegisterInput = z.infer<typeof registerInputSchema>;
+export type LoginInput = InferOutput<typeof loginInputSchema>;
+export type RegisterInput = InferOutput<typeof registerInputSchema>;
 
 export const { signIn, signUp, signOut, useSession, magicLink, getSession } =
   createAuthClient({

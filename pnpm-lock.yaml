@@ -98,9 +98,6 @@ importers:
       valibot:
         specifier: ^0.41.0
         version: 0.41.0(typescript@5.7.3)
-      zod:
-        specifier: ^3.24.2
-        version: 3.24.2
       zustand:
         specifier: ^5.0.5
         version: 5.0.5(@types/react@19.0.10)(react@19.0.0)

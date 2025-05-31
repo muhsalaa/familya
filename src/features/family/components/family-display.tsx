@@ -11,7 +11,7 @@ import { toast } from 'sonner';
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useUser } from '@/hooks/use-user';
 
 export function FamilyDisplay() {
@@ -23,8 +23,8 @@ export function FamilyDisplay() {
   };
 
   return (
-    <>
-      <Card className="mb-4">
+    <div className="space-y-4">
+      <Card>
         <CardContent>
           <div className="flex items-center gap-4">
             <Avatar className="size-24 sm:size-40 rounded-lg">
@@ -52,6 +52,9 @@ export function FamilyDisplay() {
         </CardContent>
       </Card>
       <Card>
+        <CardHeader>
+          <CardTitle>Data Keluarga</CardTitle>
+        </CardHeader>
         <CardContent>
           <dl className="flex flex-col gap-6">
             <InfoDisplay
@@ -101,7 +104,32 @@ export function FamilyDisplay() {
           </dl>
         </CardContent>
       </Card>
-    </>
+      <Card>
+        <CardHeader>
+          <CardTitle>Nomor Penting</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <dl className="flex flex-col gap-6">
+            <InfoDisplay
+              title={
+                <>
+                  <User /> Nomor PDAM
+                </>
+              }
+              text="9983489304"
+            />
+            <InfoDisplay
+              title={
+                <>
+                  <User /> Nomor PLN
+                </>
+              }
+              text="9983489304"
+            />
+          </dl>
+        </CardContent>
+      </Card>
+    </div>
   );
 }
 
@@ -122,7 +150,6 @@ const InfoDisplay = ({
       <dd
         className={clsx(
           text ? 'text-primary' : 'text-muted-foreground/40 italic',
-          'text-lg',
         )}
       >
         {text || emptyText}

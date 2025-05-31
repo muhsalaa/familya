@@ -21,7 +21,7 @@ export const AppLayout = ({
 
   if (isLoading) {
     return (
-      <div className="p-4">
+      <div className="p-4 max-w-5xl">
         <div className="bg-loading w-full h-12 rounded animate-pulse mb-6"></div>
         <div className="bg-loading w-full h-[10vh] rounded animate-pulse mb-6"></div>
         <div className="bg-loading w-full h-[20vh] rounded animate-pulse"></div>
@@ -38,7 +38,7 @@ export const AppLayout = ({
   const isAuthorizedAction = checkRolesPermissionAction(authorizedRolesAction);
 
   return (
-    <div className="p-4">
+    <div className="p-4 max-w-5xl">
       <div className="flex items-center justify-between gap-4 w-full mb-4">
         <h1 className="text-2xl font-bold">{title}</h1>
         {action && isAuthorizedAction ? action : null}

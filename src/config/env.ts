@@ -1,9 +1,9 @@
-import * as z from 'zod';
+import { string, object, optional, safeParse, flatten } from 'valibot';
 
 const createEnv = () => {
-  const EnvSchema = z.object({
-    API_URL: z.string(),
-    BETTER_AUTH_URL: z.string().optional().default('http://localhost:3000'),
+  const EnvSchema = object({
+    API_URL: string(),
+    BETTER_AUTH_URL: optional(string(), 'http://localhost:3000'),
   });
 
   const envVars = Object.entries(import.meta.env).reduce<
@@ -16,20 +16,18 @@ const createEnv = () => {
     return acc;
   }, {});
 
-  const parsedEnv = EnvSchema.safeParse(envVars);
+  const parsedEnv = safeParse(EnvSchema, envVars);
 
   if (!parsedEnv.success) {
     throw new Error(
       `Invalid env provided.
-The following variables are missing or invalid:
-${Object.entries(parsedEnv.error.flatten().fieldErrors)
-  .map(([k, v]) => `- ${k}: ${v}`)
-  .join('\n')}
-`,
+  The following variables are missing or invalid:
+  ${Object.keys(flatten(parsedEnv.issues).nested!).join(', ')}
+  `,
     );
   }
 
-  return parsedEnv.data;
+  return parsedEnv.output;
 };
 
 export const env = createEnv();

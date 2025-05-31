@@ -8,7 +8,7 @@ export const logger: Middleware = (config) => (set, get, api) =>
       set(args);
       const nextState = get();
 
-      if (process.env.NODE_ENV === 'development') {
+      if (import.meta.env.DEV) {
         console.groupCollapsed(
           `%c---------- %cZUSTAND UPDATE LOG %c@ ${new Date().toLocaleTimeString(
             'en-US',

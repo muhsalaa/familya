@@ -41,7 +41,7 @@ const getBreadcrumbs = (pathname: string): BreadcrumbItem[] => {
 export function Header() {
   const location = useLocation();
   const isNotFound = useStore((state) => state.isNotFound);
-  const { userData, isLoading, isRefetching } = useUser();
+  const { userData, isLoading } = useUser();
 
   const breadcrumbs = getBreadcrumbs(location.pathname);
 
@@ -74,7 +74,7 @@ export function Header() {
         )}
       </div>
       <div className="ml-auto mr-4">
-        {isLoading || isRefetching ? (
+        {isLoading ? (
           <div className="h-10 w-10 rounded-lg bg-loading animate-pulse"></div>
         ) : (
           <Avatar className="h-10 w-10 rounded-lg">

@@ -37,7 +37,7 @@ import { signOut } from '@/lib/auth';
 
 export function NavUser() {
   const { isMobile } = useSidebar();
-  const { userData, isLoading, isRefetching } = useUser();
+  const { userData, isLoading } = useUser();
   const { mutateAsync: updateUser } = useUpdateUser();
   const navigate = useNavigate();
 
@@ -50,7 +50,7 @@ export function NavUser() {
     }
   };
 
-  if (isLoading || isRefetching) {
+  if (isLoading) {
     return (
       <div className="h-12 w-full bg-loading animate-pulse rounded-sm"></div>
     );

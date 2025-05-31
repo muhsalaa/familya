@@ -1,4 +1,4 @@
-import { zodResolver } from '@hookform/resolvers/zod';
+import { valibotResolver } from '@hookform/resolvers/valibot';
 import * as React from 'react';
 import { useForm } from 'react-hook-form';
 import { Link, useSearchParams } from 'react-router';
@@ -33,7 +33,7 @@ export function LoginForm() {
 
   const [searchParams] = useSearchParams();
   const form = useForm<LoginInput>({
-    resolver: zodResolver(loginInputSchema),
+    resolver: valibotResolver(loginInputSchema),
     defaultValues: {
       email: '',
     },

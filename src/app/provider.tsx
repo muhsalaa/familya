@@ -1,6 +1,6 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
-import { AlertCircle } from 'lucide-react';
+import { AlertCircle, CheckCircle } from 'lucide-react';
 import * as React from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 
@@ -28,7 +28,8 @@ export const AppProvider = ({ children }: AppProviderProps) => {
           {import.meta.env.DEV && <ReactQueryDevtools />}
           <Toaster
             icons={{
-              error: <AlertCircle className="h-5 w-5 mt-1" />,
+              error: <AlertCircle className="h-5 w-5" />,
+              success: <CheckCircle className="h-5 w-5" />,
             }}
           />
           <ThemeProvider>
