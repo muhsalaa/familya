@@ -31,7 +31,7 @@ import { useUpdateFamily } from '@/features/family/api';
 import { useUser } from '@/hooks/use-user';
 
 const FamilyInputSchema = object({
-  familyName: pipe(string(), minLength(3, 'Nama keluarga minimal 3 karakter')),
+  familyName: pipe(string(), minLength(1, 'Nama keluarga harus diisi')),
   familyVision: string(),
   familyMission: string(),
   homeAddress: string(),

@@ -8,8 +8,8 @@ export const getUser = (): Promise<IUser> => {
   return api.get('/user');
 };
 
-export const updateUser = (user: Partial<IUser>): Promise<IUser> => {
-  return api.put('/user', user);
+export const updateUserActiveFamily = (familyId: string): Promise<void> => {
+  return api.put('/user/change-active-family', { familyId });
 };
 
 export const useGetUser = ({
@@ -29,13 +29,14 @@ export const useGetUser = ({
   });
 };
 
-export const useUpdateUser = () => {
+export const useUpdateUserActiveFamily = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: updateUser,
+    mutationFn: updateUserActiveFamily,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.getUser() });
     },
+    retry: 0,
   });
 };

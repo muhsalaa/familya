@@ -8,7 +8,7 @@ import {
 } from 'lucide-react';
 import { useNavigate } from 'react-router';
 
-import { useUpdateUser } from '@/api/user';
+import { useUpdateUserActiveFamily } from '@/api/user';
 import { ModeToggle } from '@/components/layouts/dashboard/mode-toggle';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import {
@@ -38,14 +38,12 @@ import { signOut } from '@/lib/auth';
 export function NavUser() {
   const { isMobile } = useSidebar();
   const { userData, isLoading } = useUser();
-  const { mutateAsync: updateUser } = useUpdateUser();
+  const { mutateAsync: updateUserActiveFamily } = useUpdateUserActiveFamily();
   const navigate = useNavigate();
 
-  const updateUserActiveFamily = async (familyId: string) => {
+  const updateUserActiveFamilyHandler = async (familyId: string) => {
     if (familyId !== userData.activeFamilyId) {
-      await updateUser({
-        activeFamilyId: familyId,
-      });
+      await updateUserActiveFamily(familyId);
       navigate('/app');
     }
   };
@@ -104,7 +102,7 @@ export function NavUser() {
                     }
                     key={member.id}
                     onClick={() => {
-                      updateUserActiveFamily(member.familyId);
+                      updateUserActiveFamilyHandler(member.familyId);
                     }}
                   >
                     <Avatar className="h-8 w-8 rounded-lg">
