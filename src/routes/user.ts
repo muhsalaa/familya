@@ -1,8 +1,10 @@
 import { Hono } from "hono";
-import { getUserWithFamilyData, updateUser } from "@/services/user";
+import {
+  getUserWithFamilyData,
+  updateUserActiveFamilyId,
+} from "@/services/user";
 import { SaveSessionType, UserType } from "@/lib/auth";
 import { routeGuard } from "@/middleware/route-guard";
-import { User } from "@/entity/user";
 
 export const userRoutes = new Hono<{
   Variables: {
@@ -18,11 +20,12 @@ userRoutes.get("/", async (c) => {
   return c.json(family);
 });
 
-userRoutes.put("/", async (c) => {
+userRoutes.put("/change-active-family", async (c) => {
   const session = c.get("session");
 
-  const data: Partial<User> = await c.req.json();
+  const data: { familyId: string } = await c.req.json();
 
-  await updateUser(session.userId, data);
+  await updateUserActiveFamilyId(session.userId, data.familyId);
+
   return c.json({ message: "User updated successfully" });
 });

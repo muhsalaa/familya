@@ -15,5 +15,12 @@ export const updateFamilyData = async (
   familyId: string,
   familyData: Partial<Family>
 ) => {
-  return updateFamily(familyId, familyData);
+  return updateFamily(familyId, {
+    familyName: familyData.familyName,
+    familyVision: familyData.familyVision,
+    familyMission: familyData.familyMission,
+    homeAddress: familyData.homeAddress,
+    postalCode: familyData.postalCode,
+    familyImage: familyData.familyImage,
+  });
 };

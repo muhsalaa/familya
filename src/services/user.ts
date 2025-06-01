@@ -1,8 +1,12 @@
-import { User } from "@/entity/user";
 import { getUserWithFamily, updateUserData } from "@/repository/user";
 
-export const updateUser = async (userId: string, userData: Partial<User>) => {
-  await updateUserData(userId, userData);
+export const updateUserActiveFamilyId = async (
+  userId: string,
+  activeFamilyId: string
+) => {
+  await updateUserData(userId, {
+    activeFamilyId,
+  });
 };
 
 export const getUserWithFamilyData = async (userId: string) => {

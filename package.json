@@ -16,7 +16,8 @@
     "drizzle-orm": "^0.43.1",
     "hono": "^4.7.7",
     "pg": "^8.14.1",
-    "resend": "^4.3.0"
+    "resend": "^4.3.0",
+    "valibot": "^0.41.0"
   },
   "devDependencies": {
     "@better-auth/cli": "^1.2.7",
