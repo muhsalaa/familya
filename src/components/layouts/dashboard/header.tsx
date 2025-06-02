@@ -13,7 +13,6 @@ import {
 import { Separator } from '@/components/ui/separator';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { buildCrumbs, paths as pathsConfig } from '@/config/paths';
-import { useUser } from '@/hooks/use-user';
 import { useStore } from '@/lib/store';
 
 interface BreadcrumbItem {
@@ -40,8 +39,12 @@ const getBreadcrumbs = (pathname: string): BreadcrumbItem[] => {
 
 export function Header() {
   const location = useLocation();
+
   const isNotFound = useStore((state) => state.isNotFound);
-  const { userData, isLoading } = useUser();
+  const isLoadingUser = useStore((state) => state.isLoadingUser);
+  const familyImage = useStore((state) => state.familyImage);
+  const familyNameDisplay = useStore((state) => state.familyNameDisplay);
+  const familyName = useStore((state) => state.familyName);
 
   const breadcrumbs = getBreadcrumbs(location.pathname);
 
@@ -74,17 +77,17 @@ export function Header() {
         )}
       </div>
       <div className="ml-auto mr-4">
-        {isLoading ? (
+        {isLoadingUser ? (
           <div className="h-10 w-10 rounded-lg bg-loading animate-pulse"></div>
         ) : (
           <Avatar className="h-10 w-10 rounded-lg">
             <AvatarImage
-              src={userData.familyImage}
-              alt={userData.familyNameDisplay}
+              src={familyImage}
+              alt={familyNameDisplay}
               className="object-cover"
             />
             <AvatarFallback className="rounded-lg">
-              {userData.familyName?.[0]}
+              {familyName?.[0]}
             </AvatarFallback>
           </Avatar>
         )}

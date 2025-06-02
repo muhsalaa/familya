@@ -81,11 +81,11 @@ const createAppRouter = () =>
             },
           ],
         },
-        {
-          path: '*',
-          lazy: () => import('./routes/not-found').then(convert()),
-        },
       ],
+    },
+    {
+      path: paths.error.path,
+      lazy: () => import('./routes/error').then(convert()),
     },
     {
       path: '*',

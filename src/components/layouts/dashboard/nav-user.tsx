@@ -32,23 +32,32 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
-import { useUser } from '@/hooks/use-user';
 import { signOut } from '@/lib/auth';
+import { useStore } from '@/lib/store';
 
 export function NavUser() {
+  const isLoadingUser = useStore((state) => state.isLoadingUser);
+  const activeFamilyId = useStore((state) => state.activeFamilyId);
+  const familyMembers = useStore((state) => state.familyMembers);
+  const familyNameDisplay = useStore((state) => state.familyNameDisplay);
+  const familyImage = useStore((state) => state.familyImage);
+  const name = useStore((state) => state.name);
+  const isFamilyHead = useStore((state) => state.isFamilyHead);
+  const familyName = useStore((state) => state.familyName);
+
   const { isMobile } = useSidebar();
-  const { userData, isLoading } = useUser();
+
   const { mutateAsync: updateUserActiveFamily } = useUpdateUserActiveFamily();
   const navigate = useNavigate();
 
   const updateUserActiveFamilyHandler = async (familyId: string) => {
-    if (familyId !== userData.activeFamilyId) {
+    if (familyId !== activeFamilyId) {
       await updateUserActiveFamily(familyId);
       navigate('/app');
     }
   };
 
-  if (isLoading) {
+  if (isLoadingUser) {
     return (
       <div className="h-12 w-full bg-loading animate-pulse rounded-sm"></div>
     );
@@ -65,19 +74,19 @@ export function NavUser() {
             >
               <Avatar className="h-8 w-8 rounded-lg">
                 <AvatarImage
-                  src={userData.familyImage}
-                  alt={userData.familyNameDisplay}
+                  src={familyImage}
+                  alt={familyNameDisplay}
                   className="object-cover"
                 />
                 <AvatarFallback className="rounded-lg">
-                  {userData.familyName?.[0]}
+                  {familyName?.[0]}
                 </AvatarFallback>
               </Avatar>
               <div className="grid flex-1 text-left text-sm leading-tight">
                 <span className="truncate font-semibold">
-                  {userData.familyNameDisplay}
+                  {familyNameDisplay}
                 </span>
-                <span className="truncate text-xs">{userData.name}</span>
+                <span className="truncate text-xs">{name}</span>
               </div>
               <ChevronsUpDown className="ml-auto size-4" />
             </SidebarMenuButton>
@@ -93,10 +102,10 @@ export function NavUser() {
                 Keluarga
               </DropdownMenuLabel>
               <div className="flex flex-col gap-1">
-                {userData.familyMembers?.map((member) => (
+                {familyMembers?.map((member) => (
                   <DropdownMenuItem
                     className={
-                      userData.activeFamilyId === member.familyId
+                      activeFamilyId === member.familyId
                         ? 'bg-sidebar-accent hover:!bg-sidebar-accent'
                         : ''
                     }
@@ -132,7 +141,7 @@ export function NavUser() {
               </DropdownMenuLabel>
               <ModeToggle />
             </DropdownMenuGroup>
-            {userData.isFamilyHead && (
+            {isFamilyHead && (
               <>
                 <DropdownMenuSeparator />
                 <div className="flex items-center w-full">

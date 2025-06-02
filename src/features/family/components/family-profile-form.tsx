@@ -28,7 +28,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { paths } from '@/config/paths';
 import { useUpdateFamily } from '@/features/family/api';
-import { useUser } from '@/hooks/use-user';
+import { useStore } from '@/lib/store';
 
 const FamilyInputSchema = object({
   familyName: pipe(string(), minLength(1, 'Nama keluarga harus diisi')),
@@ -50,16 +50,24 @@ type FamilyInputData = InferOutput<typeof FamilyInputSchema>;
 
 export const FamilyProfileForm = () => {
   const navigate = useNavigate();
-  const { userData } = useUser();
+
+  const familyName = useStore((state) => state.familyName);
+  const familyVision = useStore((state) => state.familyVision);
+  const familyMission = useStore((state) => state.familyMission);
+  const homeAddress = useStore((state) => state.homeAddress);
+  const postalCode = useStore((state) => state.postalCode);
+  const familyImage = useStore((state) => state.familyImage);
+  const activeFamilyId = useStore((state) => state.activeFamilyId);
+
   const form = useForm<FamilyInputData>({
     resolver: valibotResolver(FamilyInputSchema),
     defaultValues: {
-      familyName: userData?.family?.familyName || '',
-      familyVision: userData?.family?.familyVision || '',
-      familyMission: userData?.family?.familyMission || '',
-      homeAddress: userData?.family?.homeAddress || '',
-      postalCode: userData?.family?.postalCode || '',
-      familyImage: userData?.family?.familyImage || '',
+      familyName: familyName,
+      familyVision: familyVision,
+      familyMission: familyMission,
+      homeAddress: homeAddress,
+      postalCode: postalCode,
+      familyImage: familyImage,
     },
   });
 
@@ -71,7 +79,7 @@ export const FamilyProfileForm = () => {
   });
 
   const handleSubmit = (data: FamilyInputData) => {
-    updateFamily({ familyId: userData.activeFamilyId!, family: data });
+    updateFamily({ familyId: activeFamilyId!, family: data });
   };
 
   return (

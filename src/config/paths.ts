@@ -5,6 +5,10 @@ export const paths = {
     path: '/',
     getHref: () => '/',
   },
+  error: {
+    path: '/error',
+    getHref: () => '/error',
+  },
   auth: {
     root: {
       path: 'auth',

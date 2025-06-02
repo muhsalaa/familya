@@ -1,5 +1,6 @@
 import { NotFound } from '@/components/common/not-found';
 import { usePermissions } from '@/hooks/use-permissions';
+import { useStore } from '@/lib/store';
 import { UserRole } from '@/types/api';
 
 type AppLayoutProps = React.PropsWithChildren & {
@@ -16,10 +17,13 @@ export const AppLayout = ({
   action,
   authorizedRolesAction,
 }: AppLayoutProps) => {
-  const { checkRolesPermissionAccess, checkRolesPermissionAction, isLoading } =
-    usePermissions();
+  const isLoadingUser = useStore((state) => state.isLoadingUser);
+  const role = useStore((state) => state.roleInFamily);
 
-  if (isLoading) {
+  const { checkRolesPermissionAccess, checkRolesPermissionAction } =
+    usePermissions(role);
+
+  if (isLoadingUser) {
     return (
       <div className="p-4 max-w-5xl">
         <div className="bg-loading w-full h-12 rounded animate-pulse mb-6"></div>

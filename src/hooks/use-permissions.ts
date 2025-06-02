@@ -1,14 +1,11 @@
 import { useLocation } from 'react-router';
 
 import { routePermissions } from '@/config/permissions';
-import { useUser } from '@/hooks/use-user';
-import { UserRole } from '@/types/api';
+import type { UserRole } from '@/types/api';
 
-export const usePermissions = () => {
+export const usePermissions = (role: UserRole) => {
   const location = useLocation();
-  const { userData, isLoading } = useUser();
 
-  const role = userData.roleInFamily;
   const authorizedRoles =
     routePermissions[location.pathname as keyof typeof routePermissions];
 
@@ -23,10 +20,7 @@ export const usePermissions = () => {
   };
 
   return {
-    userData,
-    role,
     checkRolesPermissionAccess,
     checkRolesPermissionAction,
-    isLoading,
   };
 };

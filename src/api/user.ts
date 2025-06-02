@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { api } from '@/lib/api-client';
-import { QueryConfig, queryKeys } from '@/lib/react-query';
+import { queryKeys } from '@/lib/react-query';
 import { IUser } from '@/types/api';
 
 export const getUser = (): Promise<IUser> => {
@@ -12,20 +12,12 @@ export const updateUserActiveFamily = (familyId: string): Promise<void> => {
   return api.put('/user/change-active-family', { familyId });
 };
 
-export const useGetUser = ({
-  queryConfig,
-  enabled = true,
-}: {
-  queryConfig?: QueryConfig<typeof getUser>;
-  enabled?: boolean;
-} = {}) => {
+export const useGetUser = () => {
   return useQuery({
     queryKey: queryKeys.getUser(),
     queryFn: getUser,
-    retry: 2,
+    retry: false,
     staleTime: Infinity,
-    enabled,
-    ...queryConfig,
   });
 };
 
@@ -37,6 +29,6 @@ export const useUpdateUserActiveFamily = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.getUser() });
     },
-    retry: 0,
+    retry: false,
   });
 };

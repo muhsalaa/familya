@@ -1,12 +1,15 @@
 import { create } from 'zustand';
 
-import { logger } from './middleware/logger';
-import { createUISlice, UISlice } from './slices/ui';
+import { createUISlice, UISlice } from '@/lib/store/slices/ui';
+import { createUserSlice, UserSlice } from '@/lib/store/slices/user';
 
-type BoundType = UISlice;
+import { logger } from './middleware/logger';
+
+type BoundType = UISlice & UserSlice;
 
 export const useStore = create<BoundType>(
   logger((...args) => ({
     ...createUISlice(...args),
+    ...createUserSlice(...args),
   })),
 );
