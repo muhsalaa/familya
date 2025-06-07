@@ -14,12 +14,14 @@ import {
   literal,
   safeParse,
   flatten,
+  maxLength,
 } from "valibot";
 import {
   generateErrorResponse,
   generateSuccessResponse,
 } from "@/helpers/response";
-import { errorConfigs, statusCode } from "@/configs/reqres";
+import { statusCode } from "@/configs/reqres";
+import { actions } from "@/configs/locale";
 
 export const familyRoutes = new Hono<{
   Variables: {
@@ -29,14 +31,40 @@ export const familyRoutes = new Hono<{
 }>().use(routeGuard);
 
 familyRoutes.put("/:id", async (c) => {
+  const lang = c.get("language") as "en" | "id";
+
   const FamilyInputSchema = object({
-    familyName: pipe(string(), minLength(1)),
-    familyVision: string(),
-    familyMission: string(),
-    homeAddress: string(),
-    postalCode: union([pipe(string(), length(5), regex(/^\d+$/)), literal("")]),
-    familyImage: string(),
+    familyName: pipe(
+      string(),
+      minLength(1, actions.validation.required("familyName", lang)),
+      maxLength(120, actions.validation.maxLength(120, "familyName", lang))
+    ),
+    familyVision: pipe(
+      string(),
+      maxLength(500, actions.validation.maxLength(500, "familyVision", lang))
+    ),
+    familyMission: pipe(
+      string(),
+      maxLength(2500, actions.validation.maxLength(2500, "familyMission", lang))
+    ),
+    homeAddress: pipe(
+      string(),
+      maxLength(500, actions.validation.maxLength(500, "homeAddress", lang))
+    ),
+    postalCode: union([
+      pipe(
+        string(),
+        length(5, actions.validation.length(5, "postalCode", lang)),
+        regex(/^\d+$/, actions.validation.regex("postalCode", lang))
+      ),
+      literal(""),
+    ]),
+    familyImage: pipe(
+      string(),
+      maxLength(1000, actions.validation.maxLength(1000, "familyImage", lang))
+    ),
   });
+
   const familyId = c.req.param("id");
   const body = await c.req.json();
 
@@ -46,7 +74,7 @@ familyRoutes.put("/:id", async (c) => {
     const issues = flatten(validatedBody.issues);
     const error = generateErrorResponse({
       issues: issues.nested,
-      ...errorConfigs.validationError,
+      code: statusCode.validationError,
     });
 
     return c.json(error, statusCode.validationError);

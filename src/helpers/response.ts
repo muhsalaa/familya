@@ -1,23 +1,21 @@
-import { errorConfigs, statusCode } from "@/configs/reqres";
+import { locale } from "@/configs/locale";
+import { statusCode } from "@/configs/reqres";
 
 export const generateErrorResponse = ({
   issues,
-  code = errorConfigs.internalError.code,
-  message = errorConfigs.internalError.message,
-  type = errorConfigs.internalError.type,
+  code = statusCode.internalError,
+  message,
   customMeta,
-  messageCode = errorConfigs.internalError.messageCode,
+  lang = "en",
 }: {
   issues?: Record<string, [string, ...string[]] | undefined>;
   code?: number;
   message?: string;
-  type?: string;
   customMeta?: Record<string, any>;
-  messageCode?: string;
+  lang?: "en" | "id";
 }) => {
   const error = {
-    message,
-    messageCode,
+    message: message || locale[lang][code as keyof (typeof locale)["en"]],
     success: false,
     code,
     details: issues
@@ -29,7 +27,7 @@ export const generateErrorResponse = ({
     meta: {
       timestamp: new Date().toISOString(),
       documentationUrl: "",
-      errorType: type,
+      lang,
       ...customMeta,
     },
   };
@@ -43,6 +41,7 @@ export const generateSuccessResponse = <T>({
   customMeta,
   data,
   pagination,
+  lang = "en",
 }: {
   message?: string;
   code?: number;
@@ -54,6 +53,7 @@ export const generateSuccessResponse = <T>({
     currentPage: number;
     pageSize: number;
   };
+  lang?: "en" | "id";
 }) => {
   const success = {
     message,
@@ -63,6 +63,7 @@ export const generateSuccessResponse = <T>({
       timestamp: new Date().toISOString(),
       documentationUrl: "",
       pagination,
+      lang,
       ...customMeta,
     },
     data,

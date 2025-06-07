@@ -7,6 +7,7 @@ import { familyRoutes } from "@/routes/family";
 import { SessionType, UserType } from "@/lib/auth";
 import { corsMiddleware } from "@/middleware/cors";
 import { authMiddleware } from "@/middleware/auth";
+import { languageMiddleware } from "@/middleware/language";
 
 const appBase = new Hono<{
   Variables: {
@@ -27,6 +28,7 @@ const app = appBase.basePath("/api");
 // middleware
 app.use("*", corsMiddleware);
 app.use("*", authMiddleware);
+app.use("*", languageMiddleware);
 
 // routes
 app.route("/auth", authRoutes);

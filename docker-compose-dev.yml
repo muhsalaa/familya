@@ -10,7 +10,10 @@ services:
       - CLIENT_BASE_URL=http://localhost:5173
       - RESEND_API_KEY=re_gcoTnnZw_7125YcXKf3DNTTuFaTxvpaYU
     volumes:
+      # link to local directory (current directory), so the files will mirror in the container
+      # this is useful to develop without need to rebuild the container
       - .:/app
+      # useing container node modules instead of host machine to avoid conflict
       - /app/node_modules
     ports:
       - "3000:3000"
@@ -27,6 +30,7 @@ services:
     ports:
       - "5432:5432"
     volumes:
+      # using named volume postgress, and the data location inside container
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres"]
@@ -34,5 +38,6 @@ services:
       timeout: 5s
       retries: 5
 
+# this is named volume, managed by docker. will not lost even the container is removed
 volumes:
   postgres_data:

@@ -7,6 +7,7 @@ import {
   pgEnum,
   uuid,
   AnyPgColumn,
+  jsonb,
 } from "drizzle-orm/pg-core";
 
 export const user = pgTable("user", {
@@ -78,6 +79,9 @@ export const family = pgTable("family", {
   familyImage: text("family_image"),
   homeAddress: text("home_address"),
   postalCode: text("postal_code"),
+  importantNumbers: jsonb("important_numbers")
+    .$type<Array<{ title: string; value: number; copiable: boolean }>>()
+    .default([]),
   createdAt: timestamp("created_at").notNull().defaultNow(),
   updatedAt: timestamp("updated_at").notNull().defaultNow(),
 });
