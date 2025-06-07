@@ -1,4 +1,5 @@
 import { valibotResolver } from '@hookform/resolvers/valibot';
+import { AlertCircleIcon } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router';
 import { toast } from 'sonner';
@@ -13,7 +14,9 @@ import {
   union,
   literal,
 } from 'valibot';
+import { useShallow } from 'zustand/react/shallow';
 
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import {
@@ -51,13 +54,25 @@ type FamilyInputData = InferOutput<typeof FamilyInputSchema>;
 export const FamilyProfileForm = () => {
   const navigate = useNavigate();
 
-  const familyName = useStore((state) => state.familyName);
-  const familyVision = useStore((state) => state.familyVision);
-  const familyMission = useStore((state) => state.familyMission);
-  const homeAddress = useStore((state) => state.homeAddress);
-  const postalCode = useStore((state) => state.postalCode);
-  const familyImage = useStore((state) => state.familyImage);
-  const activeFamilyId = useStore((state) => state.activeFamilyId);
+  const [
+    familyName,
+    familyVision,
+    familyMission,
+    homeAddress,
+    postalCode,
+    familyImage,
+    activeFamilyId,
+  ] = useStore(
+    useShallow((state) => [
+      state.familyName,
+      state.familyVision,
+      state.familyMission,
+      state.homeAddress,
+      state.postalCode,
+      state.familyImage,
+      state.activeFamilyId,
+    ]),
+  );
 
   const form = useForm<FamilyInputData>({
     resolver: valibotResolver(FamilyInputSchema),
@@ -71,12 +86,19 @@ export const FamilyProfileForm = () => {
     },
   });
 
-  const { mutate: updateFamily, isPending } = useUpdateFamily({
+  const {
+    mutate: updateFamily,
+    isPending,
+    error,
+    isError,
+  } = useUpdateFamily({
     onSuccess: () => {
       toast.success('Data keluarga berhasil diperbarui');
       navigate(paths.app.family.profile.root.getHref());
     },
   });
+
+  console.log({ error });
 
   const handleSubmit = (data: FamilyInputData) => {
     updateFamily({ familyId: activeFamilyId!, family: data });
@@ -85,6 +107,20 @@ export const FamilyProfileForm = () => {
   return (
     <Card>
       <CardContent>
+        {isError && (
+          <Alert variant="destructive" className="mb-6">
+            <AlertCircleIcon />
+            <AlertTitle>Terjadi Kesalahan.</AlertTitle>
+            <AlertDescription>
+              <p>{error.message}.</p>
+              <ul className="list-inside list-disc text-sm">
+                {error?.details?.map((error) => (
+                  <li key={error.field}>{error.error}</li>
+                ))}
+              </ul>
+            </AlertDescription>
+          </Alert>
+        )}
         <Form {...form}>
           <form
             onSubmit={form.handleSubmit(handleSubmit)}

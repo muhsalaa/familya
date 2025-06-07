@@ -37,6 +37,6 @@ api.interceptors.response.use(
       window.location.href = paths.auth.login.getHref(redirectTo);
     }
 
-    return Promise.reject(error);
+    return Promise.reject(error.response?.data);
   },
 );

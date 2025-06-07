@@ -42,6 +42,7 @@ export interface IFamily {
   familyVision?: string;
   familyMission?: string;
   familyImage?: string;
+  importantNumbers?: Array<{ title: string; value: number; copiable: boolean }>;
   homeAddress?: string;
   postalCode?: string;
   head: IFamilyHead;
@@ -65,4 +66,19 @@ export interface IUser {
 export type AuthResponse = {
   jwt: string;
   user: IUser;
+};
+
+export type ApiError = {
+  message: string;
+  success: boolean;
+  code: number;
+  details?: {
+    field: string;
+    error: string;
+  }[];
+  meta: {
+    timestamp: string;
+    documentationUrl: string;
+    lang: string;
+  };
 };

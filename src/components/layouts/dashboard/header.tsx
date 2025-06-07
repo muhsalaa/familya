@@ -1,5 +1,6 @@
 import React from 'react';
 import { useLocation, Link } from 'react-router';
+import { useShallow } from 'zustand/react/shallow';
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import {
@@ -40,11 +41,21 @@ const getBreadcrumbs = (pathname: string): BreadcrumbItem[] => {
 export function Header() {
   const location = useLocation();
 
-  const isNotFound = useStore((state) => state.isNotFound);
-  const isLoadingUser = useStore((state) => state.isLoadingUser);
-  const familyImage = useStore((state) => state.familyImage);
-  const familyNameDisplay = useStore((state) => state.familyNameDisplay);
-  const familyName = useStore((state) => state.familyName);
+  const [
+    familyImage,
+    familyNameDisplay,
+    familyName,
+    isLoadingUser,
+    isNotFound,
+  ] = useStore(
+    useShallow((state) => [
+      state.familyImage,
+      state.familyNameDisplay,
+      state.familyName,
+      state.isLoadingUser,
+      state.isNotFound,
+    ]),
+  );
 
   const breadcrumbs = getBreadcrumbs(location.pathname);
 

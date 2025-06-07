@@ -1,5 +1,7 @@
 import { UseMutationOptions, DefaultOptions } from '@tanstack/react-query';
 
+import { ApiError } from '@/types/api';
+
 export const queryConfig = {
   queries: {
     // throwOnError: true,
@@ -21,7 +23,7 @@ export type MutationConfig<
   MutationFnType extends (...args: any) => Promise<any>,
 > = UseMutationOptions<
   ApiFnReturnType<MutationFnType>,
-  Error,
+  Error & ApiError,
   Parameters<MutationFnType>[0]
 >;
 

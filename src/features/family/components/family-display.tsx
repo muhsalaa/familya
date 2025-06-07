@@ -8,6 +8,7 @@ import {
   User,
 } from 'lucide-react';
 import { toast } from 'sonner';
+import { useShallow } from 'zustand/react/shallow';
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -15,15 +16,31 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useStore } from '@/lib/store';
 
 export function FamilyDisplay() {
-  const familyImage = useStore((state) => state.familyImage);
-  const familyNameDisplay = useStore((state) => state.familyNameDisplay);
-  const activeFamilyId = useStore((state) => state.activeFamilyId);
-  const familyHeadName = useStore((state) => state.familyHeadName);
-  const familyVision = useStore((state) => state.familyVision);
-  const familyMission = useStore((state) => state.familyMission);
-  const homeAddress = useStore((state) => state.homeAddress);
-  const postalCode = useStore((state) => state.postalCode);
-  const familyName = useStore((state) => state.familyName);
+  const [
+    familyImage,
+    familyNameDisplay,
+    activeFamilyId,
+    familyHeadName,
+    familyVision,
+    familyMission,
+    homeAddress,
+    postalCode,
+    familyName,
+  ] = useStore(
+    useShallow((state) => [
+      state.familyImage,
+      state.familyNameDisplay,
+      state.activeFamilyId,
+      state.familyHeadName,
+      state.familyVision,
+      state.familyMission,
+      state.homeAddress,
+      state.postalCode,
+      state.familyName,
+    ]),
+  );
+
+  console.log('rerendered', familyImage);
 
   const handleCopy = (data: string, name: string) => {
     navigator.clipboard.writeText(data);
@@ -35,7 +52,7 @@ export function FamilyDisplay() {
       <Card>
         <CardContent>
           <div className="flex items-center gap-4">
-            <Avatar className="size-24 sm:size-40 rounded-lg">
+            <Avatar className="size-24 sm:size-40 rounded-lg border">
               <AvatarImage
                 src={familyImage}
                 alt={familyNameDisplay}

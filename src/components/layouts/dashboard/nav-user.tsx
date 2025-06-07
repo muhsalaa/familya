@@ -7,6 +7,7 @@ import {
   Send,
 } from 'lucide-react';
 import { useNavigate } from 'react-router';
+import { useShallow } from 'zustand/react/shallow';
 
 import { useUpdateUserActiveFamily } from '@/api/user';
 import { ModeToggle } from '@/components/layouts/dashboard/mode-toggle';
@@ -36,14 +37,27 @@ import { signOut } from '@/lib/auth';
 import { useStore } from '@/lib/store';
 
 export function NavUser() {
-  const isLoadingUser = useStore((state) => state.isLoadingUser);
-  const activeFamilyId = useStore((state) => state.activeFamilyId);
-  const familyMembers = useStore((state) => state.familyMembers);
-  const familyNameDisplay = useStore((state) => state.familyNameDisplay);
-  const familyImage = useStore((state) => state.familyImage);
-  const name = useStore((state) => state.name);
-  const isFamilyHead = useStore((state) => state.isFamilyHead);
-  const familyName = useStore((state) => state.familyName);
+  const [
+    isLoadingUser,
+    activeFamilyId,
+    familyMembers,
+    familyNameDisplay,
+    familyImage,
+    name,
+    isFamilyHead,
+    familyName,
+  ] = useStore(
+    useShallow((state) => [
+      state.isLoadingUser,
+      state.activeFamilyId,
+      state.familyMembers,
+      state.familyNameDisplay,
+      state.familyImage,
+      state.name,
+      state.isFamilyHead,
+      state.familyName,
+    ]),
+  );
 
   const { isMobile } = useSidebar();
 
