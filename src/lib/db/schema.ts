@@ -80,7 +80,7 @@ export const family = pgTable("family", {
   homeAddress: text("home_address"),
   postalCode: text("postal_code"),
   importantNumbers: jsonb("important_numbers")
-    .$type<Array<{ title: string; value: number; copiable: boolean }>>()
+    .$type<Array<{ title: string; value: string }>>()
     .default([]),
   createdAt: timestamp("created_at").notNull().defaultNow(),
   updatedAt: timestamp("updated_at").notNull().defaultNow(),

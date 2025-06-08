@@ -7,7 +7,7 @@ interface Family {
   homeAddress?: string;
   postalCode?: string;
   familyImage?: string;
-  importantNumbers?: Array<{ title: string; value: number; copiable: boolean }>;
+  importantNumbers?: Array<{ title: string; value: string }>;
   createdAt?: Date;
   updatedAt?: Date;
 }

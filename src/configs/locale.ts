@@ -39,6 +39,12 @@ export const actions = {
       }
       return `${field} harus memiliki panjang maksimal ${max} karakter`;
     },
+    maxLengthArray: (max: number, field: string, lang: "en" | "id") => {
+      if (lang === "en") {
+        return `${field} must be at most ${max} items long`;
+      }
+      return `${field} maksimal memiliki panjang ${max} item`;
+    },
     regex: (field: string, lang: "en" | "id") => {
       if (lang === "en") {
         return `${field} has invalid format`;

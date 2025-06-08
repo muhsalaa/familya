@@ -22,5 +22,6 @@ export const updateFamilyData = async (
     homeAddress: familyData.homeAddress,
     postalCode: familyData.postalCode,
     familyImage: familyData.familyImage,
+    importantNumbers: familyData.importantNumbers,
   });
 };

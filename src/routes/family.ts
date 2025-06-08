@@ -15,6 +15,7 @@ import {
   safeParse,
   flatten,
   maxLength,
+  array,
 } from "valibot";
 import {
   generateErrorResponse,
@@ -62,6 +63,27 @@ familyRoutes.put("/:id", async (c) => {
     familyImage: pipe(
       string(),
       maxLength(1000, actions.validation.maxLength(1000, "familyImage", lang))
+    ),
+    importantNumbers: pipe(
+      array(
+        object({
+          title: pipe(
+            string(),
+            minLength(1, actions.validation.required("title", lang)),
+            maxLength(120, actions.validation.maxLength(120, "title", lang))
+          ),
+          value: pipe(
+            string(),
+            regex(/^[^<>&'"]*$/, actions.validation.regex("value", lang)),
+            minLength(1, actions.validation.required("value", lang)),
+            maxLength(200, actions.validation.maxLength(200, "value", lang))
+          ),
+        })
+      ),
+      maxLength(
+        12,
+        actions.validation.maxLengthArray(12, "importantNumbers", lang)
+      )
     ),
   });
 
