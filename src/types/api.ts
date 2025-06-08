@@ -42,7 +42,7 @@ export interface IFamily {
   familyVision?: string;
   familyMission?: string;
   familyImage?: string;
-  importantNumbers?: Array<{ title: string; value: number; copiable: boolean }>;
+  importantNumbers?: Array<{ title: string; value: string }>;
   homeAddress?: string;
   postalCode?: string;
   head: IFamilyHead;

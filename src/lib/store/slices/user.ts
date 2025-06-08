@@ -9,6 +9,7 @@ type State = {
   familyNameDisplay: string;
   familyImage: string;
   familyMembers: IFamilyMember[];
+  importantNumbers: Array<{ title: string; value: string }>;
   familyVision: string;
   familyMission: string;
   familyHeadName: string;
@@ -37,13 +38,16 @@ export const createUserSlice: SliceType<UserSlice> = (set) => ({
   familyVision: '',
   familyMission: '',
   familyHeadName: '',
+  importantNumbers: [],
   homeAddress: '',
   postalCode: '',
   activeFamilyId: '',
   family: null,
   isFamilyHead: false,
   roleInFamily: UserRole.CHILDREN,
-  setUserData: (userData: IUser) =>
+  setUserData: (userData: IUser) => {
+    const importantNumbers = userData.family?.importantNumbers;
+
     set({
       name: userData.name,
       email: userData.email,
@@ -55,6 +59,10 @@ export const createUserSlice: SliceType<UserSlice> = (set) => ({
       familyVision: userData.family?.familyVision || '',
       familyMission: userData.family?.familyMission || '',
       familyHeadName: userData.family?.head.name,
+      importantNumbers:
+        Array.isArray(importantNumbers) && importantNumbers.length > 0
+          ? importantNumbers
+          : [],
       homeAddress: userData.family?.homeAddress || '',
       postalCode: userData.family?.postalCode || '',
       activeFamilyId: userData.activeFamilyId || '',
@@ -66,7 +74,8 @@ export const createUserSlice: SliceType<UserSlice> = (set) => ({
       roleInFamily: userData.familyMembers?.find(
         (member) => member.familyId === userData.activeFamilyId,
       )?.role,
-    }),
+    });
+  },
 });
 
 // {

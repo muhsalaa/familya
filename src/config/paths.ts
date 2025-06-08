@@ -66,7 +66,7 @@ export const paths = {
         edit: {
           path: 'profile/edit',
           getHref: () => '/app/family/profile/edit',
-          name: 'Rubah Profil',
+          name: 'Rubah Data',
           rolesAccess: [UserRole.FATHER, UserRole.MOTHER],
         },
       },

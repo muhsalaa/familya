@@ -3,7 +3,7 @@ import { FamilyProfileForm } from '@/features/family/components/family-profile-f
 
 export default function ProfileEditRoute() {
   return (
-    <AppLayout title="Rubah Profil">
+    <AppLayout title="Rubah Data">
       <FamilyProfileForm />
     </AppLayout>
   );

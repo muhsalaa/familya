@@ -14,17 +14,16 @@ export function DashboardLayout({ children }: React.PropsWithChildren) {
   const setIsLoadingUser = useStore((state) => state.setIsLoadingUser);
 
   useEffect(() => {
-    if (isSuccess && data) {
+    const isPending = isRefetching || isLoading;
+    if (isSuccess && data && !isPending) {
       setUserData(data);
       setIsLoadingUser(false);
     }
-  }, [isSuccess, data]);
 
-  useEffect(() => {
-    if (isRefetching || isLoading) {
+    if (isPending) {
       setIsLoadingUser(true);
     }
-  }, [isRefetching, isLoading]);
+  }, [isSuccess, data, isRefetching, isLoading]);
 
   return (
     <SidebarProvider>

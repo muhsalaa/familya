@@ -26,6 +26,7 @@ export function FamilyDisplay() {
     homeAddress,
     postalCode,
     familyName,
+    importantNumbers,
   ] = useStore(
     useShallow((state) => [
       state.familyImage,
@@ -37,10 +38,9 @@ export function FamilyDisplay() {
       state.homeAddress,
       state.postalCode,
       state.familyName,
+      state.importantNumbers,
     ]),
   );
-
-  console.log('rerendered', familyImage);
 
   const handleCopy = (data: string, name: string) => {
     navigator.clipboard.writeText(data);
@@ -125,27 +125,22 @@ export function FamilyDisplay() {
           <CardTitle>Nomor Penting</CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-muted-foreground/40 italic">
-            Belum ada Nomor Penting ditambahkan
-          </p>
-          {/* <dl className="flex flex-col gap-6">
-            <InfoDisplay
-              title={
-                <>
-                  <User /> Nomor PDAM
-                </>
-              }
-              text="9983489304"
-            />
-            <InfoDisplay
-              title={
-                <>
-                  <User /> Nomor PLN
-                </>
-              }
-              text="9983489304"
-            />
-          </dl> */}
+          {importantNumbers.length > 0 ? (
+            <dl className="flex flex-col gap-6">
+              {importantNumbers.map((number, index) => (
+                <InfoDisplay
+                  key={index}
+                  title={number.title}
+                  text={number.value}
+                  handleCopy={(data, name) => handleCopy(data, name)}
+                />
+              ))}
+            </dl>
+          ) : (
+            <p className="text-muted-foreground/40 italic">
+              Belum ada Nomor Penting ditambahkan
+            </p>
+          )}
         </CardContent>
       </Card>
     </div>
