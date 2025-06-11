@@ -1,3 +1,6 @@
+import { ArrowLeft } from 'lucide-react';
+import { Link } from 'react-router';
+
 import { NotFound } from '@/components/common/not-found';
 import { usePermissions } from '@/hooks/use-permissions';
 import { useStore } from '@/lib/store';
@@ -9,6 +12,7 @@ type AppLayoutProps = React.PropsWithChildren & {
   // roles for action, for cases like a route can be accessed by MOTHER and FATHER
   // but only FATHER allowed to do some actions
   authorizedRolesAction?: ReadonlyArray<UserRole>;
+  backUrl?: string;
 };
 
 export const AppLayout = ({
@@ -16,6 +20,7 @@ export const AppLayout = ({
   title,
   action,
   authorizedRolesAction,
+  backUrl,
 }: AppLayoutProps) => {
   const isLoadingUser = useStore((state) => state.isLoadingUser);
   const role = useStore((state) => state.roleInFamily);
@@ -44,7 +49,14 @@ export const AppLayout = ({
   return (
     <div className="p-4 max-w-5xl">
       <div className="flex items-center justify-between gap-4 w-full mb-4">
-        <h1 className="text-2xl font-bold">{title}</h1>
+        <div className="flex items-center gap-2">
+          {backUrl && (
+            <Link to={backUrl}>
+              <ArrowLeft className="h-5 w-5" />
+            </Link>
+          )}
+          <h1 className="text-2xl font-bold">{title}</h1>
+        </div>
         {action && isAuthorizedAction ? action : null}
       </div>
       {children}

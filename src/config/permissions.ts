@@ -7,10 +7,10 @@ export const actions = {
 export const routePermissions = {
   '/app': 'all',
   '/app/family/profile': 'all',
-  '/app/family/profile/edit': [UserRole.FATHER],
+  '/app/family/profile/edit': [UserRole.FATHER, UserRole.ADMIN],
   '/app/family/member': 'all',
 };
 
 export const actionPermissions = {
-  [actions.editFamily]: [UserRole.FATHER],
+  [actions.editFamily]: [UserRole.FATHER, UserRole.ADMIN],
 };

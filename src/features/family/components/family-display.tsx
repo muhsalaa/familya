@@ -1,6 +1,7 @@
 import clsx from 'clsx';
 import {
   Copy,
+  Hash,
   Home,
   ListCheck,
   MapPinned,
@@ -131,6 +132,7 @@ export function FamilyDisplay() {
                 <InfoDisplay
                   key={index}
                   title={number.title}
+                  icon={<Hash />}
                   text={number.value}
                   handleCopy={(data, name) => handleCopy(data, name)}
                 />
