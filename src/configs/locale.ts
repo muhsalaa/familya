@@ -13,7 +13,7 @@ export const locale = {
     401: "Kredensial tidak valid",
     403: "Kamu tidak memiliki izin akses",
     400: "Kamu mengirimkan data yang tidak valid",
-    500: "Terjadi kesalahan pada sisi kami, silakan coba lagi nanti",
+    500: "Kami mengalami kendala memproses perintahmu. Silahkan coba lagi",
     422: "Ada kesalahan pada data yang kamu kirimkan",
     200: "Berhasil",
   },

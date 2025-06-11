@@ -5,7 +5,6 @@ import { updateFamilyData } from "@/services/family";
 import {
   string,
   object,
-  InferOutput,
   pipe,
   minLength,
   length,
@@ -16,6 +15,7 @@ import {
   flatten,
   maxLength,
   array,
+  url,
 } from "valibot";
 import {
   generateErrorResponse,
@@ -23,6 +23,9 @@ import {
 } from "@/helpers/response";
 import { statusCode } from "@/configs/reqres";
 import { actions } from "@/configs/locale";
+import { trimData } from "@/utils/data";
+import { familyRole } from "@/configs/roles-access";
+import { authorizeUser } from "@/services/auth";
 
 export const familyRoutes = new Hono<{
   Variables: {
@@ -32,6 +35,30 @@ export const familyRoutes = new Hono<{
 }>().use(routeGuard);
 
 familyRoutes.put("/:id", async (c) => {
+  const familyId = c.req.param("id");
+  const session = c.get("session");
+
+  /**
+   * AUTHORIZATION
+   */
+  const authorized = await authorizeUser({
+    roles: [familyRole.father, familyRole.admin],
+    familyId,
+    userId: session.userId,
+  });
+
+  if (!authorized) {
+    return c.json(
+      generateErrorResponse({
+        code: statusCode.forbidden,
+      }),
+      statusCode.forbidden
+    );
+  }
+
+  /**
+   * VALIDATION
+   */
   const lang = c.get("language") as "en" | "id";
 
   const FamilyInputSchema = object({
@@ -62,6 +89,7 @@ familyRoutes.put("/:id", async (c) => {
     ]),
     familyImage: pipe(
       string(),
+      url(),
       maxLength(1000, actions.validation.maxLength(1000, "familyImage", lang))
     ),
     importantNumbers: pipe(
@@ -87,7 +115,6 @@ familyRoutes.put("/:id", async (c) => {
     ),
   });
 
-  const familyId = c.req.param("id");
   const body = await c.req.json();
 
   const validatedBody = safeParse(FamilyInputSchema, body);
@@ -102,10 +129,26 @@ familyRoutes.put("/:id", async (c) => {
     return c.json(error, statusCode.validationError);
   }
 
-  await updateFamilyData(familyId, validatedBody.output);
+  /**
+   * CLEANING
+   */
+  const cleanedData = trimData(validatedBody.output);
 
-  return c.json(
-    generateSuccessResponse({ message: "Family updated successfully" }),
-    statusCode.success
-  );
+  /**
+   * DATABASE TRANSACTION
+   */
+  try {
+    await updateFamilyData(familyId, cleanedData);
+    return c.json(
+      generateSuccessResponse({ message: "Family updated successfully" }),
+      statusCode.success
+    );
+  } catch (error) {
+    return c.json(
+      generateErrorResponse({
+        code: statusCode.internalError,
+      }),
+      statusCode.internalError
+    );
+  }
 });

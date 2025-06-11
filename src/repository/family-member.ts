@@ -1,7 +1,7 @@
 import { type FamilyMember } from "@/entity/family-member";
 import { db } from "@/lib/db";
 import { familyMember } from "@/lib/db/schema";
-import { eq } from "drizzle-orm";
+import { eq, and } from "drizzle-orm";
 
 export const createFamilyMember = async (familyMemberData: FamilyMember) => {
   await db.insert(familyMember).values(familyMemberData);
@@ -13,8 +13,14 @@ export const getFamilyMemberByEmail = async (email: string) => {
   });
 };
 
-export const getFamilyMemberByUserId = async (userId: string) => {
-  return await db.query.familyMember.findMany({
-    where: eq(familyMember.userId, userId),
+export const getFamilyMemberByUserAndFamilyId = async (
+  userId: string,
+  familyId: string
+) => {
+  return await db.query.familyMember.findFirst({
+    where: and(
+      eq(familyMember.userId, userId),
+      eq(familyMember.familyId, familyId)
+    ),
   });
 };

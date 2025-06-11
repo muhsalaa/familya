@@ -20,7 +20,7 @@ export const auth = betterAuth({
       "http://localhost:4173",
       "http://localhost:4000",
     ],
-    ["https://familya.id"]
+    ["https://app.familya.id"]
   ),
   advanced: {
     database: {

@@ -9,7 +9,7 @@ export const corsMiddleware = cors({
       "http://localhost:4173",
       "http://localhost:4000",
     ],
-    ["https://familya.id"]
+    ["https://app.familya.id"]
   ),
   allowMethods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
   credentials: true,

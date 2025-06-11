@@ -6,6 +6,7 @@ import { familyRoutes } from "@/routes/family";
 
 import { SessionType, UserType } from "@/lib/auth";
 import { corsMiddleware } from "@/middleware/cors";
+import { csrfMiddleware } from "@/middleware/csrf";
 import { authMiddleware } from "@/middleware/auth";
 import { languageMiddleware } from "@/middleware/language";
 
@@ -27,6 +28,7 @@ const app = appBase.basePath("/api");
 
 // middleware
 app.use("*", corsMiddleware);
+app.use("*", csrfMiddleware);
 app.use("*", authMiddleware);
 app.use("*", languageMiddleware);
 

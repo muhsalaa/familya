@@ -7,12 +7,14 @@ export const generateErrorResponse = ({
   message,
   customMeta,
   lang = "en",
+  fatal,
 }: {
   issues?: Record<string, [string, ...string[]] | undefined>;
   code?: number;
   message?: string;
   customMeta?: Record<string, any>;
   lang?: "en" | "id";
+  fatal?: boolean;
 }) => {
   const error = {
     message: message || locale[lang][code as keyof (typeof locale)["en"]],
@@ -27,6 +29,7 @@ export const generateErrorResponse = ({
     meta: {
       timestamp: new Date().toISOString(),
       documentationUrl: "",
+      fatal,
       lang,
       ...customMeta,
     },
