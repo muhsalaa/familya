@@ -8,6 +8,7 @@ import {
   Telescope,
   User,
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import { useShallow } from 'zustand/react/shallow';
 
@@ -43,6 +44,8 @@ export function FamilyDisplay() {
     ]),
   );
 
+  const { t } = useTranslation();
+
   const handleCopy = (data: string, name: string) => {
     navigator.clipboard.writeText(data);
     toast.success(`${name} berhasil di copy`);
@@ -65,7 +68,7 @@ export function FamilyDisplay() {
             </Avatar>
             <div className="flex flex-col gap-2">
               <h1 className="text-2xl sm:text-3xl font-bold">
-                {familyNameDisplay}
+                {t('family.family-name', { familyName: familyNameDisplay })}
               </h1>
               <p className="text-muted-foreground sm:text-lg flex items-center gap-1">
                 <span>#{activeFamilyId?.slice(-12)}</span>
@@ -83,39 +86,39 @@ export function FamilyDisplay() {
       </Card>
       <Card>
         <CardHeader>
-          <CardTitle>Data Keluarga</CardTitle>
+          <CardTitle>{t('family.data-family')}</CardTitle>
         </CardHeader>
         <CardContent>
           <dl className="flex flex-col gap-6">
             <InfoDisplay
-              title="Kepala Keluarga"
+              title={t('family.head-name')}
               icon={<User />}
               text={familyHeadName}
             />
             <InfoDisplay
-              title="Visi"
+              title={t('family.vision')}
               icon={<Telescope />}
               text={familyVision}
-              emptyText="Belum ada visi ditambahkan"
+              emptyText={t('general.no-data')}
             />
             <InfoDisplay
-              title="Misi"
+              title={t('family.mission')}
               icon={<ListCheck />}
               text={familyMission}
-              emptyText="Belum ada misi ditambahkan"
+              emptyText={t('general.no-data')}
             />
             <InfoDisplay
-              title="Alamat"
+              title={t('family.address')}
               icon={<Home />}
               text={homeAddress}
-              emptyText="Belum ada alamat ditambahkan"
+              emptyText={t('general.no-data')}
               handleCopy={handleCopy}
             />
             <InfoDisplay
-              title="Kode Pos"
+              title={t('family.postal-code')}
               icon={<MapPinned />}
               text={postalCode}
-              emptyText="Belum ada kode pos ditambahkan"
+              emptyText={t('general.no-data')}
               handleCopy={handleCopy}
             />
           </dl>
@@ -123,7 +126,7 @@ export function FamilyDisplay() {
       </Card>
       <Card>
         <CardHeader>
-          <CardTitle>Nomor Penting</CardTitle>
+          <CardTitle>{t('family.important-numbers')}</CardTitle>
         </CardHeader>
         <CardContent>
           {importantNumbers.length > 0 ? (
@@ -140,7 +143,7 @@ export function FamilyDisplay() {
             </dl>
           ) : (
             <p className="text-muted-foreground/40 italic">
-              Belum ada Nomor Penting ditambahkan
+              {t('general.no-data')}
             </p>
           )}
         </CardContent>

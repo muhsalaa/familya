@@ -1,0 +1,70 @@
+{
+  "family": {
+    "edit-data": "Edit Data",
+    "profile": "Profile",
+    "family-name": "{{familyName}} Family",
+    "head-name": "Family Head",
+    "data-family": "Family Data",
+    "vision": "Vision",
+    "mission": "Mission",
+    "address": "Address",
+    "postal-code": "Postal Code",
+    "important-numbers": "Important Numbers",
+    "name-form": "Name",
+    "mission-placeholder": "Be a family that brings benefits to the community",
+    "family-image": "Family Image",
+    "add-number": "Add Number"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "You've flown too far, there's nothing here. Click the button below to go back to the Home",
+    "backButton": "Back to Home"
+  },
+  "menus": {
+    "dashboard": "Home",
+    "family": "Family",
+    "member": "Members",
+    "profile": "Profile",
+    "account": "Account",
+    "feedback": "Feedback"
+  },
+  "general": {
+    "theme": "Theme",
+    "upgrade-to-pro": "Upgrade to Pro",
+    "pro-benefits": "Pro Benefits",
+    "log-out": "Log Out",
+    "no-data": "No data added",
+    "language": "Language",
+    "change": "Edit",
+    "family-management": "Family Management",
+    "page-not-found": "Page not found",
+    "some-error-occurred": "An error occurred.",
+    "save": "Save"
+  },
+  "auth": {
+    "welcome": "Welcome",
+    "login-with-email": "Login with email",
+    "login-with-email-description": "Login with email using <i>Magic Link</i>",
+    "magic-link-sent": "<i>Magic link</i> sent!",
+    "check-your-email": "Check your email to get login link",
+    "resend-in": "Don't receive email? Resend in",
+    "send-magic-link": "Send Magic Link",
+    "email": "Email",
+    "sending": "Sending...",
+    "signing-up": "Signing up...",
+    "don-t-have-account": "Don't have an account?",
+    "sign-up": "Sign up",
+    "create-account": "Create Account",
+    "enter-email": "Enter your email to create an account",
+    "enter-full-name": "Enter your full name",
+    "registration-successful": "Registration successful!",
+    "go-back-to": "You can go back to the page",
+    "sign-in": "Sign in",
+    "submit-magic-link": ", and use your email to get <i>Magic Link</i>",
+    "full-name": "Full Name",
+    "have-account": "Already have an account?",
+    "token-invalid": "Token is invalid or expired. Request again on the page",
+    "authentication-failed": "Authentication failed"
+  },
+  "error": {}
+}

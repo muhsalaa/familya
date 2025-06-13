@@ -1,0 +1,70 @@
+{
+  "family": {
+    "edit-data": "Rubah Data",
+    "profile": "Profil",
+    "family-name": "Keluarga {{familyName}}",
+    "head-name": "Kepala Keluarga",
+    "data-family": "Data Keluarga",
+    "vision": "Visi",
+    "mission": "Misi",
+    "address": "Alamat",
+    "postal-code": "Kode Pos",
+    "important-numbers": "Nomor Penting",
+    "name-form": "Nama",
+    "mission-placeholder": "Menjadi keluarga yang membawa manfaat untuk umat",
+    "family-image": "Foto Keluarga",
+    "add-number": "Tambah Nomor"
+  },
+  "notFound": {
+    "title": "Halaman tidak ditemukan",
+    "description": "Kamu terbang terlalu jauh, tidak ada apa-apa disini. Klik tombol dibawah untuk kembali ke beranda",
+    "backButton": "Kembali ke Beranda"
+  },
+  "menus": {
+    "dashboard": "Beranda",
+    "family": "Keluarga",
+    "member": "Anggota",
+    "profile": "Profil",
+    "account": "Akun",
+    "feedback": "Saran"
+  },
+  "general": {
+    "theme": "Tema",
+    "upgrade-to-pro": "Upgrade ke Pro",
+    "pro-benefits": "Manfaat Pro",
+    "log-out": "Keluar",
+    "no-data": "Belum ada data ditambahkan",
+    "language": "Bahasa",
+    "change": "Rubah",
+    "family-management": "Manajemen Keluarga",
+    "page-not-found": "Halaman tidak ditemukan",
+    "some-error-occurred": "Terjadi kesalahan",
+    "save": "Simpan"
+  },
+  "auth": {
+    "welcome": "Selamat datang",
+    "login-with-email": "Masuk dengan email",
+    "login-with-email-description": "Masuk dengan email menggunakan <i>Magic Link</i>",
+    "magic-link-sent": "<i>Magic link</i> terkirim!",
+    "check-your-email": "Cek emailmu yang terdaftar untuk mendapatkan link masuk",
+    "resend-in": "Tidak menerima email? Kirim ulang dalam",
+    "send-magic-link": "Kirim Magic Link",
+    "email": "Email",
+    "sending": "Mengirim...",
+    "signing-up": "Mendaftarkan...",
+    "don-t-have-account": "Belum punya akun?",
+    "sign-up": "Daftar",
+    "create-account": "Buat Akun",
+    "enter-email": "Masukkan emailmu untuk membuat akun",
+    "enter-full-name": "Masukkan nama lengkapmu",
+    "registration-successful": "Pendaftaran berhasil!",
+    "go-back-to": "Kamu bisa kembali ke halaman",
+    "sign-in": "Masuk",
+    "submit-magic-link": ", dan gunakan emailmu untuk mendapatkan <i>Magic Link</i>",
+    "full-name": "Nama Lengkap",
+    "have-account": "Sudah punya akun?",
+    "token-invalid": "Token tidak valid atau kadaluarsa. Request ulang di halaman",
+    "authentication-failed": "Autentikasi gagal"
+  },
+  "error": {}
+}

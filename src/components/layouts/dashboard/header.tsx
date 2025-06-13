@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useLocation, Link } from 'react-router';
 import { useShallow } from 'zustand/react/shallow';
 
@@ -40,6 +41,7 @@ const getBreadcrumbs = (pathname: string): BreadcrumbItem[] => {
 
 export function Header() {
   const location = useLocation();
+  const { t, i18n } = useTranslation();
 
   const [
     familyImage,
@@ -57,7 +59,11 @@ export function Header() {
     ]),
   );
 
-  const breadcrumbs = getBreadcrumbs(location.pathname);
+  const breadcrumbs = useMemo(
+    () => getBreadcrumbs(location.pathname),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [location.pathname, i18n.language],
+  );
 
   return (
     <header className="flex h-16 shrink-0 items-center gap-2 transition-[width,height] border-b ease-linear group-has-[[data-collapsible=icon]]/sidebar-wrapper:h-12">
@@ -65,7 +71,7 @@ export function Header() {
         <SidebarTrigger className="-ml-1" />
         <Separator orientation="vertical" className="mr-2 h-4" />
         {isNotFound ? (
-          <span>Halaman tidak ditemukan</span>
+          <span>{t('general.page-not-found')}</span>
         ) : (
           <Breadcrumb>
             <BreadcrumbList>

@@ -5,8 +5,11 @@ import { env } from '@/config/env';
 import { paths } from '@/config/paths';
 
 function authRequestInterceptor(config: InternalAxiosRequestConfig) {
+  const currentLanguage = localStorage.getItem('lang') || 'id';
+
   if (config.headers) {
     config.headers.Accept = 'application/json';
+    config.headers['Accept-Language'] = currentLanguage;
   }
 
   config.withCredentials = true;

@@ -2,14 +2,16 @@ import {
   BadgeCheck,
   ChevronsUpDown,
   LogOut,
-  Sparkles,
-  HelpCircle,
+  // Sparkles,
+  // HelpCircle,
   Send,
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 import { useShallow } from 'zustand/react/shallow';
 
 import { useUpdateUserActiveFamily } from '@/api/user';
+import { LanguageToggle } from '@/components/layouts/dashboard/language-toggle';
 import { ModeToggle } from '@/components/layouts/dashboard/mode-toggle';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import {
@@ -27,12 +29,13 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from '@/components/ui/sidebar';
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from '@/components/ui/tooltip';
+// import {
+//   Tooltip,
+//   TooltipContent,
+//   TooltipProvider,
+//   TooltipTrigger,
+// } from '@/components/ui/tooltip';
+import { paths } from '@/config/paths';
 import { signOut } from '@/lib/auth';
 import { useStore } from '@/lib/store';
 
@@ -44,7 +47,7 @@ export function NavUser() {
     familyNameDisplay,
     familyImage,
     name,
-    isFamilyHead,
+    // isFamilyHead,
     familyName,
   ] = useStore(
     useShallow((state) => [
@@ -54,12 +57,14 @@ export function NavUser() {
       state.familyNameDisplay,
       state.familyImage,
       state.name,
-      state.isFamilyHead,
+      // state.isFamilyHead,
       state.familyName,
     ]),
   );
 
   const { isMobile } = useSidebar();
+
+  const { t } = useTranslation();
 
   const { mutateAsync: updateUserActiveFamily } = useUpdateUserActiveFamily();
   const navigate = useNavigate();
@@ -67,7 +72,7 @@ export function NavUser() {
   const updateUserActiveFamilyHandler = async (familyId: string) => {
     if (familyId !== activeFamilyId) {
       await updateUserActiveFamily(familyId);
-      navigate('/app');
+      navigate(paths.app.root.getHref());
     }
   };
 
@@ -98,7 +103,7 @@ export function NavUser() {
               </Avatar>
               <div className="grid flex-1 text-left text-sm leading-tight">
                 <span className="truncate font-semibold">
-                  {familyNameDisplay}
+                  {t('family.family-name', { familyName: familyNameDisplay })}
                 </span>
                 <span className="truncate text-xs">{name}</span>
               </div>
@@ -113,7 +118,7 @@ export function NavUser() {
           >
             <DropdownMenuGroup>
               <DropdownMenuLabel className="text-xs text-muted-foreground">
-                Keluarga
+                {t('menus.family')}
               </DropdownMenuLabel>
               <div className="flex flex-col gap-1">
                 {familyMembers?.map((member) => (
@@ -151,17 +156,23 @@ export function NavUser() {
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
               <DropdownMenuLabel className="text-xs text-muted-foreground">
-                Tema
+                {t('general.theme')}
               </DropdownMenuLabel>
               <ModeToggle />
             </DropdownMenuGroup>
-            {isFamilyHead && (
+            <DropdownMenuGroup>
+              <DropdownMenuLabel className="text-xs text-muted-foreground">
+                {t('general.language')}
+              </DropdownMenuLabel>
+              <LanguageToggle />
+            </DropdownMenuGroup>
+            {/* {isFamilyHead && (
               <>
                 <DropdownMenuSeparator />
                 <div className="flex items-center w-full">
                   <DropdownMenuItem className="w-full">
                     <Sparkles className="mr-2" />
-                    Upgrade to Pro
+                    {t('general.upgrade-to-pro')}
                   </DropdownMenuItem>
                   <TooltipProvider>
                     <Tooltip>
@@ -170,8 +181,10 @@ export function NavUser() {
                       </TooltipTrigger>
                       <TooltipContent>
                         <div>
-                          <p className="font-medium text-base">Pro benefits:</p>
-                          <ul className="list-disc pl-4 text-sm">
+                          <p className="font-medium text-xs">
+                            {t('general.pro-benefits')}
+                          </p>
+                          <ul className="list-disc pl-4 text-xs">
                             <li>Unlimited family members</li>
                             <li>Advanced asset tracking</li>
                             <li>Priority support</li>
@@ -183,23 +196,23 @@ export function NavUser() {
                   </TooltipProvider>
                 </div>
               </>
-            )}
+            )} */}
 
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
               <DropdownMenuItem>
                 <BadgeCheck />
-                Account
+                {t('menus.account')}
               </DropdownMenuItem>
               <DropdownMenuItem>
                 <Send />
-                Feedback
+                {t('menus.feedback')}
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={() => signOut()}>
               <LogOut />
-              Log out
+              {t('general.log-out')}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

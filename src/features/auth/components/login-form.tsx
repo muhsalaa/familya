@@ -1,6 +1,7 @@
 import { valibotResolver } from '@hookform/resolvers/valibot';
 import * as React from 'react';
 import { useForm } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 import { Link, useSearchParams } from 'react-router';
 import { toast } from 'sonner';
 
@@ -27,6 +28,8 @@ import { LoginInput, loginInputSchema, signIn } from '@/lib/auth';
 const COUNTDOWN_DURATION = 120; // seconds
 
 export function LoginForm() {
+  const { t } = useTranslation();
+
   const [isLoading, setIsLoading] = React.useState(false);
   const [emailSent, setEmailSent] = React.useState(false);
   const [countdown, setCountdown] = React.useState(0);
@@ -107,23 +110,22 @@ export function LoginForm() {
       <Card>
         {!emailSent && (
           <CardHeader className="text-center">
-            <CardTitle className="text-xl">Welcome</CardTitle>
+            <CardTitle className="text-xl">{t('auth.welcome')}</CardTitle>
             <CardDescription>
-              Login with your email using a magic link
+              {t('auth.login-with-email-description')}
             </CardDescription>
           </CardHeader>
         )}
         <CardContent>
           {emailSent ? (
             <div className="text-center">
-              <p className="font-bold mb-1">Magic link sent!</p>
+              <p className="font-bold mb-1">{t('auth.magic-link-sent')}</p>
               <p className="text-sm text-muted-foreground">
-                Check your registered email for a login link.
+                {t('auth.check-your-email')}
               </p>
               {countdown > 0 && (
                 <p className="text-sm text-muted-foreground mt-4">
-                  Didn&apos;t receive your email? Resend in{' '}
-                  {formatTime(countdown)}
+                  {t('auth.resend-in')} {formatTime(countdown)}
                 </p>
               )}
             </div>
@@ -138,7 +140,7 @@ export function LoginForm() {
                   name="email"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Email</FormLabel>
+                      <FormLabel>{t('auth.email')}</FormLabel>
                       <FormControl>
                         <Input placeholder="father@familya.id" {...field} />
                       </FormControl>
@@ -147,15 +149,15 @@ export function LoginForm() {
                   )}
                 />
                 <Button type="submit" className="w-full" disabled={isLoading}>
-                  {isLoading ? 'Sending...' : 'Send Magic Link'}
+                  {isLoading ? t('auth.sending') : t('auth.send-magic-link')}
                 </Button>
                 <div className="text-center text-sm">
-                  Don&apos;t have an account?{' '}
+                  {t('auth.don-t-have-account')}{' '}
                   <Link
                     to={paths.auth.register.getHref(redirectTo)}
                     className="underline underline-offset-4"
                   >
-                    Sign up
+                    {t('auth.sign-up')}
                   </Link>
                 </div>
               </form>

@@ -9,7 +9,7 @@ export function ModeToggle() {
 
   return (
     <>
-      <div className="flex items-center w-full">
+      <div className="flex items-center w-full gap-1">
         <Button
           variant="ghost"
           size="icon"

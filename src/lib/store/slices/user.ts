@@ -53,7 +53,7 @@ export const createUserSlice: SliceType<UserSlice> = (set) => ({
       email: userData.email,
       avatar: userData.image || '',
       familyName: userData.family?.familyName,
-      familyNameDisplay: 'Keluarga ' + userData.family?.familyName,
+      familyNameDisplay: userData.family?.familyName,
       familyImage: userData.family?.familyImage || '',
       familyMembers: userData.familyMembers || [],
       familyVision: userData.family?.familyVision || '',
@@ -67,10 +67,11 @@ export const createUserSlice: SliceType<UserSlice> = (set) => ({
       postalCode: userData.family?.postalCode || '',
       activeFamilyId: userData.activeFamilyId || '',
       family: userData.family || null,
-      isFamilyHead:
+      isFamilyHead: [UserRole.FATHER, UserRole.SUPER_ADMIN].includes(
         userData.familyMembers?.find(
           (member) => member.familyId === userData.activeFamilyId,
-        )?.role === 'FATHER',
+        )?.role as UserRole,
+      ),
       roleInFamily: userData.familyMembers?.find(
         (member) => member.familyId === userData.activeFamilyId,
       )?.role,

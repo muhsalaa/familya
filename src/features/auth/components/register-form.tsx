@@ -1,6 +1,7 @@
 import { valibotResolver } from '@hookform/resolvers/valibot';
 import * as React from 'react';
 import { useForm } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 import { Link, useSearchParams } from 'react-router';
 import { toast } from 'sonner';
 
@@ -25,6 +26,8 @@ import { paths } from '@/config/paths';
 import { RegisterInput, registerInputSchema, signUp } from '@/lib/auth';
 
 export function RegisterForm() {
+  const { t } = useTranslation();
+
   const [isLoading, setIsLoading] = React.useState(false);
   const [emailSent, setEmailSent] = React.useState(false);
 
@@ -63,25 +66,23 @@ export function RegisterForm() {
     <Card>
       {!emailSent && (
         <CardHeader className="text-center">
-          <CardTitle className="text-xl">Create an account</CardTitle>
-          <CardDescription>
-            Enter your email below to create your account
-          </CardDescription>
+          <CardTitle className="text-xl">{t('auth.create-account')}</CardTitle>
+          <CardDescription>{t('auth.enter-email')}</CardDescription>
         </CardHeader>
       )}
       <CardContent className="grid gap-4">
         {emailSent ? (
           <div className="text-center">
-            <p className="font-bold"> Registration successful!</p>
+            <p className="font-bold">{t('auth.registration-successful')}</p>
             <p className="text-sm text-muted-foreground">
-              You can go back to{' '}
+              {t('auth.go-back-to')}{' '}
               <Link
                 to={paths.auth.login.getHref(redirectTo)}
                 className="underline underline-offset-4"
               >
-                Sign in
+                {t('auth.sign-in')}
               </Link>{' '}
-              page and submit your email to get the magic link.
+              {t('auth.submit-magic-link')}
             </p>
           </div>
         ) : (
@@ -95,7 +96,7 @@ export function RegisterForm() {
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Email</FormLabel>
+                    <FormLabel>{t('auth.email')}</FormLabel>
                     <FormControl>
                       <Input
                         type="email"
@@ -112,7 +113,7 @@ export function RegisterForm() {
                 name="name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Full Name</FormLabel>
+                    <FormLabel>{t('auth.full-name')}</FormLabel>
                     <FormControl>
                       <Input placeholder="Terrence Arnault" {...field} />
                     </FormControl>
@@ -121,15 +122,15 @@ export function RegisterForm() {
                 )}
               />
               <Button disabled={isLoading}>
-                {isLoading ? 'Signing up...' : 'Create Account'}
+                {isLoading ? t('auth.signing-up') : t('auth.create-account')}
               </Button>
               <div className="text-center text-sm">
-                Already have an account?{' '}
+                {t('auth.have-account')}{' '}
                 <Link
                   to={paths.auth.login.getHref(redirectTo)}
                   className="underline underline-offset-4"
                 >
-                  Sign in
+                  {t('auth.sign-in')}
                 </Link>
               </div>
             </form>

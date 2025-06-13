@@ -1,4 +1,4 @@
-import { UserRole } from '@/types/api';
+import i18n from '../i18n';
 
 export const paths = {
   home: {
@@ -37,12 +37,12 @@ export const paths = {
     root: {
       path: 'app',
       getHref: () => '/app',
-      name: 'Beranda',
+      name: 'menus.dashboard',
     },
     dashboard: {
       path: '',
       getHref: () => '/app',
-      name: 'Beranda',
+      name: 'menus.dashboard',
     },
     archive: {
       path: 'archive',
@@ -53,7 +53,7 @@ export const paths = {
       root: {
         path: 'family',
         getHref: () => '/app/family',
-        name: 'Keluarga',
+        name: 'menus.family',
         // indicating this is a static breadcrumb
         static: true,
       },
@@ -61,19 +61,18 @@ export const paths = {
         root: {
           path: 'profile',
           getHref: () => '/app/family/profile',
-          name: 'Profil',
+          name: 'menus.profile',
         },
         edit: {
           path: 'profile/edit',
           getHref: () => '/app/family/profile/edit',
-          name: 'Rubah Data',
-          rolesAccess: [UserRole.FATHER, UserRole.MOTHER],
+          name: 'family.edit-data',
         },
       },
       member: {
         path: 'member',
         getHref: () => '/app/family/member',
-        name: 'Anggota',
+        name: 'menus.member',
       },
     },
   },
@@ -113,13 +112,13 @@ export const buildCrumbs = (
     currentPathConfig.root
   ) {
     crumbs.push({
-      label: currentPathConfig.root.name,
+      label: i18n.t(currentPathConfig.root.name),
       href: currentPathConfig.root.getHref(),
       static: currentPathConfig.root.static,
     });
   } else if (currentPathConfig) {
     crumbs.push({
-      label: (currentPathConfig as RouteConfig).name,
+      label: i18n.t((currentPathConfig as RouteConfig).name),
       href: (currentPathConfig as RouteConfig).getHref(),
       static: (currentPathConfig as RouteConfig).static,
     });

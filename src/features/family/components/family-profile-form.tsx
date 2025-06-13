@@ -1,6 +1,7 @@
 import { valibotResolver } from '@hookform/resolvers/valibot';
 import { AlertCircleIcon, Plus, Trash } from 'lucide-react';
 import { useFieldArray, useForm } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 import { toast } from 'sonner';
 import {
@@ -67,6 +68,7 @@ type FamilyInputData = InferOutput<typeof FamilyInputSchema>;
 
 export const FamilyProfileForm = () => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   const [
     familyName,
@@ -129,13 +131,13 @@ export const FamilyProfileForm = () => {
       <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-6">
         <Card>
           <CardHeader>
-            <CardTitle>Data Keluarga</CardTitle>
+            <CardTitle>{t('family.data-family')}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-6">
             {isError && (
               <Alert variant="destructive">
                 <AlertCircleIcon />
-                <AlertTitle>Terjadi Kesalahan.</AlertTitle>
+                <AlertTitle>{t('general.some-error-occurred')}</AlertTitle>
                 <AlertDescription>
                   <p>{error.message}.</p>
                   <ul className="list-inside list-disc text-sm">
@@ -151,9 +153,9 @@ export const FamilyProfileForm = () => {
               name="familyName"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Nama</FormLabel>
+                  <FormLabel>{t('family.family-name')}</FormLabel>
                   <FormControl>
-                    <Input placeholder="Simalalonel" {...field} />
+                    <Input placeholder="Simala Lonel" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -164,10 +166,10 @@ export const FamilyProfileForm = () => {
               name="familyVision"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Visi</FormLabel>
+                  <FormLabel>{t('family.vision')}</FormLabel>
                   <FormControl>
                     <Input
-                      placeholder="Menjadi keluarga yang membawa manfaat untuk umat"
+                      placeholder={t('family.mission-placeholder')}
                       {...field}
                     />
                   </FormControl>
@@ -180,9 +182,9 @@ export const FamilyProfileForm = () => {
               name="familyMission"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Misi</FormLabel>
+                  <FormLabel>{t('family.mission')}</FormLabel>
                   <FormControl>
-                    <Textarea placeholder="ganti pke rich text" {...field} />
+                    <Textarea {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -193,7 +195,7 @@ export const FamilyProfileForm = () => {
               name="homeAddress"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Alamat</FormLabel>
+                  <FormLabel>{t('family.address')}</FormLabel>
                   <FormControl>
                     <Textarea
                       placeholder="Jl Kebangkitan Bangsa No.17"
@@ -209,7 +211,7 @@ export const FamilyProfileForm = () => {
               name="postalCode"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Kode Pos</FormLabel>
+                  <FormLabel>{t('family.postal-code')}</FormLabel>
                   <FormControl>
                     <Input placeholder="12349" {...field} />
                   </FormControl>
@@ -222,12 +224,9 @@ export const FamilyProfileForm = () => {
               name="familyImage"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Foto Keluarga</FormLabel>
+                  <FormLabel>{t('family.family-image')}</FormLabel>
                   <FormControl>
-                    <Input
-                      placeholder="url foto keluarga ganti pake file input"
-                      {...field}
-                    />
+                    <Input {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -237,7 +236,7 @@ export const FamilyProfileForm = () => {
         </Card>
         <Card>
           <CardHeader>
-            <CardTitle>Nomor Penting</CardTitle>
+            <CardTitle>{t('family.important-numbers')}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-6">
             {fields.map((field, index) => (
@@ -252,7 +251,7 @@ export const FamilyProfileForm = () => {
                     <FormItem className="w-full sm:flex-1">
                       <FormLabel>Nama</FormLabel>
                       <FormControl>
-                        <Input placeholder="Air PAM" {...field} />
+                        <Input placeholder="PDAM" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -283,14 +282,14 @@ export const FamilyProfileForm = () => {
             ))}
             {fields.length === 0 && (
               <p className="text-sm text-muted-foreground">
-                Belum ada nomor ditambahkan
+                {t('general.no-data')}
               </p>
             )}
             <Button
               variant="outline"
               onClick={() => append({ title: '', value: '' })}
             >
-              <Plus className="h-4 w-4" /> Tambah Nomor
+              <Plus className="h-4 w-4" /> {t('family.add-number')}
             </Button>
           </CardContent>
         </Card>
@@ -301,7 +300,7 @@ export const FamilyProfileForm = () => {
           isLoading={isPending}
           disabled={!form.formState.isDirty}
         >
-          Simpan
+          {t('general.save')}
         </Button>
       </form>
     </Form>

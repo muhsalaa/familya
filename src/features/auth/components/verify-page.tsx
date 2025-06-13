@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link, Navigate, useSearchParams } from 'react-router';
 
 import { Loader } from '@/components/common/loader';
@@ -7,6 +8,8 @@ import { paths } from '@/config/paths';
 import { useSession, verifyToken } from '@/lib/auth';
 
 export function VerifyPage() {
+  const { t } = useTranslation();
+
   const [searchParams] = useSearchParams();
   const [error, setError] = React.useState(false);
   const session = useSession();
@@ -37,16 +40,15 @@ export function VerifyPage() {
       {error ? (
         <Card className="text-center">
           <CardContent>
-            <p className="font-bold mb-1">Authentication Failed</p>
+            <p className="font-bold mb-1">{t('auth.authentication-failed')}</p>
             <p className="text-sm text-muted-foreground">
-              Token is Invalid or Expired. Request a new one at{' '}
+              {t('auth.token-invalid')}{' '}
               <Link
                 to={paths.auth.login.getHref()}
                 className="text-primary underline"
               >
-                Sign In
-              </Link>{' '}
-              page.
+                {t('auth.sign-in')}
+              </Link>
             </p>
           </CardContent>
         </Card>
