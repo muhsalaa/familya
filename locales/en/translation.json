@@ -10,10 +10,13 @@
     "address": "Address",
     "postal-code": "Postal Code",
     "important-numbers": "Important Numbers",
-    "name-form": "Name",
+    "name-form": "Family Name",
     "mission-placeholder": "Be a family that brings benefits to the community",
     "family-image": "Family Image",
-    "add-number": "Add Number"
+    "add-number": "Add Number",
+    "validation": {
+      "postal-code": "Postal code must be a number"
+    }
   },
   "notFound": {
     "title": "Page not found",
@@ -39,7 +42,11 @@
     "family-management": "Family Management",
     "page-not-found": "Page not found",
     "some-error-occurred": "An error occurred.",
-    "save": "Save"
+    "save": "Save",
+    "name": "Name",
+    "validation": {
+      "special-character": "Must not contain special characters such as <, >, &, ', or \"."
+    }
   },
   "auth": {
     "welcome": "Welcome",
@@ -66,5 +73,11 @@
     "token-invalid": "Token is invalid or expired. Request again on the page",
     "authentication-failed": "Authentication failed"
   },
-  "error": {}
+  "error": {
+    "required": "{{field}} cannot be empty",
+    "minLength": "{{field}} must be at least {{length}} characters",
+    "maxLength": "{{field}} must be at most {{length}} characters",
+    "length": "{{field}} must be {{length}} characters",
+    "regex": "{{field}} format is invalid{{additional}}"
+  }
 }

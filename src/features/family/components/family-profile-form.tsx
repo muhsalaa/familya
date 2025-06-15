@@ -1,21 +1,10 @@
 import { valibotResolver } from '@hookform/resolvers/valibot';
 import { AlertCircleIcon, Plus, Trash } from 'lucide-react';
+import { useMemo } from 'react';
 import { useFieldArray, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 import { toast } from 'sonner';
-import {
-  string,
-  object,
-  InferOutput,
-  pipe,
-  minLength,
-  length,
-  regex,
-  union,
-  literal,
-  array,
-} from 'valibot';
 import { useShallow } from 'zustand/react/shallow';
 
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
@@ -33,42 +22,15 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { paths } from '@/config/paths';
 import { useUpdateFamily } from '@/features/family/api';
+import {
+  FamilyInputData,
+  generateFamilyInputSchema,
+} from '@/features/family/schema/profile-form-schema';
 import { useStore } from '@/lib/store';
-
-const FamilyInputSchema = object({
-  familyName: pipe(string(), minLength(1, 'Nama keluarga harus diisi')),
-  familyVision: string(),
-  familyMission: string(),
-  homeAddress: string(),
-  postalCode: union([
-    pipe(
-      string(),
-      length(5, 'Kode pos harus 5 karakter'),
-      regex(/^\d+$/, 'Kode pos harus berupa angka'),
-    ),
-    literal(''),
-  ]),
-  familyImage: string(),
-  importantNumbers: array(
-    object({
-      title: pipe(string(), minLength(1, 'Nama harus diisi')),
-      value: pipe(
-        string(),
-        regex(
-          /^[^<>&'"]*$/,
-          'Nomor tidak boleh mengandung karakter khusus seperti <, >, &, \', atau "',
-        ),
-        minLength(1, 'Nomor harus diisi'),
-      ),
-    }),
-  ),
-});
-
-type FamilyInputData = InferOutput<typeof FamilyInputSchema>;
 
 export const FamilyProfileForm = () => {
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const [
     familyName,
@@ -91,6 +53,8 @@ export const FamilyProfileForm = () => {
       state.importantNumbers,
     ]),
   );
+
+  const FamilyInputSchema = useMemo(generateFamilyInputSchema, [i18n.language]);
 
   const form = useForm<FamilyInputData>({
     resolver: valibotResolver(FamilyInputSchema),
@@ -153,7 +117,7 @@ export const FamilyProfileForm = () => {
               name="familyName"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>{t('family.family-name')}</FormLabel>
+                  <FormLabel>{t('family.name-form')}</FormLabel>
                   <FormControl>
                     <Input placeholder="Simala Lonel" {...field} />
                   </FormControl>
@@ -249,9 +213,9 @@ export const FamilyProfileForm = () => {
                   name={`importantNumbers.${index}.title`}
                   render={({ field }) => (
                     <FormItem className="w-full sm:flex-1">
-                      <FormLabel>Nama</FormLabel>
+                      <FormLabel>{t('general.name')}</FormLabel>
                       <FormControl>
-                        <Input placeholder="PDAM" {...field} />
+                        <Input placeholder="NPWP" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -262,9 +226,9 @@ export const FamilyProfileForm = () => {
                   name={`importantNumbers.${index}.value`}
                   render={({ field }) => (
                     <FormItem className="flex-1">
-                      <FormLabel>Nomor</FormLabel>
+                      <FormLabel>{t('family.important-numbers')}</FormLabel>
                       <FormControl>
-                        <Input placeholder="88783985" {...field} />
+                        <Input placeholder="12.345.678.9-636.000" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -285,12 +249,14 @@ export const FamilyProfileForm = () => {
                 {t('general.no-data')}
               </p>
             )}
-            <Button
-              variant="outline"
-              onClick={() => append({ title: '', value: '' })}
-            >
-              <Plus className="h-4 w-4" /> {t('family.add-number')}
-            </Button>
+            {fields.length < 12 && (
+              <Button
+                variant="outline"
+                onClick={() => append({ title: '', value: '' })}
+              >
+                <Plus className="h-4 w-4" /> {t('family.add-number')}
+              </Button>
+            )}
           </CardContent>
         </Card>
         <Button

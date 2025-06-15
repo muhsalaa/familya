@@ -10,10 +10,13 @@
     "address": "Alamat",
     "postal-code": "Kode Pos",
     "important-numbers": "Nomor Penting",
-    "name-form": "Nama",
+    "name-form": "Nama Keluarga",
     "mission-placeholder": "Menjadi keluarga yang membawa manfaat untuk umat",
     "family-image": "Foto Keluarga",
-    "add-number": "Tambah Nomor"
+    "add-number": "Tambah Nomor",
+    "validation": {
+      "postal-code": "Kode pos harus berupa angka"
+    }
   },
   "notFound": {
     "title": "Halaman tidak ditemukan",
@@ -39,7 +42,11 @@
     "family-management": "Manajemen Keluarga",
     "page-not-found": "Halaman tidak ditemukan",
     "some-error-occurred": "Terjadi kesalahan",
-    "save": "Simpan"
+    "save": "Simpan",
+    "name": "Nama",
+    "validation": {
+      "special-character": "Tidak boleh memiliki karakter khusus seperti <, >, &, ', atau \"."
+    }
   },
   "auth": {
     "welcome": "Selamat datang",
@@ -66,5 +73,11 @@
     "token-invalid": "Token tidak valid atau kadaluarsa. Request ulang di halaman",
     "authentication-failed": "Autentikasi gagal"
   },
-  "error": {}
+  "error": {
+    "required": "{{field}} tidak boleh kosong",
+    "minLength": "{{field}} minimal {{length}} karakter",
+    "maxLength": "{{field}} maksimal {{length}} karakter",
+    "length": "{{field}} harus {{length}} karakter",
+    "regex": "Format {{field}} tidak valid{{additional}}"
+  }
 }
