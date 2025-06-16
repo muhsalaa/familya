@@ -65,6 +65,11 @@ export const verification = pgTable("verification", {
   updatedAt: timestamp("updated_at"),
 });
 
+export const familySubscriptionEnum = pgEnum("family_subscription", [
+  "FREE",
+  "PRO",
+]);
+
 /**
  * Main family table storing family-specific information
  */
@@ -82,6 +87,9 @@ export const family = pgTable("family", {
   importantNumbers: jsonb("important_numbers")
     .$type<Array<{ title: string; value: string }>>()
     .default([]),
+  subscription: familySubscriptionEnum("subscription")
+    .notNull()
+    .default("FREE"),
   createdAt: timestamp("created_at").notNull().defaultNow(),
   updatedAt: timestamp("updated_at").notNull().defaultNow(),
 });

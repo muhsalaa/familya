@@ -12,5 +12,5 @@ export const familyRole = {
 export const routeRoleAccess: Record<string, string[] | "all"> = {
   "/api/user-GET": "all",
   "/api/user-PUT": "all",
-  "/api/family-PUT": [familyRole.father, familyRole.superAdmin],
+  "/api/family-PUT": [familyRole.father],
 };

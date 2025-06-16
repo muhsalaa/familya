@@ -8,6 +8,7 @@ interface Family {
   postalCode?: string;
   familyImage?: string;
   importantNumbers?: Array<{ title: string; value: string }>;
+  subscription?: "FREE" | "PRO";
   createdAt?: Date;
   updatedAt?: Date;
 }

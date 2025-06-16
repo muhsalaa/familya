@@ -1,3 +1,4 @@
+import { familyRole } from "@/configs/roles-access";
 import {
   createFamilyMember,
   getFamilyMemberByEmail,
@@ -28,7 +29,7 @@ export const createNewUserFamilyMember = async (
   await createFamilyMember({
     familyId,
     userId,
-    role: "FATHER",
+    role: familyRole.father,
     invitationStatus: "ACCEPTED",
     invitationExpiry: new Date(),
   });

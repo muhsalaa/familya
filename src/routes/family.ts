@@ -42,7 +42,7 @@ familyRoutes.put("/:id", async (c) => {
    * AUTHORIZATION
    */
   const authorized = await authorizeUser({
-    roles: [familyRole.father, familyRole.admin],
+    roles: [familyRole.father],
     familyId,
     userId: session.userId,
   });
@@ -120,10 +120,10 @@ familyRoutes.put("/:id", async (c) => {
   const validatedBody = safeParse(FamilyInputSchema, body);
 
   if (!validatedBody.success) {
-    const issues = flatten(validatedBody.issues);
     const error = generateErrorResponse({
-      issues: issues.nested,
+      issues: validatedBody.issues,
       code: statusCode.validationError,
+      type: "validation",
     });
 
     return c.json(error, statusCode.validationError);
