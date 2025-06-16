@@ -15,7 +15,7 @@
     "family-image": "Foto Keluarga",
     "add-number": "Tambah Nomor",
     "validation": {
-      "postal-code": "Kode pos harus berupa angka"
+      "postal-code": "Kode pos harus berupa angka."
     }
   },
   "notFound": {
@@ -51,8 +51,8 @@
   "auth": {
     "welcome": "Selamat datang",
     "login-with-email": "Masuk dengan email",
-    "login-with-email-description": "Masuk dengan email menggunakan <i>Magic Link</i>",
-    "magic-link-sent": "<i>Magic link</i> terkirim!",
+    "login-with-email-description": "Masukkan emailmu untuk mendapatkan link masuk",
+    "magic-link-sent": "Magic link terkirim!",
     "check-your-email": "Cek emailmu yang terdaftar untuk mendapatkan link masuk",
     "resend-in": "Tidak menerima email? Kirim ulang dalam",
     "send-magic-link": "Kirim Magic Link",
@@ -67,17 +67,29 @@
     "registration-successful": "Pendaftaran berhasil!",
     "go-back-to": "Kamu bisa kembali ke halaman",
     "sign-in": "Masuk",
-    "submit-magic-link": ", dan gunakan emailmu untuk mendapatkan <i>Magic Link</i>",
+    "submit-magic-link": ", dan gunakan emailmu untuk mendapatkan link masuk",
     "full-name": "Nama Lengkap",
     "have-account": "Sudah punya akun?",
     "token-invalid": "Token tidak valid atau kadaluarsa. Request ulang di halaman",
     "authentication-failed": "Autentikasi gagal"
   },
+  "fields": {
+    "familyName": "Nama Keluarga",
+    "familyVision": "Visi",
+    "familyMission": "Misi",
+    "homeAddress": "Alamat",
+    "postalCode": "Kode Pos",
+    "familyImage": "Foto Keluarga",
+    "importantNumbers": "Nomor Penting",
+    "title": "Judul",
+    "value": "Nilai"
+  },
   "error": {
     "required": "{{field}} tidak boleh kosong",
-    "minLength": "{{field}} minimal {{length}} karakter",
-    "maxLength": "{{field}} maksimal {{length}} karakter",
-    "length": "{{field}} harus {{length}} karakter",
-    "regex": "Format {{field}} tidak valid{{additional}}"
+    "minLength": "{{field}} minimal {{arg1}} karakter",
+    "maxLength": "{{field}} maksimal {{arg1}} karakter",
+    "length": "{{field}} harus {{arg1}} karakter",
+    "regex": "Format {{field}} tidak valid{{arg1}}",
+    "422": "Terdapat kesalahan pada data yang kamu kirim."
   }
 }

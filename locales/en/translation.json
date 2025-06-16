@@ -15,7 +15,7 @@
     "family-image": "Family Image",
     "add-number": "Add Number",
     "validation": {
-      "postal-code": "Postal code must be a number"
+      "postal-code": "Postal code must be a number."
     }
   },
   "notFound": {
@@ -51,8 +51,8 @@
   "auth": {
     "welcome": "Welcome",
     "login-with-email": "Login with email",
-    "login-with-email-description": "Login with email using <i>Magic Link</i>",
-    "magic-link-sent": "<i>Magic link</i> sent!",
+    "login-with-email-description": "Login with email using Magic Link",
+    "magic-link-sent": "Magic link sent!",
     "check-your-email": "Check your email to get login link",
     "resend-in": "Don't receive email? Resend in",
     "send-magic-link": "Send Magic Link",
@@ -67,17 +67,29 @@
     "registration-successful": "Registration successful!",
     "go-back-to": "You can go back to the page",
     "sign-in": "Sign in",
-    "submit-magic-link": ", and use your email to get <i>Magic Link</i>",
+    "submit-magic-link": ", and use your email to get Magic Link",
     "full-name": "Full Name",
     "have-account": "Already have an account?",
     "token-invalid": "Token is invalid or expired. Request again on the page",
     "authentication-failed": "Authentication failed"
   },
+  "fields": {
+    "familyName": "Family Name",
+    "familyVision": "Vision",
+    "familyMission": "Mission",
+    "homeAddress": "Address",
+    "postalCode": "Postal Code",
+    "familyImage": "Family Image",
+    "importantNumbers": "Important Numbers",
+    "title": "Title",
+    "value": "Value"
+  },
   "error": {
     "required": "{{field}} cannot be empty",
-    "minLength": "{{field}} must be at least {{length}} characters",
-    "maxLength": "{{field}} must be at most {{length}} characters",
-    "length": "{{field}} must be {{length}} characters",
-    "regex": "{{field}} format is invalid{{additional}}"
+    "minLength": "{{field}} must be at least {{arg1}} characters",
+    "maxLength": "{{field}} must be at most {{arg1}} characters",
+    "length": "{{field}} must be {{arg1}} characters",
+    "regex": "{{field}} format is invalid{{arg1}}",
+    "422": "There is a problem with data you submitted."
   }
 }

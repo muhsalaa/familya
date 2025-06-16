@@ -1,5 +1,5 @@
 import { valibotResolver } from '@hookform/resolvers/valibot';
-import { AlertCircleIcon, Plus, Trash } from 'lucide-react';
+import { Plus, Trash } from 'lucide-react';
 import { useMemo } from 'react';
 import { useFieldArray, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -7,7 +7,7 @@ import { useNavigate } from 'react-router';
 import { toast } from 'sonner';
 import { useShallow } from 'zustand/react/shallow';
 
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { ErrorDisplay } from '@/components/common/error-display';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
@@ -98,20 +98,7 @@ export const FamilyProfileForm = () => {
             <CardTitle>{t('family.data-family')}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-6">
-            {isError && (
-              <Alert variant="destructive">
-                <AlertCircleIcon />
-                <AlertTitle>{t('general.some-error-occurred')}</AlertTitle>
-                <AlertDescription>
-                  <p>{error.message}.</p>
-                  <ul className="list-inside list-disc text-sm">
-                    {error?.details?.map((error) => (
-                      <li key={error.field}>{error.error}</li>
-                    ))}
-                  </ul>
-                </AlertDescription>
-              </Alert>
-            )}
+            {isError && <ErrorDisplay isError={isError} error={error} />}
             <FormField
               control={form.control}
               name="familyName"

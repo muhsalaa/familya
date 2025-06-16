@@ -8,6 +8,10 @@ i18n
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
+    interpolation: {
+      escapeValue: false,
+      skipOnVariables: false,
+    },
     fallbackLng: 'id',
     load: 'languageOnly',
     debug: process.env.NODE_ENV === 'development',
@@ -17,9 +21,6 @@ i18n
     },
     backend: {
       loadPath: '/locales/{{lng}}/{{ns}}.json',
-    },
-    interpolation: {
-      escapeValue: false,
     },
   });
 

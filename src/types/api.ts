@@ -70,11 +70,17 @@ export type AuthResponse = {
 
 export type ApiError = {
   message: string;
+  messageCode: string;
   success: boolean;
   code: number;
   details?: {
+    requirement: string | number;
     field: string;
-    error: string;
+    type: string;
+    kind: string;
+    message: string;
+    expected: string;
+    received: string;
   }[];
   meta: {
     timestamp: string;

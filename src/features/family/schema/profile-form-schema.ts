@@ -32,14 +32,14 @@ export const generateFamilyInputSchema = () =>
           5,
           i18n.t('error.minLength', {
             field: i18n.t('family.postal-code'),
-            length: 5,
+            arg1: 5,
           }),
         ),
         regex(
           /^\d+$/,
           i18n.t('error.regex', {
             field: i18n.t('family.postal-code'),
-            additional: `. ${i18n.t('family.validation.postal-code')}`,
+            arg1: `. ${i18n.t('family.validation.postal-code')}`,
           }),
         ),
       ),
@@ -61,7 +61,7 @@ export const generateFamilyInputSchema = () =>
             /^[^<>&'"]*$/,
             i18n.t('error.regex', {
               field: i18n.t('family.important-numbers'),
-              additional: `. ${i18n.t('general.validation.special-character')}`,
+              arg1: `. ${i18n.t('general.validation.special-character')}`,
             }),
           ),
           minLength(

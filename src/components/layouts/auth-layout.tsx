@@ -26,11 +26,11 @@ export function AuthLayout({ children }: React.PropsWithChildren) {
           <div className="w-full max-w-sm">{children}</div>
         </div>
       </div>
-      <div className="relative hidden bg-muted lg:block">
+      <div className="hidden bg-muted lg:block">
         <img
           src="/auth-hero.jpg"
           alt="hero of auth page"
-          className="absolute inset-0 h-full w-full object-cover grayscale"
+          className="h-full w-full object-cover grayscale"
         />
       </div>
     </div>
