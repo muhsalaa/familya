@@ -22,7 +22,6 @@ import {
   generateSuccessResponse,
 } from "@/helpers/response";
 import { statusCode } from "@/configs/reqres";
-import { actions } from "@/configs/locale";
 import { trimData } from "@/utils/data";
 import { familyRole } from "@/configs/roles-access";
 import { authorizeUser } from "@/services/auth";
@@ -59,59 +58,27 @@ familyRoutes.put("/:id", async (c) => {
   /**
    * VALIDATION
    */
-  const lang = c.get("language") as "en" | "id";
 
   const FamilyInputSchema = object({
-    familyName: pipe(
-      string(),
-      minLength(1, actions.validation.required("familyName", lang)),
-      maxLength(120, actions.validation.maxLength(120, "familyName", lang))
-    ),
-    familyVision: pipe(
-      string(),
-      maxLength(500, actions.validation.maxLength(500, "familyVision", lang))
-    ),
-    familyMission: pipe(
-      string(),
-      maxLength(2500, actions.validation.maxLength(2500, "familyMission", lang))
-    ),
-    homeAddress: pipe(
-      string(),
-      maxLength(500, actions.validation.maxLength(500, "homeAddress", lang))
-    ),
-    postalCode: union([
-      pipe(
-        string(),
-        length(5, actions.validation.length(5, "postalCode", lang)),
-        regex(/^\d+$/, actions.validation.regex("postalCode", lang))
-      ),
-      literal(""),
-    ]),
-    familyImage: pipe(
-      string(),
-      url(),
-      maxLength(1000, actions.validation.maxLength(1000, "familyImage", lang))
-    ),
+    familyName: pipe(string(), minLength(1), maxLength(120)),
+    familyVision: pipe(string(), maxLength(500)),
+    familyMission: pipe(string(), maxLength(2500)),
+    homeAddress: pipe(string(), maxLength(500)),
+    postalCode: union([pipe(string(), length(5), regex(/^\d+$/)), literal("")]),
+    familyImage: pipe(string(), url(), maxLength(1000)),
     importantNumbers: pipe(
       array(
         object({
-          title: pipe(
-            string(),
-            minLength(1, actions.validation.required("title", lang)),
-            maxLength(120, actions.validation.maxLength(120, "title", lang))
-          ),
+          title: pipe(string(), minLength(1), maxLength(120)),
           value: pipe(
             string(),
-            regex(/^[^<>&'"]*$/, actions.validation.regex("value", lang)),
-            minLength(1, actions.validation.required("value", lang)),
-            maxLength(200, actions.validation.maxLength(200, "value", lang))
+            regex(/^[^<>&'"]*$/),
+            minLength(1),
+            maxLength(200)
           ),
         })
       ),
-      maxLength(
-        12,
-        actions.validation.maxLengthArray(12, "importantNumbers", lang)
-      )
+      maxLength(12)
     ),
   });
 
