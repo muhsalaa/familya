@@ -62,7 +62,7 @@ familyRoutes.put("/:id", async (c) => {
   const FamilyInputSchema = object({
     familyName: pipe(string(), minLength(1), maxLength(120)),
     familyVision: pipe(string(), maxLength(500)),
-    familyMission: pipe(string(), maxLength(2500)),
+    familyMission: pipe(string(), maxLength(20000)),
     homeAddress: pipe(string(), maxLength(500)),
     postalCode: union([pipe(string(), length(5), regex(/^\d+$/)), literal("")]),
     familyImage: pipe(string(), url(), maxLength(1000)),
