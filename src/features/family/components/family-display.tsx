@@ -1,4 +1,5 @@
 import clsx from 'clsx';
+import DOMPurify from 'dompurify';
 import {
   Copy,
   Hash,
@@ -106,6 +107,7 @@ export function FamilyDisplay() {
               icon={<ListCheck />}
               text={familyMission}
               emptyText={t('general.no-data')}
+              asHtml
             />
             <InfoDisplay
               title={t('family.address')}
@@ -158,12 +160,16 @@ const InfoDisplay = ({
   title,
   handleCopy,
   icon,
+  className,
+  asHtml,
 }: {
   title: string;
   text?: string;
   emptyText?: string;
   handleCopy?: (data: string, name: string) => void;
   icon?: React.ReactNode;
+  className?: string;
+  asHtml?: boolean;
 }) => {
   return (
     <div>
@@ -181,12 +187,22 @@ const InfoDisplay = ({
       </dt>
       <dd
         className={clsx(
-          text
-            ? 'text-primary whitespace-pre-wrap'
-            : 'text-muted-foreground/40 italic',
+          text ? 'whitespace-pre-wrap' : 'text-muted-foreground/40 italic',
+          className,
         )}
       >
-        {text || emptyText}
+        {text ? (
+          asHtml ? (
+            <div
+              className="prose-wrapper"
+              dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(text) }}
+            />
+          ) : (
+            text
+          )
+        ) : (
+          emptyText
+        )}
       </dd>
     </div>
   );

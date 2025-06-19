@@ -56,10 +56,7 @@ export function VerifyPage() {
               </p>
               <p className="text-sm text-muted-foreground">
                 {t('auth.token-invalid')}{' '}
-                <Link
-                  to={paths.auth.login.getHref()}
-                  className="text-primary underline"
-                >
+                <Link to={paths.auth.login.getHref()} className="underline">
                   {t('auth.sign-in')}
                 </Link>
               </p>

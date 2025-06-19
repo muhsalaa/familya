@@ -1,6 +1,6 @@
 import { valibotResolver } from '@hookform/resolvers/valibot';
 import { Plus, Trash } from 'lucide-react';
-import { useMemo } from 'react';
+import React, { Suspense, useMemo } from 'react';
 import { useFieldArray, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
@@ -27,6 +27,8 @@ import {
   generateFamilyInputSchema,
 } from '@/features/family/schema/profile-form-schema';
 import { useStore } from '@/lib/store';
+
+const RichText = React.lazy(() => import('@/components/ui/rich-text'));
 
 export const FamilyProfileForm = () => {
   const navigate = useNavigate();
@@ -135,7 +137,16 @@ export const FamilyProfileForm = () => {
                 <FormItem>
                   <FormLabel>{t('family.mission')}</FormLabel>
                   <FormControl>
-                    <Textarea {...field} />
+                    <Suspense
+                      fallback={
+                        <div className="h-72 w-full bg-loading rounded-md animate-pulse" />
+                      }
+                    >
+                      <RichText
+                        content={field.value}
+                        onChange={field.onChange}
+                      />
+                    </Suspense>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
