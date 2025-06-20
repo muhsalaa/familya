@@ -124,7 +124,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                 <FamilyaIcon className="w-8 h-8" />
               </div>
               <div className="flex flex-col gap-0.5 leading-none">
-                <span className="font-bold">Familya</span>
+                <span className="font-medium font-roboto">Familya</span>
                 <span className="text-xs text-muted-foreground">
                   Manajemen Keluarga
                 </span>

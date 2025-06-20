@@ -16,10 +16,17 @@ export function AuthLayout({ children }: React.PropsWithChildren) {
       <div className="flex flex-col gap-4 p-6 md:p-10">
         <div className="flex justify-center gap-2 md:justify-start">
           <div className="flex items-center gap-2 self-center">
-            <div className="flex h-10 w-10 items-center justify-center">
+            <div className="flex aspect-square size-12 items-center justify-center rounded-lg">
               <FamilyaIcon />
             </div>
-            <p className="font-jomhur text-6xl leading-none -mb-3.5">familya</p>
+            <div className="flex flex-col gap-0.5">
+              <span className="font-roboto font-medium text-lg leading-none">
+                Familya
+              </span>
+              <span className="text-sm text-muted-foreground">
+                Manajemen Keluarga
+              </span>
+            </div>
           </div>
         </div>
         <div className="flex flex-1 items-center justify-center">

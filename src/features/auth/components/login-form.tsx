@@ -110,7 +110,7 @@ export function LoginForm() {
       <Card>
         {!emailSent && (
           <CardHeader className="text-center">
-            <CardTitle className="text-xl">{t('auth.welcome')}</CardTitle>
+            <CardTitle className="text-lg">{t('auth.welcome')}</CardTitle>
             <CardDescription>
               {t('auth.login-with-email-description')}
             </CardDescription>

@@ -18,7 +18,7 @@ export const AuthLoader = ({ children }: React.PropsWithChildren) => {
     // }
 
     // add minimum loading time of n
-    const timeoutId = window.setTimeout(() => setShowLoader(false), 700);
+    const timeoutId = window.setTimeout(() => setShowLoader(false), 1000);
 
     return () => {
       if (timeoutId) {

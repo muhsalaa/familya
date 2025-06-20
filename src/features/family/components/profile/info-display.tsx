@@ -23,7 +23,7 @@ export const InfoDisplay = ({
 }) => {
   return (
     <div>
-      <dt className="flex items-center text-muted-foreground gap-2 font-medium mb-3 [&>svg]:size-5">
+      <dt className="flex items-center text-muted-foreground font-roboto gap-2 font-medium mb-3 [&>svg]:size-5">
         {icon} {title}{' '}
         {handleCopy && text && (
           <Button
