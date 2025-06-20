@@ -53,10 +53,6 @@ const createAppRouter = () =>
           lazy: () => import('./routes/app/dashboard').then(convert()),
         },
         {
-          path: paths.app.archive.path,
-          lazy: () => import('./routes/app/archive').then(convert()),
-        },
-        {
           path: paths.app.family.root.path,
           element: <FamilyRoot />,
           children: [
@@ -71,13 +67,23 @@ const createAppRouter = () =>
               lazy: () => import('./routes/app/family/profile').then(convert()),
             },
             {
-              path: paths.app.family.member.path,
-              lazy: () => import('./routes/app/family/member').then(convert()),
-            },
-            {
               path: paths.app.family.profile.edit.path,
               lazy: () =>
                 import('./routes/app/family/profile-edit').then(convert()),
+            },
+            {
+              path: paths.app.family.member.root.path,
+              lazy: () => import('./routes/app/family/member').then(convert()),
+            },
+            {
+              path: paths.app.family.member.add.path,
+              lazy: () =>
+                import('./routes/app/family/member-add').then(convert()),
+            },
+            {
+              path: paths.app.family.member.edit.path,
+              lazy: () =>
+                import('./routes/app/family/member-edit').then(convert()),
             },
           ],
         },

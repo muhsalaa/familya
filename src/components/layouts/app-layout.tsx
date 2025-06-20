@@ -47,7 +47,7 @@ export const AppLayout = ({
   const isAuthorizedAction = checkRolesPermissionAction(authorizedRolesAction);
 
   return (
-    <div className="p-4 max-w-5xl">
+    <div className="p-4 max-w-[1280px]">
       <div className="flex items-center justify-between gap-4 w-full mb-4">
         <div className="flex items-center gap-2">
           {backUrl && (

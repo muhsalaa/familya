@@ -4,12 +4,12 @@ import { LaptopMinimal, Moon, Sun } from 'lucide-react';
 import { useTheme } from '@/components/common/theme-provider';
 import { Button } from '@/components/ui/button';
 
-export function ModeToggle() {
+export function ThemeToggle() {
   const { setTheme, theme } = useTheme();
 
   return (
     <>
-      <div className="flex items-center w-full gap-1">
+      <div className="flex items-center w-full gap-1 px-2 pb-0.5">
         <Button
           variant="ghost"
           size="icon"

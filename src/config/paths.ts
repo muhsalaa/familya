@@ -44,16 +44,11 @@ export const paths = {
       getHref: () => '/app',
       name: 'menus.dashboard',
     },
-    archive: {
-      path: 'archive',
-      getHref: () => '/app/archive',
-      name: 'Arsip',
-    },
     family: {
       root: {
         path: 'family',
         getHref: () => '/app/family',
-        name: 'menus.family',
+        name: 'menus.family.root',
         // indicating this is a static breadcrumb
         static: true,
       },
@@ -61,18 +56,30 @@ export const paths = {
         root: {
           path: 'profile',
           getHref: () => '/app/family/profile',
-          name: 'menus.profile',
+          name: 'menus.family.profile.root',
         },
         edit: {
           path: 'profile/edit',
           getHref: () => '/app/family/profile/edit',
-          name: 'family.edit-data',
+          name: 'menus.family.profile.edit',
         },
       },
       member: {
-        path: 'member',
-        getHref: () => '/app/family/member',
-        name: 'menus.member',
+        root: {
+          path: 'member',
+          getHref: () => '/app/family/member',
+          name: 'menus.family.member.root',
+        },
+        add: {
+          path: 'member/add',
+          getHref: () => '/app/family/member/add',
+          name: 'menus.family.member.add',
+        },
+        edit: {
+          path: 'member/edit',
+          getHref: () => '/app/family/member/edit',
+          name: 'menus.family.member.edit',
+        },
       },
     },
   },

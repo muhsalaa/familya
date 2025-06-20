@@ -23,22 +23,6 @@ interface BreadcrumbItem {
   static?: boolean;
 }
 
-const getBreadcrumbs = (pathname: string): BreadcrumbItem[] => {
-  const paths = pathname.split('/').filter(Boolean).slice(1);
-
-  // if no paths, then its home
-  if (!paths.length) {
-    return [
-      {
-        label: 'Beranda',
-        href: '/app',
-      },
-    ];
-  }
-
-  return buildCrumbs(paths, pathsConfig.app);
-};
-
 export function Header() {
   const location = useLocation();
   const { t, i18n } = useTranslation();
@@ -60,7 +44,21 @@ export function Header() {
   );
 
   const breadcrumbs = useMemo(
-    () => getBreadcrumbs(location.pathname),
+    () => {
+      const paths = location.pathname.split('/').filter(Boolean).slice(1);
+
+      // if no paths, then its home
+      if (!paths.length) {
+        return [
+          {
+            label: t(pathsConfig.app.dashboard.name),
+            href: '/app',
+          },
+        ];
+      }
+
+      return buildCrumbs(paths, pathsConfig.app);
+    },
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [location.pathname, i18n.language],
   );
@@ -93,7 +91,7 @@ export function Header() {
           </Breadcrumb>
         )}
       </div>
-      <div className="ml-auto mr-4">
+      <div className="ml-auto mr-4 md:hidden">
         {isLoadingUser ? (
           <div className="h-10 w-10 rounded-lg bg-loading animate-pulse"></div>
         ) : (

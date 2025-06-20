@@ -14,17 +14,24 @@ enum InvitationStatus {
   REJECTED = 'REJECTED',
 }
 
+export enum RoleConfig {
+  FAMILY = 'FAMILY',
+  GENERAL = 'GENERAL',
+}
+
 export interface IFamilyMember {
   id: string;
   createdAt: Date;
   updatedAt: Date;
   familyId: string; // UUID, references family.id
   userId?: string; // UUID, references user.id
+  image?: string;
+  dateOfBirth?: Date;
   role: UserRole;
   invitationStatus?: InvitationStatus;
   invitationEmail?: string; // Email used for invitation
   invitationExpiry: Date; // Invitation expiry date
-  family: IFamily | null;
+  family: IFamily;
 }
 
 export interface IFamilyHead {
@@ -42,6 +49,7 @@ export interface IFamily {
   familyVision?: string;
   familyMission?: string;
   familyImage?: string;
+  roleConfig: RoleConfig;
   importantNumbers?: Array<{ title: string; value: string }>;
   homeAddress?: string;
   postalCode?: string;

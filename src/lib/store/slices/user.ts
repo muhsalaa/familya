@@ -1,4 +1,10 @@
-import { IFamily, IFamilyMember, IUser, UserRole } from '@/types/api';
+import {
+  IFamily,
+  IFamilyMember,
+  IUser,
+  RoleConfig,
+  UserRole,
+} from '@/types/api';
 import { SliceType } from '@/types/zustand';
 
 type State = {
@@ -19,6 +25,8 @@ type State = {
   family: IFamily | null;
   isFamilyHead: boolean;
   roleInFamily: UserRole;
+  roleConfig: RoleConfig;
+  memberImage: string;
 };
 
 type Actions = {
@@ -45,6 +53,8 @@ export const createUserSlice: SliceType<UserSlice> = (set) => ({
   family: null,
   isFamilyHead: false,
   roleInFamily: UserRole.CHILDREN,
+  roleConfig: RoleConfig.GENERAL,
+  memberImage: '',
   setUserData: (userData: IUser) => {
     const importantNumbers = userData.family?.importantNumbers;
 
@@ -75,6 +85,10 @@ export const createUserSlice: SliceType<UserSlice> = (set) => ({
       roleInFamily: userData.familyMembers?.find(
         (member) => member.familyId === userData.activeFamilyId,
       )?.role,
+      roleConfig: userData.family?.roleConfig,
+      memberImage: userData.familyMembers?.find(
+        (member) => member.familyId === userData.activeFamilyId,
+      )?.image,
     });
   },
 });

@@ -25,11 +25,20 @@
   },
   "menus": {
     "dashboard": "Home",
-    "family": "Family",
-    "member": "Members",
-    "profile": "Profile",
     "account": "Account",
-    "feedback": "Feedback"
+    "feedback": "Saran",
+    "family": {
+      "root": "Family",
+      "profile": {
+        "root": "Profile",
+        "edit": "Edit Data"
+      },
+      "member": {
+        "root": "Member",
+        "add": "Add Member",
+        "edit": "Edit Member Data"
+      }
+    }
   },
   "general": {
     "theme": "Theme",
@@ -46,6 +55,14 @@
     "name": "Name",
     "validation": {
       "special-character": "Must not contain special characters such as <, >, &, ', or \"."
+    },
+    "role": {
+      "FATHER": "Father",
+      "MOTHER": "Mother",
+      "CHILDREN": "Children",
+      "SUPER_ADMIN": "Super Admin",
+      "ADMIN": "Admin",
+      "MEMBER": "Member"
     }
   },
   "auth": {

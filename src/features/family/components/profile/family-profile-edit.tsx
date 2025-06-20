@@ -30,7 +30,7 @@ import { useStore } from '@/lib/store';
 
 const RichText = React.lazy(() => import('@/components/ui/rich-text'));
 
-export const FamilyProfileForm = () => {
+export const FamilyProfileEdit = () => {
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
 

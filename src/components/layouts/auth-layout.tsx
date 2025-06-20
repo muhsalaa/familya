@@ -1,6 +1,6 @@
 import { Navigate } from 'react-router';
 
-import FamilyaIcon from '@/assets/images/logo-familya.svg?react';
+import FamilyaIcon from '@/assets/images/familya-logo.svg?react';
 import { paths } from '@/config/paths';
 import { useSession } from '@/lib/auth';
 

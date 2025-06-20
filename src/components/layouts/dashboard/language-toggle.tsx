@@ -15,7 +15,7 @@ export function LanguageToggle() {
 
   return (
     <>
-      <div className="flex items-center w-full gap-1">
+      <div className="flex items-center w-full gap-1 px-2 pb-0.5">
         <Button
           variant="ghost"
           size="icon"

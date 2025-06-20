@@ -25,11 +25,20 @@
   },
   "menus": {
     "dashboard": "Beranda",
-    "family": "Keluarga",
-    "member": "Anggota",
-    "profile": "Profil",
     "account": "Akun",
-    "feedback": "Saran"
+    "feedback": "Saran",
+    "family": {
+      "root": "Keluarga",
+      "profile": {
+        "root": "Profil",
+        "edit": "Rubah Data"
+      },
+      "member": {
+        "root": "Anggota",
+        "add": "Tambah Anggota",
+        "edit": "Rubah Data Anggota"
+      }
+    }
   },
   "general": {
     "theme": "Tema",
@@ -46,6 +55,14 @@
     "name": "Nama",
     "validation": {
       "special-character": "Tidak boleh memiliki karakter khusus seperti <, >, &, ', atau \"."
+    },
+    "role": {
+      "FATHER": "Ayah",
+      "MOTHER": "Ibu",
+      "CHILDREN": "Anak",
+      "SUPER_ADMIN": "Super Admin",
+      "ADMIN": "Admin",
+      "MEMBER": "Anggota"
     }
   },
   "auth": {

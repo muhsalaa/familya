@@ -1,15 +1,10 @@
-import {
-  Banknote,
-  Cog,
-  Command,
-  Home,
-  PencilRuler,
-  UsersRound,
-} from 'lucide-react';
+import { Banknote, Cog, Home, PencilRuler, UsersRound } from 'lucide-react';
 import * as React from 'react';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import FamilyaIcon from '@/assets/images/familya-logo.svg?react';
+import { FamilySwitcher } from '@/components/layouts/dashboard/family-switcher';
 import {
   Sidebar,
   SidebarContent,
@@ -33,22 +28,22 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
     () => ({
       navMain: [
         {
-          title: t('menus.dashboard'),
+          title: t(paths.app.dashboard.name),
           url: paths.app.dashboard.getHref(),
           icon: Home,
         },
         {
-          title: t('menus.family'),
+          title: t(paths.app.family.root.name),
           url: paths.app.family.root.getHref(),
           icon: UsersRound,
           items: [
             {
-              title: t('menus.profile'),
+              title: t(paths.app.family.profile.root.name),
               url: paths.app.family.profile.root.getHref(),
             },
             {
-              title: t('menus.member'),
-              url: paths.app.family.member.getHref(),
+              title: t(paths.app.family.member.root.name),
+              url: paths.app.family.member.root.getHref(),
             },
           ],
         },
@@ -124,23 +119,22 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton size="lg" asChild>
-              <a href="#">
-                <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
-                  <Command className="size-4" />
-                </div>
-                <div className="grid flex-1 text-left text-sm leading-tight">
-                  <span className="truncate font-semibold">Familya</span>
-                  <span className="truncate text-xs">
-                    {t('general.family-management')}
-                  </span>
-                </div>
-              </a>
+            <SidebarMenuButton className="pointer-events-none" size="lg">
+              <div className="flex aspect-square size-8 items-center justify-center rounded-lg">
+                <FamilyaIcon className="w-8 h-8" />
+              </div>
+              <div className="flex flex-col gap-0.5 leading-none">
+                <span className="font-bold">Familya</span>
+                <span className="text-xs text-muted-foreground">
+                  Manajemen Keluarga
+                </span>
+              </div>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarHeader>
       <SidebarContent>
+        <FamilySwitcher />
         <NavMain items={data.navMain} />
         {/* <NavSecondary className="mt-auto" /> */}
       </SidebarContent>
