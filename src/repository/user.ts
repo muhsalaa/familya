@@ -30,6 +30,7 @@ export const getUserWithFamily = async (userId: string) => {
             columns: {
               familyName: true,
               familyImage: true,
+              roleConfig: true,
             },
           },
         },

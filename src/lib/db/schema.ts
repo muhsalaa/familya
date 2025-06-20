@@ -70,6 +70,8 @@ export const familySubscriptionEnum = pgEnum("family_subscription", [
   "PRO",
 ]);
 
+export const roleConfigEnum = pgEnum("role_config", ["GENERAL", "FAMILY"]);
+
 /**
  * Main family table storing family-specific information
  */
@@ -82,6 +84,7 @@ export const family = pgTable("family", {
   familyVision: text("family_vision"),
   familyMission: text("family_mission"),
   familyImage: text("family_image"),
+  roleConfig: roleConfigEnum("role_config").notNull().default("FAMILY"),
   homeAddress: text("home_address"),
   postalCode: text("postal_code"),
   importantNumbers: jsonb("important_numbers")
@@ -136,6 +139,8 @@ export const familyMember = pgTable("family_member", {
     .default("PENDING"),
   // Store email used for invitation
   invitationEmail: text("invitation_email"),
+  image: text("image"),
+  dateOfBirth: timestamp("date_of_birth"),
   invitationExpiry: timestamp("invitation_expiry")
     .default(sql`now() + interval '2 days'`)
     .notNull(),
