@@ -2,11 +2,11 @@ import { sql } from "drizzle-orm";
 import { db } from "./";
 
 async function resetDatabase() {
-  console.log("🗑️ Dropping all tables and custom types (enums)...");
+	console.log("🗑️ Dropping all tables and custom types (enums)...");
 
-  // Drop all tables in the current schema
-  await db.execute(
-    sql.raw(`
+	// Drop all tables in the current schema
+	await db.execute(
+		sql.raw(`
     DO $$ DECLARE
         r RECORD;
     BEGIN
@@ -14,12 +14,12 @@ async function resetDatabase() {
             EXECUTE 'DROP TABLE IF EXISTS ' || quote_ident(r.tablename) || ' CASCADE;';
         END LOOP;
     END $$;
-  `)
-  );
+  `),
+	);
 
-  // Drop all custom enum types
-  await db.execute(
-    sql.raw(`
+	// Drop all custom enum types
+	await db.execute(
+		sql.raw(`
     DO $$ DECLARE
         r RECORD;
     BEGIN
@@ -27,12 +27,12 @@ async function resetDatabase() {
             EXECUTE 'DROP TYPE IF EXISTS ' || quote_ident(r.typname) || ' CASCADE;';
         END LOOP;
     END $$;
-  `)
-  );
+  `),
+	);
 
-  console.log("✅ Database schema dropped. Ready for fresh migration!");
+	console.log("✅ Database schema dropped. Ready for fresh migration!");
 
-  process.exit(0);
+	process.exit(0);
 }
 
 resetDatabase();

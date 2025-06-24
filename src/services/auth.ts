@@ -1,15 +1,15 @@
-import { Context } from "hono";
+import type { Context } from "hono";
 import { auth } from "@/lib/auth";
-import { findUserRole } from "./family-member";
+import { findUserRole } from "./user";
 
 export const authService = (c: Context) => auth.handler(c.req.raw);
 
 export const authorizeUser = async (config: {
-  roles: string[];
-  familyId: string;
-  userId: string;
+	roles: string[];
+	familyId: string;
+	userId: string;
 }) => {
-  const rolesInFamily = await findUserRole(config.userId, config.familyId);
+	const rolesInFamily = await findUserRole(config.userId, config.familyId);
 
-  return config.roles.includes(rolesInFamily);
+	return config.roles.includes(rolesInFamily);
 };

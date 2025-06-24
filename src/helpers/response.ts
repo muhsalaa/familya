@@ -1,17 +1,25 @@
-import { locale } from "@/configs/locale";
+import type { BaseIssue } from "valibot";
 import { statusCode } from "@/configs/reqres";
 import { snakeToCamel } from "@/utils/converter";
-import { type BaseIssue } from "valibot";
 
 export type ValidationError = BaseIssue<unknown>;
+
+export const defaultErrorMessage = {
+  404: "Page not found",
+  401: "Invalid credentials",
+  403: "You don't have permission to access this resource",
+  400: "Bad request, please check your request body",
+  500: "Something went wrong on our side, please try again later",
+  422: "There was a problem with the data you sent, please try again",
+  200: "Success",
+};
 
 export const generateErrorResponse = ({
   issues,
   code = statusCode.internalError,
   messageCode,
-  message,
+  message = defaultErrorMessage[code as keyof typeof defaultErrorMessage],
   customMeta,
-  lang = "en",
   fatal,
   type,
 }: {
@@ -20,12 +28,11 @@ export const generateErrorResponse = ({
   messageCode?: string;
   message?: string;
   customMeta?: Record<string, any>;
-  lang?: "en" | "id";
   fatal?: boolean;
   type?: string;
 }) => {
   const error = {
-    message: message || locale[lang][code as keyof (typeof locale)["en"]],
+    message,
     messageCode: (messageCode || code).toString(),
     success: false,
     code,
@@ -44,7 +51,6 @@ export const generateErrorResponse = ({
       timestamp: new Date().toISOString(),
       documentationUrl: "",
       fatal,
-      lang,
       type,
       ...customMeta,
     },
@@ -59,7 +65,6 @@ export const generateSuccessResponse = <T>({
   customMeta,
   data,
   pagination,
-  lang = "en",
 }: {
   message?: string;
   code?: number;
@@ -71,7 +76,6 @@ export const generateSuccessResponse = <T>({
     currentPage: number;
     pageSize: number;
   };
-  lang?: "en" | "id";
 }) => {
   const success = {
     message,
@@ -81,7 +85,6 @@ export const generateSuccessResponse = <T>({
       timestamp: new Date().toISOString(),
       documentationUrl: "",
       pagination,
-      lang,
       ...customMeta,
     },
     data,

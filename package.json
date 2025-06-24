@@ -1,32 +1,33 @@
 {
-  "name": "familya-server-hono",
-  "scripts": {
-    "dev": "NODE_ENV=development bun --hot run src/index.ts",
-    "build": "NODE_ENV=production bun build src/index.ts --outdir ./dist --target bun",
-    "start": "NODE_ENV=production bun run dist/index.js",
-    "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate",
-    "db:push": "drizzle-kit push",
-    "db:studio": "drizzle-kit studio --port 3000",
-    "docker:start": "drizzle-kit push && bun --hot run src/index.ts"
-  },
-  "dependencies": {
-    "better-auth": "^1.2.7",
-    "dotenv": "^16.5.0",
-    "drizzle-orm": "^0.43.1",
-    "hono": "^4.7.10",
-    "pg": "^8.14.1",
-    "resend": "^4.3.0",
-    "valibot": "^0.41.0",
-    "validator": "^13.15.15"
-  },
-  "devDependencies": {
-    "@better-auth/cli": "^1.2.7",
-    "@types/bun": "^1.2.10",
-    "@types/node": "^22.14.1",
-    "@types/pg": "^8.11.13",
-    "@types/validator": "^13.15.1",
-    "drizzle-kit": "^0.31.1",
-    "tsx": "^4.19.3"
-  }
+	"name": "familya-server-hono",
+	"scripts": {
+		"dev": "NODE_ENV=development bun --hot run src/index.ts",
+		"build": "NODE_ENV=production bun build src/index.ts --outdir ./dist --target bun",
+		"start": "NODE_ENV=production bun run dist/index.js",
+		"db:generate": "drizzle-kit generate",
+		"db:migrate": "drizzle-kit migrate",
+		"db:push": "drizzle-kit push",
+		"db:studio": "drizzle-kit studio --port 3000",
+		"docker:start": "drizzle-kit push && bun --hot run src/index.ts"
+	},
+	"dependencies": {
+		"better-auth": "^1.2.7",
+		"dotenv": "^16.5.0",
+		"drizzle-orm": "^0.43.1",
+		"hono": "^4.7.10",
+		"pg": "^8.14.1",
+		"resend": "^4.3.0",
+		"valibot": "^0.41.0",
+		"validator": "^13.15.15"
+	},
+	"devDependencies": {
+		"@better-auth/cli": "^1.2.7",
+		"@biomejs/biome": "2.0.5",
+		"@types/bun": "^1.2.10",
+		"@types/node": "^22.14.1",
+		"@types/pg": "^8.11.13",
+		"@types/validator": "^13.15.1",
+		"drizzle-kit": "^0.31.1",
+		"tsx": "^4.19.3"
+	}
 }

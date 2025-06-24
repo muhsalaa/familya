@@ -1,26 +1,41 @@
-import { type FamilyMember } from "@/entity/family-member";
+import { and, eq } from "drizzle-orm";
+import type { FamilyMember } from "@/entity/family-member";
 import { db } from "@/lib/db";
 import { familyMember } from "@/lib/db/schema";
-import { eq, and } from "drizzle-orm";
 
 export const createFamilyMember = async (familyMemberData: FamilyMember) => {
-  await db.insert(familyMember).values(familyMemberData);
+	await db.insert(familyMember).values(familyMemberData);
 };
 
 export const getFamilyMemberByEmail = async (email: string) => {
-  return await db.query.familyMember.findMany({
-    where: eq(familyMember.invitationEmail, email),
-  });
+	return await db.query.familyMember.findMany({
+		where: eq(familyMember.invitationEmail, email),
+	});
 };
 
 export const getFamilyMemberByUserAndFamilyId = async (
-  userId: string,
-  familyId: string
+	userId: string,
+	familyId: string,
 ) => {
-  return await db.query.familyMember.findFirst({
-    where: and(
-      eq(familyMember.userId, userId),
-      eq(familyMember.familyId, familyId)
-    ),
-  });
+	return await db.query.familyMember.findFirst({
+		where: and(
+			eq(familyMember.userId, userId),
+			eq(familyMember.familyId, familyId),
+		),
+	});
+};
+
+export const getFamilyMembers = async (familyId: string) => {
+	return await db.query.familyMember.findMany({
+		where: eq(familyMember.familyId, familyId),
+		with: {
+			user: {
+				columns: {
+					id: true,
+					name: true,
+					email: true,
+				},
+			},
+		},
+	});
 };
