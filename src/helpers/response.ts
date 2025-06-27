@@ -27,7 +27,7 @@ export const generateErrorResponse = ({
   code?: number;
   messageCode?: string;
   message?: string;
-  customMeta?: Record<string, any>;
+  customMeta?: Record<string, unknown>;
   fatal?: boolean;
   type?: string;
 }) => {
@@ -68,7 +68,7 @@ export const generateSuccessResponse = <T>({
 }: {
   message?: string;
   code?: number;
-  customMeta?: Record<string, any>;
+  customMeta?: Record<string, unknown>;
   data?: T;
   pagination?: {
     totalItems: number;
