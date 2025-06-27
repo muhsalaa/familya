@@ -16,13 +16,22 @@ function authRequestInterceptor(config: InternalAxiosRequestConfig) {
   return config;
 }
 
+// Add development delay for GET requests only
+const addDevDelay = (method?: string) => {
+  if (import.meta.env.DEV && method?.toLowerCase() === 'get') {
+    return new Promise((resolve) => setTimeout(resolve, 500));
+  }
+  return Promise.resolve();
+};
+
 export const api = Axios.create({
   baseURL: env.API_URL,
 });
 
 api.interceptors.request.use(authRequestInterceptor);
 api.interceptors.response.use(
-  (response) => {
+  async (response) => {
+    await addDevDelay(response.config.method); // Add delay before returning response in dev for GET requests
     return response.data;
   },
   (error) => {

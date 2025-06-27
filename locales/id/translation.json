@@ -16,7 +16,13 @@
     "add-number": "Tambah Nomor",
     "validation": {
       "postal-code": "Kode pos harus berupa angka."
-    }
+    },
+    "create-family": "Tidak ada siapa-siapa disini 🍃",
+    "create-family-description": "Kamu belum tergabung di keluarga manapun. Klik tombol dibawah untuk membuat keluarga baru.",
+    "create-family-button": "Buat Keluarga",
+    "create-family-desc": "Masukkan data yang dibutuhkan pada tiap input, lalu klik simpan untuk menuju ke halaman utama Familya.",
+    "success-edit-family": "Data keluarga berhasil diperbarui",
+    "success-create-family": "Keluarga berhasil dibuat"
   },
   "notFound": {
     "title": "Halaman tidak ditemukan",
@@ -29,6 +35,7 @@
     "feedback": "Saran",
     "family": {
       "root": "Keluarga",
+      "create": "Buat Keluarga",
       "profile": {
         "root": "Profil",
         "edit": "Rubah Data"
@@ -50,6 +57,7 @@
     "change": "Rubah",
     "family-management": "Manajemen Keluarga",
     "page-not-found": "Halaman tidak ditemukan",
+    "page-no-family": "Belum memiliki keluarga",
     "some-error-occurred": "Terjadi kesalahan",
     "save": "Simpan",
     "name": "Nama",
@@ -69,10 +77,10 @@
     "welcome": "Selamat datang",
     "login-with-email": "Masuk dengan email",
     "login-with-email-description": "Masukkan emailmu untuk mendapatkan link masuk",
-    "magic-link-sent": "Magic link terkirim!",
-    "check-your-email": "Cek emailmu yang terdaftar untuk mendapatkan link masuk",
-    "resend-in": "Tidak menerima email? Kirim ulang dalam",
-    "send-magic-link": "Kirim Magic Link",
+    "magic-link-sent": "Link masuk terkirim!",
+    "check-your-email": "Cek emailmu di <strong>{{arg1}}</strong> untuk mendapatkan link masuk",
+    "resend-in": "Tidak menerima email? Cek kembali emailmu dan Kirim ulang dalam",
+    "send-magic-link": "Kirim Link Masuk",
     "email": "Email",
     "sending": "Mengirim...",
     "signing-up": "Mendaftarkan...",
@@ -102,11 +110,17 @@
     "value": "Nilai"
   },
   "error": {
+    "general": "Terjadi kesalahan, silahkan coba lagi nanti.",
     "required": "{{field}} tidak boleh kosong",
     "minLength": "{{field}} minimal {{arg1}} karakter",
     "maxLength": "{{field}} maksimal {{arg1}} karakter",
     "length": "{{field}} harus {{arg1}} karakter",
     "regex": "Format {{field}} tidak valid{{arg1}}",
-    "422": "Terdapat kesalahan pada data yang kamu kirim."
+    "email": "Format email salah",
+    "422": "Terdapat kesalahan pada data yang kamu kirim.",
+    "404": "Data tidak ditemukan",
+    "404-family-not-found": "Keluarga tidak ditemukan",
+    "400-invalid-email": "Penyedia email <strong>{{arg1}}</strong> tidak diperbolehkan, silahkan gunakan penyedia lain.",
+    "400-already-created-1-family": "TBD"
   }
 }

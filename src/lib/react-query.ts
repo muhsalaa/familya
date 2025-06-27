@@ -4,9 +4,8 @@ import { ApiError } from '@/types/api';
 
 export const queryConfig = {
   queries: {
-    // throwOnError: true,
     refetchOnWindowFocus: false,
-    retry: false,
+    retry: 2,
     staleTime: 1000 * 60,
   },
 } satisfies DefaultOptions;
@@ -29,5 +28,7 @@ export type MutationConfig<
 
 export const queryKeys = {
   user: ['user'],
+  family: ['family'],
   getUser: () => [...queryKeys.user, 'get-user'],
+  getFamilyMembers: () => [...queryKeys.family, 'get-family-members'],
 };

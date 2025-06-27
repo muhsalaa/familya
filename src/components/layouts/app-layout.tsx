@@ -1,6 +1,8 @@
 import { ArrowLeft } from 'lucide-react';
 import { Link } from 'react-router';
 
+import { AppLoader } from '@/components/common/app-loader';
+import { NoFamily } from '@/components/common/no-family';
 import { NotFound } from '@/components/common/not-found';
 import { usePermissions } from '@/hooks/use-permissions';
 import { useStore } from '@/lib/store';
@@ -13,6 +15,9 @@ type AppLayoutProps = React.PropsWithChildren & {
   // but only FATHER allowed to do some actions
   authorizedRolesAction?: ReadonlyArray<UserRole>;
   backUrl?: string;
+  // allow to render without family component
+  noFamily?: boolean;
+  description?: string;
 };
 
 export const AppLayout = ({
@@ -21,6 +26,8 @@ export const AppLayout = ({
   action,
   authorizedRolesAction,
   backUrl,
+  noFamily,
+  description,
 }: AppLayoutProps) => {
   const isLoadingUser = useStore((state) => state.isLoadingUser);
   const role = useStore((state) => state.roleInFamily);
@@ -29,13 +36,11 @@ export const AppLayout = ({
     usePermissions(role);
 
   if (isLoadingUser) {
-    return (
-      <div className="p-4 max-w-5xl">
-        <div className="bg-loading w-full h-12 rounded animate-pulse mb-6"></div>
-        <div className="bg-loading w-full h-[10vh] rounded animate-pulse mb-6"></div>
-        <div className="bg-loading w-full h-[20vh] rounded animate-pulse"></div>
-      </div>
-    );
+    return <AppLoader />;
+  }
+
+  if (!role && !noFamily) {
+    return <NoFamily />;
   }
 
   const isAuthorized = checkRolesPermissionAccess();
@@ -48,16 +53,23 @@ export const AppLayout = ({
 
   return (
     <div className="p-4 max-w-[1280px]">
-      <div className="flex items-center justify-between gap-4 w-full mb-4">
-        <div className="flex items-center gap-2">
-          {backUrl && (
-            <Link to={backUrl}>
-              <ArrowLeft className="h-5 w-5" />
-            </Link>
-          )}
-          <h1 className="text-2xl font-bold">{title}</h1>
+      <div className="mb-6">
+        <div className="flex items-center justify-between gap-4 w-full">
+          <div className="flex items-center gap-2">
+            {backUrl && (
+              <Link to={backUrl}>
+                <ArrowLeft className="h-5 w-5" />
+              </Link>
+            )}
+            <div className="text-2xl font-roboto font-bold">{title}</div>
+          </div>
+          {action && isAuthorizedAction ? action : null}
         </div>
-        {action && isAuthorizedAction ? action : null}
+        {description && (
+          <div className="mt-2 text-muted-foreground max-w-lg">
+            {description}
+          </div>
+        )}
       </div>
       {children}
     </div>

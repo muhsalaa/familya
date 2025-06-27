@@ -27,10 +27,10 @@ const createAppRouter = () =>
       path: paths.home.path,
       Component: () => <Navigate to={paths.auth.login.path} replace />,
     },
-    {
-      path: paths.auth.register.path,
-      lazy: () => import('./routes/auth/register').then(convert()),
-    },
+    // {
+    //   path: paths.auth.register.path,
+    //   lazy: () => import('./routes/auth/register').then(convert()),
+    // },
     {
       path: paths.auth.login.path,
       lazy: () => import('./routes/auth/login').then(convert()),
@@ -61,6 +61,10 @@ const createAppRouter = () =>
               Component: () => (
                 <Navigate to={paths.app.family.profile.root.path} replace />
               ),
+            },
+            {
+              path: paths.app.family.create.path,
+              lazy: () => import('./routes/app/family/create').then(convert()),
             },
             {
               path: paths.app.family.profile.root.path,

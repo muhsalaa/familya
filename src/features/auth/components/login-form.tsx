@@ -2,7 +2,7 @@ import { valibotResolver } from '@hookform/resolvers/valibot';
 import * as React from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { Link, useSearchParams } from 'react-router';
+import { useSearchParams } from 'react-router';
 import { toast } from 'sonner';
 
 import { Button } from '@/components/ui/button';
@@ -23,20 +23,25 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { paths } from '@/config/paths';
-import { LoginInput, loginInputSchema, signIn } from '@/lib/auth';
+import {
+  AuthInput,
+  authInputSchema,
+} from '@/features/auth/schema/login-register-schema';
+import { signIn } from '@/lib/auth';
+import { ApiError } from '@/types/api';
 
 const COUNTDOWN_DURATION = 120; // seconds
+const COUNTDOWN_KEY = 'magicLinkCountdownEnd';
 
 export function LoginForm() {
   const { t } = useTranslation();
-
   const [isLoading, setIsLoading] = React.useState(false);
   const [emailSent, setEmailSent] = React.useState(false);
   const [countdown, setCountdown] = React.useState(0);
 
   const [searchParams] = useSearchParams();
-  const form = useForm<LoginInput>({
-    resolver: valibotResolver(loginInputSchema),
+  const form = useForm<AuthInput>({
+    resolver: valibotResolver(authInputSchema),
     defaultValues: {
       email: '',
     },
@@ -44,7 +49,7 @@ export function LoginForm() {
 
   const redirectTo = searchParams.get('redirectTo');
 
-  async function submitHandler(input: LoginInput) {
+  async function submitHandler(input: AuthInput) {
     setIsLoading(true);
 
     const { error } = await signIn.magicLink({
@@ -53,19 +58,24 @@ export function LoginForm() {
     });
 
     if (error) {
+      const { messageCode, details, message } = error as unknown as ApiError;
+      const msg = messageCode
+        ? t(`error.${messageCode}`, { arg1: details?.[0]?.field })
+        : message || t('error.general');
+
       setIsLoading(false);
-      toast.error(error.message);
+      toast.error(<span dangerouslySetInnerHTML={{ __html: msg }} />);
       return;
     }
 
     setEmailSent(true);
     setIsLoading(false);
     setCountdown(COUNTDOWN_DURATION);
-    form.reset();
 
     // Store the end time in localStorage
     const endTime = Date.now() + COUNTDOWN_DURATION * 1000;
-    localStorage.setItem('magicLinkCountdownEnd', endTime.toString());
+    localStorage.setItem(COUNTDOWN_KEY, endTime.toString());
+    localStorage.setItem('loginMail', input.email);
   }
 
   const formatTime = (seconds: number): string => {
@@ -75,7 +85,8 @@ export function LoginForm() {
   };
 
   React.useEffect(() => {
-    const storedEndTime = localStorage.getItem('magicLinkCountdownEnd');
+    const storedEndTime = localStorage.getItem(COUNTDOWN_KEY);
+
     if (storedEndTime) {
       const endTime = parseInt(storedEndTime, 10);
       const now = Date.now();
@@ -83,7 +94,7 @@ export function LoginForm() {
         setEmailSent(true);
         setCountdown(Math.floor((endTime - now) / 1000));
       } else {
-        localStorage.removeItem('magicLinkCountdownEnd');
+        localStorage.removeItem(COUNTDOWN_KEY);
       }
     }
   }, []);
@@ -120,12 +131,19 @@ export function LoginForm() {
           {emailSent ? (
             <div className="text-center">
               <p className="font-bold mb-1">{t('auth.magic-link-sent')}</p>
-              <p className="text-sm text-muted-foreground">
-                {t('auth.check-your-email')}
-              </p>
+              <p
+                className="text-sm text-muted-foreground"
+                dangerouslySetInnerHTML={{
+                  __html: t('auth.check-your-email', {
+                    arg1:
+                      form.getValues('email') ||
+                      localStorage.getItem('loginMail'),
+                  }),
+                }}
+              />
               {countdown > 0 && (
                 <p className="text-sm text-muted-foreground mt-4">
-                  {t('auth.resend-in')} {formatTime(countdown)}
+                  {t('auth.resend-in')} <b>{formatTime(countdown)}</b>
                 </p>
               )}
             </div>
@@ -151,15 +169,6 @@ export function LoginForm() {
                 <Button type="submit" className="w-full" disabled={isLoading}>
                   {isLoading ? t('auth.sending') : t('auth.send-magic-link')}
                 </Button>
-                <div className="text-center text-sm">
-                  {t('auth.don-t-have-account')}{' '}
-                  <Link
-                    to={paths.auth.register.getHref(redirectTo)}
-                    className="underline underline-offset-4"
-                  >
-                    {t('auth.sign-up')}
-                  </Link>
-                </div>
               </form>
             </Form>
           )}
@@ -168,3 +177,5 @@ export function LoginForm() {
     </div>
   );
 }
+
+// "cookie": "lang=en; sidebar_state=true",

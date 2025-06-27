@@ -28,6 +28,7 @@ export interface IFamilyMember {
   image?: string;
   dateOfBirth?: Date;
   role: UserRole;
+  user?: IUser;
   invitationStatus?: InvitationStatus;
   invitationEmail?: string; // Email used for invitation
   invitationExpiry: Date; // Invitation expiry date
@@ -64,6 +65,7 @@ export interface IUser {
   emailVerified: boolean;
   image: string | null;
   password: string | null;
+  headOfFamilyId: string | null;
   activeFamilyId: string | null;
   family: IFamily | null;
   familyMembers: IFamilyMember[];
@@ -94,5 +96,22 @@ export type ApiError = {
     timestamp: string;
     documentationUrl: string;
     lang: string;
+  };
+};
+
+export type ApiResponse<T> = {
+  message?: string;
+  success: boolean;
+  code: number;
+  data: T;
+  meta: {
+    timestamp: string;
+    documentationUrl: string;
+    pagination?: {
+      totalItems: number;
+      totalPages: number;
+      currentPage: number;
+      pageSize: number;
+    };
   };
 };

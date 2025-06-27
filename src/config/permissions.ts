@@ -11,6 +11,7 @@ export const routePermissions = {
   '/app/family/profile': 'all',
   '/app/family/profile/edit': [UserRole.FATHER, UserRole.SUPER_ADMIN],
   '/app/family/member': 'all',
+  '/app/family/create': 'all',
   '/app/family/member/add': [UserRole.FATHER, UserRole.SUPER_ADMIN],
   '/app/family/member/edit': [UserRole.FATHER, UserRole.SUPER_ADMIN],
 };

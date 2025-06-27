@@ -54,17 +54,24 @@ export function NavMain({
   };
 
   if (isLoadingUser) {
-    return (
-      <div className="p-3 max-w-5xl">
-        <div className="bg-loading w-1/3 h-8 rounded animate-pulse mb-2"></div>
+    return state === 'expanded' ? (
+      <div className="p-2">
+        <div className="bg-loading w-1/3 h-6 rounded animate-pulse mb-2"></div>
         <div className="bg-loading w-full h-8 rounded animate-pulse mb-2"></div>
-        <div className="bg-loading w-3/4 h-8 rounded animate-pulse mb-2"></div>
-        <div className="bg-loading w-3/4 h-8 rounded animate-pulse mb-2"></div>
         <div className="bg-loading w-full h-8 rounded animate-pulse mb-2"></div>
         <div className="bg-loading w-full h-8 rounded animate-pulse mb-2"></div>
       </div>
+    ) : (
+      <div className="p-2">
+        <div className="bg-loading size-8 rounded animate-pulse mb-2"></div>
+        <div className="bg-loading size-8 rounded animate-pulse mb-2"></div>
+        <div className="bg-loading size-8 rounded animate-pulse mb-2"></div>
+      </div>
     );
   }
+
+  // return null if userRole is not defined (user dont have family yet)
+  if (!userRole) return null;
 
   return (
     <SidebarGroup>

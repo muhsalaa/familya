@@ -87,8 +87,12 @@ function FormItem({ className, ...props }: React.ComponentProps<'div'>) {
 
 function FormLabel({
   className,
+  required,
+  children,
   ...props
-}: React.ComponentProps<typeof LabelPrimitive.Root>) {
+}: React.ComponentProps<typeof LabelPrimitive.Root> & {
+  required?: boolean;
+}) {
   const { error, formItemId } = useFormField();
 
   return (
@@ -96,12 +100,15 @@ function FormLabel({
       data-slot="form-label"
       data-error={!!error}
       className={cn(
-        'data-[error=true]:text-destructive font-roboto',
+        'data-[error=true]:text-destructive flex items-center gap-1',
         className,
       )}
       htmlFor={formItemId}
       {...props}
-    />
+    >
+      <span className="font-roboto">{children}</span>
+      {required && <span className="text-red-500">*</span>}
+    </Label>
   );
 }
 

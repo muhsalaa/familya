@@ -23,7 +23,12 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { paths } from '@/config/paths';
-import { RegisterInput, registerInputSchema, signUp } from '@/lib/auth';
+import {
+  authInputSchema,
+  AuthInput,
+} from '@/features/auth/schema/login-register-schema';
+import { signIn } from '@/lib/auth';
+import { ApiError } from '@/types/api';
 
 export function RegisterForm() {
   const { t } = useTranslation();
@@ -32,34 +37,38 @@ export function RegisterForm() {
   const [emailSent, setEmailSent] = React.useState(false);
 
   const [searchParams] = useSearchParams();
-  const form = useForm<RegisterInput>({
-    resolver: valibotResolver(registerInputSchema),
+  const form = useForm<AuthInput>({
+    resolver: valibotResolver(authInputSchema),
     defaultValues: {
       email: '',
-      name: '',
     },
   });
 
   const redirectTo = searchParams.get('redirectTo');
 
-  async function handleSubmit(input: RegisterInput) {
+  async function handleSubmit(input: AuthInput) {
     setIsLoading(true);
 
-    // empty password for boiler plate because we use magic link instead
-    const { error } = await signUp.email({
+    const { error } = await signIn.magicLink({
       ...input,
-      password:
-        Math.random().toString() + Date.now() + Math.random().toString(),
+      callbackURL: redirectTo || paths.app.dashboard.getHref(),
+      name: 'from-register',
     });
 
     if (error) {
+      const { messageCode, details, message } = error as unknown as ApiError;
+      const msg = messageCode
+        ? t(`error.${messageCode}`, { arg1: details?.[0]?.field })
+        : message || t('error.general');
+
       setIsLoading(false);
-      toast.error(error.message);
+      toast.error(<span dangerouslySetInnerHTML={{ __html: msg }} />);
       return;
     }
 
     setEmailSent(true);
     setIsLoading(false);
+    form.reset();
   }
 
   return (
@@ -98,24 +107,7 @@ export function RegisterForm() {
                   <FormItem>
                     <FormLabel>{t('auth.email')}</FormLabel>
                     <FormControl>
-                      <Input
-                        type="email"
-                        placeholder="father@familya.id"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="name"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t('auth.full-name')}</FormLabel>
-                    <FormControl>
-                      <Input placeholder="Terrence Arnault" {...field} />
+                      <Input placeholder="father@familya.id" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

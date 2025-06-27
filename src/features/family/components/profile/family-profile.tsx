@@ -68,9 +68,9 @@ export function FamilyProfile() {
               </AvatarFallback>
             </Avatar>
             <div className="flex flex-col gap-2">
-              <h1 className="text-2xl sm:text-3xl font-bold">
+              <div className="text-2xl sm:text-3xl font-roboto font-medium">
                 {t('family.family-name', { familyName: familyNameDisplay })}
-              </h1>
+              </div>
               <p className="text-muted-foreground sm:text-lg flex items-center gap-1">
                 <span>#{activeFamilyId?.slice(-12)}</span>
                 <Button

@@ -22,9 +22,9 @@ export const paths = {
         }`,
     },
     login: {
-      path: '/auth/login',
+      path: '/auth',
       getHref: (redirectTo?: string | null | undefined) =>
-        `/auth/login${
+        `/auth${
           redirectTo ? `?redirectTo=${encodeURIComponent(redirectTo)}` : ''
         }`,
     },
@@ -52,6 +52,11 @@ export const paths = {
         // indicating this is a static breadcrumb
         static: true,
       },
+      create: {
+        path: 'create',
+        getHref: () => '/app/family/create',
+        name: 'menus.family.create',
+      },
       profile: {
         root: {
           path: 'profile',
@@ -77,7 +82,8 @@ export const paths = {
         },
         edit: {
           path: 'member/edit',
-          getHref: () => '/app/family/member/edit',
+          getHref: (id?: string) =>
+            `/app/family/member/edit${id ? `?id=${id}` : ''}`,
           name: 'menus.family.member.edit',
         },
       },
@@ -93,7 +99,7 @@ type BreadcrumbItem = {
 
 type RouteConfig = {
   path: string;
-  getHref: () => string;
+  getHref: (id?: string) => string;
   name: string;
   static?: boolean;
 };

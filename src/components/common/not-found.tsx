@@ -23,11 +23,11 @@ export const NotFound = () => {
 
   return (
     <div className="p-8 flex items-center justify-center flex-col gap-6 h-full">
-      <h1 className="text-3xl mb-6 font-bold text-center">
+      <HotAirBalloon className="w-full max-w-lg h-auto" />
+      <h1 className="md:text-3xl text-2xl font-bold text-center">
         {t('notFound.title')}
       </h1>
-      <HotAirBalloon className="w-full max-w-lg h-auto" />
-      <p className="text-center max-w-lg text-lg text-muted-foreground">
+      <p className="text-center max-w-lg md:text-lg text-muted-foreground">
         {t('notFound.description')}
       </p>
       <Link to={paths.app.dashboard.getHref()}>

@@ -16,7 +16,9 @@ i18n
     load: 'languageOnly',
     debug: process.env.NODE_ENV === 'development',
     detection: {
-      order: ['localStorage'],
+      caches: ['cookie', 'localStorage'],
+      order: ['cookie', 'localStorage'],
+      lookupCookie: 'language',
       lookupLocalStorage: 'lang',
     },
     backend: {

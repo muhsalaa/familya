@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 import { useShallow } from 'zustand/react/shallow';
 
-import { useUpdateUserActiveFamily } from '@/api/user';
+import { useUpdateUserActiveFamily } from '@/api/update-user-active-family';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import {
   DropdownMenu,
@@ -55,7 +55,7 @@ export function FamilySwitcher() {
     ]),
   );
 
-  const { isMobile } = useSidebar();
+  const { isMobile, state } = useSidebar();
 
   const { t } = useTranslation();
 
@@ -70,10 +70,20 @@ export function FamilySwitcher() {
   };
 
   if (isLoadingUser) {
-    return (
-      <div className="h-12 w-full bg-loading animate-pulse rounded-sm"></div>
+    return state === 'expanded' ? (
+      <div className="p-2">
+        <div className="bg-loading w-1/3 h-6 rounded animate-pulse mb-2"></div>
+        <div className="h-12 w-full bg-loading animate-pulse rounded-sm"></div>
+      </div>
+    ) : (
+      <div className="p-2">
+        <div className="bg-loading size-8 rounded animate-pulse mb-2"></div>
+      </div>
     );
   }
+
+  // return null if userRole is not defined (user dont have family yet)
+  if (!roleInFamily) return null;
 
   return (
     <SidebarGroup>

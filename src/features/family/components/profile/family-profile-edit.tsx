@@ -21,11 +21,11 @@ import {
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { paths } from '@/config/paths';
-import { useUpdateFamily } from '@/features/family/api';
+import { useUpdateFamily } from '@/features/family/api/update-family';
 import {
   FamilyInputData,
   generateFamilyInputSchema,
-} from '@/features/family/schema/profile-form-schema';
+} from '@/features/family/schema/family-schema';
 import { useStore } from '@/lib/store';
 
 const RichText = React.lazy(() => import('@/components/ui/rich-text'));
@@ -83,7 +83,7 @@ export const FamilyProfileEdit = () => {
     isError,
   } = useUpdateFamily({
     onSuccess: () => {
-      toast.success('Data keluarga berhasil diperbarui');
+      toast.success(t('family.success-edit-family'));
       navigate(paths.app.family.profile.root.getHref());
     },
   });

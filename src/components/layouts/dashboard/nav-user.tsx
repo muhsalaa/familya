@@ -24,12 +24,13 @@ import { signOut } from '@/lib/auth';
 import { useStore } from '@/lib/store';
 
 export function NavUser() {
-  const [isLoadingUser, memberImage, name, email] = useStore(
+  const [isLoadingUser, memberImage, name, email, roleInFamily] = useStore(
     useShallow((state) => [
       state.isLoadingUser,
       state.memberImage,
       state.name,
       state.email,
+      state.roleInFamily,
     ]),
   );
 
@@ -37,11 +38,23 @@ export function NavUser() {
 
   const { t } = useTranslation();
 
-  if (isLoadingUser) {
+  if (isLoadingUser && !name) {
     return (
       <div className="h-12 w-full bg-loading animate-pulse rounded-sm"></div>
     );
   }
+
+  // return null if userRole is not defined (user dont have family yet)
+  if (!roleInFamily)
+    return (
+      <SidebarMenuButton
+        tooltip={t('general.log-out')}
+        onClick={() => signOut()}
+      >
+        <LogOut />
+        {t('general.log-out')}
+      </SidebarMenuButton>
+    );
 
   return (
     <SidebarMenu>

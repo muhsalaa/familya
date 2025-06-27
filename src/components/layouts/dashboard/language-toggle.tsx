@@ -1,4 +1,5 @@
 import clsx from 'clsx';
+import Cookies from 'js-cookie';
 import { useTranslation } from 'react-i18next';
 
 import EnglandFlag from '@/assets/images/england-flag.svg?react';
@@ -10,7 +11,7 @@ export function LanguageToggle() {
 
   const changeLanguage = (language: string) => {
     i18n.changeLanguage(language);
-    localStorage.setItem('lang', language);
+    Cookies.set('lang', language);
   };
 
   return (

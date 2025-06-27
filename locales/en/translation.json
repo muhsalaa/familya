@@ -16,7 +16,13 @@
     "add-number": "Add Number",
     "validation": {
       "postal-code": "Postal code must be a number."
-    }
+    },
+    "create-family": "No one here 🍃",
+    "create-family-description": "You haven't joined a family or created a new one. Click the button below to start creating.",
+    "create-family-button": "Create Family",
+    "create-family-desc": "Enter the required data in each input, then click save to go to the Familya main page.",
+    "success-edit-family": "Family data successfully updated",
+    "success-create-family": "Family successfully created"
   },
   "notFound": {
     "title": "Page not found",
@@ -29,6 +35,7 @@
     "feedback": "Saran",
     "family": {
       "root": "Family",
+      "create": "Create Family",
       "profile": {
         "root": "Profile",
         "edit": "Edit Data"
@@ -50,6 +57,7 @@
     "change": "Edit",
     "family-management": "Family Management",
     "page-not-found": "Page not found",
+    "page-no-family": "No family",
     "some-error-occurred": "An error occurred.",
     "save": "Save",
     "name": "Name",
@@ -70,8 +78,8 @@
     "login-with-email": "Login with email",
     "login-with-email-description": "Login with email using Magic Link",
     "magic-link-sent": "Magic link sent!",
-    "check-your-email": "Check your email to get login link",
-    "resend-in": "Don't receive email? Resend in",
+    "check-your-email": "Check your email at <strong><em>{{arg1}}</em></strong> to get login link",
+    "resend-in": "Don't receive email? Recheck your input email and Resend in",
     "send-magic-link": "Send Magic Link",
     "email": "Email",
     "sending": "Sending...",
@@ -102,11 +110,16 @@
     "value": "Value"
   },
   "error": {
+    "general": "An error occurred, please try again later.",
     "required": "{{field}} cannot be empty",
     "minLength": "{{field}} must be at least {{arg1}} characters",
     "maxLength": "{{field}} must be at most {{arg1}} characters",
     "length": "{{field}} must be {{arg1}} characters",
     "regex": "{{field}} format is invalid{{arg1}}",
-    "422": "There is a problem with data you submitted."
+    "email": "Invalid email format",
+    "422": "There is a problem with data you submitted.",
+    "404": "Data not found",
+    "404-family-not-found": "Family not found",
+    "400-invalid-email": "Email provider <strong>{{arg1}}</strong> is not in allowed list, please use another email provider."
   }
 }

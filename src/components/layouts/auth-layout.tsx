@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { Navigate } from 'react-router';
 
 import FamilyaIcon from '@/assets/images/familya-logo.svg?react';
@@ -6,6 +7,7 @@ import { useSession } from '@/lib/auth';
 
 export function AuthLayout({ children }: React.PropsWithChildren) {
   const session = useSession();
+  const { t } = useTranslation();
 
   if (session.data) {
     return <Navigate to={paths.app.dashboard.getHref()} replace />;
@@ -24,7 +26,7 @@ export function AuthLayout({ children }: React.PropsWithChildren) {
                 Familya
               </span>
               <span className="text-sm text-muted-foreground">
-                Manajemen Keluarga
+                {t('general.family-management')}
               </span>
             </div>
           </div>
