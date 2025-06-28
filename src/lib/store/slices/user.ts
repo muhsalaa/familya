@@ -59,7 +59,10 @@ export const createUserSlice: SliceType<UserSlice> = (set) => ({
     const importantNumbers = userData.family?.importantNumbers;
 
     set({
-      name: userData.name,
+      name:
+        userData.familyMembers?.find(
+          (member) => member.familyId === userData.activeFamilyId,
+        )?.name || '',
       email: userData.email,
       avatar: userData.image || '',
       familyName: userData.family?.familyName,

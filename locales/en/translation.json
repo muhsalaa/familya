@@ -9,6 +9,7 @@
     "mission": "Mission",
     "address": "Address",
     "postal-code": "Postal Code",
+    "family-head-name": "Family Head Name",
     "important-numbers": "Important Numbers",
     "name-form": "Family Name",
     "mission-placeholder": "Be a family that brings benefits to the community",
@@ -120,6 +121,7 @@
     "422": "There is a problem with data you submitted.",
     "404": "Data not found",
     "404-family-not-found": "Family not found",
-    "400-invalid-email": "Email provider <strong>{{arg1}}</strong> is not in allowed list, please use another email provider."
+    "400-invalid-email": "Email provider <strong>{{arg1}}</strong> is not in allowed list, please use another email provider.",
+    "400-already-created-1-family": "TBD"
   }
 }

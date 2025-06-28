@@ -47,6 +47,22 @@ export const generateBaseFamilyInputSchema = () =>
     familyImage: string(),
   });
 
+export const generateInitialFamilyInputSchema = () =>
+  intersect([
+    generateBaseFamilyInputSchema(),
+    object({
+      familyHeadName: pipe(
+        string(),
+        minLength(
+          1,
+          i18n.t('error.required', {
+            field: i18n.t('family.family-head-name'),
+          }),
+        ),
+      ),
+    }),
+  ]);
+
 export const generateFamilyInputSchema = () =>
   intersect([
     generateBaseFamilyInputSchema(),
@@ -83,8 +99,8 @@ export const generateFamilyInputSchema = () =>
     }),
   ]);
 
-export type BaseFamilyInputData = InferOutput<
-  ReturnType<typeof generateBaseFamilyInputSchema>
+export type InitialFamilyInputData = InferOutput<
+  ReturnType<typeof generateInitialFamilyInputSchema>
 >;
 export type FamilyInputData = InferOutput<
   ReturnType<typeof generateFamilyInputSchema>

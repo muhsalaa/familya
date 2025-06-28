@@ -26,6 +26,7 @@ export interface IFamilyMember {
   familyId: string; // UUID, references family.id
   userId?: string; // UUID, references user.id
   image?: string;
+  name: string;
   dateOfBirth?: Date;
   role: UserRole;
   user?: IUser;

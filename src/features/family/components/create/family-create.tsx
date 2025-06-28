@@ -21,21 +21,22 @@ import { Textarea } from '@/components/ui/textarea';
 import { paths } from '@/config/paths';
 import { useCreateFamily } from '@/features/family/api/create-family';
 import {
-  BaseFamilyInputData,
-  generateBaseFamilyInputSchema,
+  InitialFamilyInputData,
+  generateInitialFamilyInputSchema,
 } from '@/features/family/schema/family-schema';
 
 export const FamilyCreate = () => {
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
 
-  const BaseFamilyInputSchema = useMemo(generateBaseFamilyInputSchema, [
+  const InitialFamilyInputSchema = useMemo(generateInitialFamilyInputSchema, [
     i18n.language,
   ]);
 
-  const form = useForm<BaseFamilyInputData>({
-    resolver: valibotResolver(BaseFamilyInputSchema),
+  const form = useForm<InitialFamilyInputData>({
+    resolver: valibotResolver(InitialFamilyInputSchema),
     defaultValues: {
+      familyHeadName: '',
       familyName: '',
       homeAddress: '',
       postalCode: '',
@@ -55,7 +56,7 @@ export const FamilyCreate = () => {
     },
   });
 
-  const handleSubmit = (data: BaseFamilyInputData) => {
+  const handleSubmit = (data: InitialFamilyInputData) => {
     createFamily(data);
   };
 
@@ -70,12 +71,25 @@ export const FamilyCreate = () => {
             {isError && <ErrorDisplay isError={isError} error={error} />}
             <FormField
               control={form.control}
+              name="familyHeadName"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel required>{t('family.family-head-name')}</FormLabel>
+                  <FormControl>
+                    <Input placeholder="Ibrahim Hasan" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
               name="familyName"
               render={({ field }) => (
                 <FormItem>
                   <FormLabel required>{t('family.name-form')}</FormLabel>
                   <FormControl>
-                    <Input placeholder="Simala Lonel" {...field} />
+                    <Input placeholder="To Heaven" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
