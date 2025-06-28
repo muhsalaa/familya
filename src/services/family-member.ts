@@ -22,15 +22,14 @@ export const checkUserInvitation = async (email: string) => {
   return false;
 };
 
-export const createFamilyMember = async (
-  familyId: string,
-  userId: string,
-  role: FamilyMember["role"]
-) => {
+export const createFamilyMember = async (data: {
+  familyId: string;
+  userId: string;
+  role: FamilyMember["role"];
+  name: string;
+}) => {
   await _createFamilyMember({
-    familyId,
-    userId,
-    role,
+    ...data,
     invitationStatus: "ACCEPTED",
     invitationExpiry: new Date(),
   });

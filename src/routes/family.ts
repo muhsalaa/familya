@@ -169,6 +169,7 @@ familyRoutes.post("/", async (c) => {
    * VALIDATION
    */
   const InitialFamilyInputSchema = object({
+    familyHeadName: pipe(string(), minLength(1), maxLength(120)),
     familyName: pipe(string(), minLength(1), maxLength(120)),
     homeAddress: pipe(string(), maxLength(500)),
     postalCode: union([pipe(string(), length(5), regex(/^\d+$/)), literal("")]),
@@ -189,11 +190,18 @@ familyRoutes.post("/", async (c) => {
     return c.json(error, statusCode.validationError);
   }
 
+  const { familyHeadName, ...rest } = validatedBody.output;
+
   const family = await createNewFamily({
     familyHeadId: session.userId,
-    ...validatedBody.output,
+    ...rest,
   });
-  await createFamilyMember(family.id, session.userId, "FATHER");
+  await createFamilyMember({
+    familyId: family.id,
+    userId: session.userId,
+    role: "FATHER",
+    name: familyHeadName,
+  });
   await updateUserActiveFamilyId(session.userId, family.id);
 
   return c.json(
