@@ -2,6 +2,7 @@ import { relations, sql } from "drizzle-orm";
 import {
   type AnyPgColumn,
   boolean,
+  integer,
   jsonb,
   pgEnum,
   pgTable,
@@ -12,12 +13,10 @@ import {
 
 export const user = pgTable("user", {
   id: uuid("id").primaryKey().defaultRandom(),
-  // 2025-06-24 --> not used anymore
+  // 2025-06-24 --> not used anymore. name is on familyMembers
   name: text("name").notNull(),
   email: text("email").notNull().unique(),
   emailVerified: boolean("email_verified").notNull(),
-  image: text("image"),
-  password: text("password"),
   activeFamilyId: uuid("active_family_id").references(
     (): AnyPgColumn => family.id,
     { onDelete: "cascade" }
@@ -43,6 +42,7 @@ export const session = pgTable("session", {
     .references(() => user.id, { onDelete: "cascade" }),
 });
 
+// using magic link this no longer useful
 export const account = pgTable("account", {
   id: uuid("id").primaryKey().defaultRandom(),
   accountId: text("account_id").notNull(),
@@ -112,15 +112,25 @@ export const familyRoleEnum = pgEnum("family_role", [
   "FATHER",
   "MOTHER",
   "CHILDREN",
+  // unused
   "ADMIN",
   "SUPER_ADMIN",
   "MEMBER",
 ]);
 
+// not used
 export const invitationStatusEnum = pgEnum("invitation_status", [
   "PENDING",
   "ACCEPTED",
   "REJECTED",
+  "EXPIRED",
+]);
+
+export const memberStatusEnum = pgEnum("member_status", [
+  "NONE", // not yet created
+  "ACTIVE", // can do all
+  "INACTIVE", // read only, restricted access
+  "BLOCKED", // can't do any actions
 ]);
 
 /**
@@ -144,9 +154,12 @@ export const familyMember = pgTable("family_member", {
     .default("PENDING"),
   // Store email used for invitation
   invitationEmail: text("invitation_email"),
+  reinviteCount: integer("invite_count").notNull().default(0),
   image: text("image"),
   dateOfBirth: timestamp("date_of_birth"),
   name: text("name"),
+  memberStatus: memberStatusEnum("member_status").notNull().default("ACTIVE"),
+  phoneNumber: text("phone_number"),
   invitationExpiry: timestamp("invitation_expiry")
     .default(sql`now() + interval '2 days'`)
     .notNull(),

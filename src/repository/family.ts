@@ -3,8 +3,11 @@ import type { Family } from "@/entity/family";
 import { db } from "@/lib/db";
 import { family } from "@/lib/db/schema";
 
-export const createFamily = async (familyData: Family) => {
-  const _family = await db.insert(family).values(familyData).returning();
+export const createFamily = async (familyData: Partial<Family>) => {
+  const _family = await db
+    .insert(family)
+    .values(familyData as Family)
+    .returning();
 
   return _family[0];
 };

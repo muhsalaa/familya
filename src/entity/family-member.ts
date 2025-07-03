@@ -1,16 +1,25 @@
-interface FamilyMember {
-  id?: string; // UUID
-  familyId: string; // UUID, references family.id
-  userId?: string; // UUID, references user.id
-  image?: string;
-  dateOfBirth?: Date;
-  name?: string;
-  role: "FATHER" | "MOTHER" | "CHILDREN" | "ADMIN" | "SUPER_ADMIN" | "MEMBER";
-  invitationStatus?: "PENDING" | "ACCEPTED" | "REJECTED";
-  invitationEmail?: string; // Email used for invitation
-  invitationExpiry: Date; // Invitation expiry date
-  createdAt?: Date;
-  updatedAt?: Date;
+import type { familyMember } from "@/lib/db/schema";
+
+export enum MemberRole {
+  FATHER = "FATHER",
+  MOTHER = "MOTHER",
+  CHILDREN = "CHILDREN",
 }
+
+export enum InvitationStatus {
+  PENDING = "PENDING",
+  ACCEPTED = "ACCEPTED",
+  REJECTED = "REJECTED",
+  EXPIRED = "EXPIRED",
+}
+
+export enum MemberStatus {
+  NONE = "NONE",
+  ACTIVE = "ACTIVE",
+  INACTIVE = "INACTIVE",
+  BLOCKED = "BLOCKED",
+}
+
+type FamilyMember = typeof familyMember.$inferSelect;
 
 export type { FamilyMember };

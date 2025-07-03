@@ -1,16 +1,5 @@
-interface Family {
-	id?: string; // UUID
-	familyHeadId: string; // UUID, references user.id
-	familyName: string;
-	familyVision?: string;
-	familyMission?: string;
-	homeAddress?: string;
-	postalCode?: string;
-	familyImage?: string;
-	importantNumbers?: Array<{ title: string; value: string }>;
-	subscription?: "FREE" | "PRO";
-	createdAt?: Date;
-	updatedAt?: Date;
-}
+import type { family } from "@/lib/db/schema";
+
+type Family = typeof family.$inferSelect;
 
 export type { Family };

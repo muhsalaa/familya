@@ -2,12 +2,13 @@ import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { APIError, createAuthMiddleware } from "better-auth/api";
 import { magicLink } from "better-auth/plugins";
-import { EMAIL_PROVIDER_WHITELIST } from "../configs/auth";
 import { devAndProd } from "../utils/dev-and-prod";
 import { db } from "./db";
 import { account, session, user, verification } from "./db/schema";
-import { resend } from "./email-client";
+import { sendEmail } from "./email-client";
 import { translateManually } from "@/utils/language";
+import { checkEmailProvider } from "@/helpers/email";
+import { statusCode } from "@/configs/reqres";
 
 // auth.$context.then((ctx) => {
 //   console.log(ctx);
@@ -43,6 +44,15 @@ export const auth = betterAuth({
     autoSignIn: false,
     requireEmailVerification: false,
   },
+  rateLimit: {
+    enabled: true,
+    customRules: {
+      "/sign-in/magic-link": {
+        window: 120,
+        max: 1,
+      },
+    },
+  },
   plugins: [
     magicLink({
       sendMagicLink: async ({ email, token, url: originalUrl }, request) => {
@@ -62,8 +72,7 @@ export const auth = betterAuth({
           process.env.CLIENT_BASE_URL +
           `/auth/verify?token=${token}${callbackURL ? `&callbackURL=${callbackURL}` : ""}`;
 
-        await resend.emails.send({
-          from: "Familya <auth@mail.lorongwaktu.xyz>",
+        await sendEmail({
           to: email,
           subject: translateManually({
             lang,
@@ -85,12 +94,12 @@ export const auth = betterAuth({
     before: createAuthMiddleware(async (ctx) => {
       if (ctx.path.startsWith("/sign-in")) {
         const email = ctx.body?.email;
-        const provider = email?.split("@")?.[1];
+        const { provider, allowed } = checkEmailProvider(email);
 
         // only allows some email provider
-        if (!EMAIL_PROVIDER_WHITELIST.includes(provider)) {
+        if (!allowed) {
           throw new APIError("BAD_REQUEST", {
-            messageCode: "400-invalid-email",
+            messageCode: `${statusCode.badRequest}-invalid-email-provider`,
             details: [{ field: provider }],
             message: `Email provider ${provider || "???"} is not allowed list, please use another email provider.`,
           });

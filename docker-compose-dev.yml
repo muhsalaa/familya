@@ -9,6 +9,7 @@ services:
       - BETTER_AUTH_SECRET=hahahasdkjhadksfhjsjk
       - CLIENT_BASE_URL=http://localhost:5173
       - RESEND_API_KEY=re_gcoTnnZw_7125YcXKf3DNTTuFaTxvpaYU
+      - JWT_SECRET=kljkn212_kjdsdjfg23k_34jkg
     volumes:
       # link to local directory (current directory), so the files will mirror in the container
       # this is useful to develop without need to rebuild the container

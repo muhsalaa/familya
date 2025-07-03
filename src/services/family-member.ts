@@ -1,36 +1,23 @@
-import type { FamilyMember } from "@/entity/family-member";
+import {
+  type FamilyMember,
+  InvitationStatus,
+  MemberStatus,
+} from "@/entity/family-member";
+
 import {
   createFamilyMember as _createFamilyMember,
-  getFamilyMemberByEmail,
+  getFamilyMemberById,
   getFamilyMembers,
+  updateFamilyMember,
 } from "@/repository/family-member";
+import type { FamilyMemberInputData } from "@/schema/family";
+import { getFamily } from "@/repository/family";
+import { sendInvitationEmail } from "@/helpers/email";
 
-export const checkUserInvitation = async (email: string) => {
-  const invitation = await getFamilyMemberByEmail(email);
-
-  if (!invitation[0]) {
-    return false;
-  }
-
-  if (
-    invitation[0].invitationStatus === "PENDING" &&
-    invitation[0].invitationExpiry > new Date()
-  ) {
-    return true;
-  }
-
-  return false;
-};
-
-export const createFamilyMember = async (data: {
-  familyId: string;
-  userId: string;
-  role: FamilyMember["role"];
-  name: string;
-}) => {
+export const createFamilyMember = async (data: Partial<FamilyMember>) => {
   await _createFamilyMember({
     ...data,
-    invitationStatus: "ACCEPTED",
+    invitationStatus: InvitationStatus.ACCEPTED,
     invitationExpiry: new Date(),
   });
 };
@@ -39,4 +26,96 @@ export const getFamilyMembersByFamilyId = async (familyId: string) => {
   const familyMembers = await getFamilyMembers(familyId);
 
   return familyMembers;
+};
+
+export const createFamilyMemberInvitation = async (
+  familyId: string,
+  memberData: FamilyMemberInputData,
+  lang: "id" | "en"
+) => {
+  // Check pending invitations limit
+  const familyMembers = await getFamilyMembers(familyId);
+
+  const pendingInvitationsCount = familyMembers.filter(
+    (member) => member.invitationStatus === InvitationStatus.PENDING
+  ).length;
+
+  const MAX_PENDING_INVITATIONS = 4;
+
+  if (pendingInvitationsCount >= MAX_PENDING_INVITATIONS) {
+    throw new Error("FAMILY_MEMBER_INVITATION_LIMIT_REACHED");
+  }
+
+  // Check if email already invited
+  if (
+    familyMembers.some((member) => member.invitationEmail === memberData.email)
+  ) {
+    throw new Error("EMAIL_ALREADY_INVITED");
+  }
+
+  // create family member
+  // const exp = Math.floor(Date.now() / 1000) + 2 * 24 * 60 * 60;
+  const exp = Math.floor(Date.now() / 1000); // simulate expired token
+  const familyMember = await _createFamilyMember({
+    familyId,
+    name: memberData.name,
+    role: memberData.role,
+    phoneNumber: memberData.phoneNumber,
+    image: memberData.image,
+    dateOfBirth: new Date(memberData.dateOfBirth),
+    invitationStatus: InvitationStatus.PENDING,
+    invitationExpiry: new Date(exp * 1000),
+    invitationEmail: memberData.email,
+    memberStatus: MemberStatus.NONE,
+  });
+
+  // get family name
+  const family = await getFamily(familyId);
+
+  // send invitation
+  await sendInvitationEmail({
+    email: memberData.email,
+    familyMemberId: familyMember.id,
+    familyName: family?.familyName || "",
+    familyId,
+    lang,
+    exp,
+  });
+};
+
+export const reinviteFamilyMember = async (
+  familyId: string,
+  lang: "id" | "en",
+  familyMemberId: string
+) => {
+  const exp = Math.floor(Date.now() / 1000) + 2 * 24 * 60 * 60;
+
+  const familyMember = await getFamilyMemberById(familyMemberId);
+
+  if (!familyMember) {
+    throw new Error("FAMILY_MEMBER_NOT_FOUND");
+  }
+
+  if (familyMember.reinviteCount >= 2) {
+    throw new Error("REINVITE_LIMIT_REACHED");
+  }
+
+  // get family name
+  const family = await getFamily(familyId);
+
+  // send invitation
+  await sendInvitationEmail({
+    email: familyMember.invitationEmail as string,
+    familyMemberId,
+    familyName: family?.familyName || "",
+    familyId,
+    lang,
+    exp,
+  });
+
+  await updateFamilyMember(familyMemberId, {
+    invitationStatus: InvitationStatus.PENDING,
+    invitationExpiry: new Date(exp * 1000),
+    reinviteCount: familyMember.reinviteCount + 1,
+  });
 };

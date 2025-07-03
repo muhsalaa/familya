@@ -5,13 +5,7 @@ import {
   updateFamily,
 } from "@/repository/family";
 
-export const createNewFamily = async (familyData: {
-  familyHeadId: string;
-  familyName: string;
-  homeAddress: string;
-  postalCode: string;
-  familyImage: string;
-}) => {
+export const createNewFamily = async (familyData: Partial<Family>) => {
   return createFamily(familyData);
 };
 

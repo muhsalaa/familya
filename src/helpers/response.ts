@@ -22,6 +22,7 @@ export const generateErrorResponse = ({
   customMeta,
   fatal,
   type,
+  errorArgs,
 }: {
   issues?: ValidationError[];
   code?: number;
@@ -30,10 +31,12 @@ export const generateErrorResponse = ({
   customMeta?: Record<string, unknown>;
   fatal?: boolean;
   type?: string;
+  errorArgs?: Record<string, unknown>;
 }) => {
   const error = {
     message,
     messageCode: (messageCode || code).toString(),
+    errorArgs,
     success: false,
     code,
     details: issues?.map((issue) => {
