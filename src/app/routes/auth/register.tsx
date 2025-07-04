@@ -1,10 +1,5 @@
-import { AuthLayout } from '@/components/layouts/auth-layout';
-import { RegisterForm } from '@/features/auth/components/register-form';
+import { RegisterVerification } from '@/features/auth/components/register';
 
 export default function RegisterRoute() {
-  return (
-    <AuthLayout>
-      <RegisterForm />
-    </AuthLayout>
-  );
+  return <RegisterVerification />;
 }

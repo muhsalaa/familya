@@ -144,7 +144,6 @@ export const FamilyCreate = () => {
           className="w-full"
           type="submit"
           isLoading={isPending}
-          disabled={!form.formState.isDirty}
         >
           {t('general.save')}
         </Button>

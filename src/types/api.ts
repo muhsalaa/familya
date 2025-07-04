@@ -3,20 +3,25 @@ export enum UserRole {
   FATHER = 'FATHER',
   MOTHER = 'MOTHER',
   CHILDREN = 'CHILDREN',
-  ADMIN = 'ADMIN',
-  SUPER_ADMIN = 'SUPER_ADMIN',
-  MEMBER = 'MEMBER',
 }
 
-enum InvitationStatus {
+export enum InvitationStatus {
   PENDING = 'PENDING',
   ACCEPTED = 'ACCEPTED',
   REJECTED = 'REJECTED',
+  EXPIRED = 'EXPIRED',
 }
 
 export enum RoleConfig {
   FAMILY = 'FAMILY',
   GENERAL = 'GENERAL',
+}
+
+export enum MemberStatus {
+  ACTIVE = 'ACTIVE',
+  INACTIVE = 'INACTIVE',
+  BLOCKED = 'BLOCKED',
+  NONE = 'NONE',
 }
 
 export interface IFamilyMember {
@@ -27,12 +32,13 @@ export interface IFamilyMember {
   userId?: string; // UUID, references user.id
   image?: string;
   name: string;
-  dateOfBirth?: Date;
+  dateOfBirth?: Date | string;
   role: UserRole;
+  memberStatus: MemberStatus;
   user?: IUser;
   invitationStatus?: InvitationStatus;
   invitationEmail?: string; // Email used for invitation
-  invitationExpiry: Date; // Invitation expiry date
+  invitationExpiry: Date | string; // Invitation expiry date, string because safe as iso
   family: IFamily;
 }
 
@@ -84,6 +90,7 @@ export type ApiError = {
   messageCode: string;
   success: boolean;
   code: number;
+  errorArgs?: Record<string, string>;
   details?: {
     requirement: string | number;
     field: string;

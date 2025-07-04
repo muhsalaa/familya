@@ -11,6 +11,7 @@ export const usePermissions = (role: UserRole) => {
 
   const checkRolesPermissionAccess = () => {
     if (authorizedRoles === 'all') return true;
+    if (authorizedRoles === 'no-family') return !role;
     return authorizedRoles?.includes(role!);
   };
 

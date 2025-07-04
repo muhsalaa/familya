@@ -41,7 +41,6 @@ export const FamilyProfileEdit = () => {
     homeAddress,
     postalCode,
     familyImage,
-    activeFamilyId,
     importantNumbers,
   ] = useStore(
     useShallow((state) => [
@@ -51,7 +50,6 @@ export const FamilyProfileEdit = () => {
       state.homeAddress,
       state.postalCode,
       state.familyImage,
-      state.activeFamilyId,
       state.importantNumbers,
     ]),
   );
@@ -89,7 +87,7 @@ export const FamilyProfileEdit = () => {
   });
 
   const handleSubmit = (data: FamilyInputData) => {
-    updateFamily({ familyId: activeFamilyId!, family: data });
+    updateFamily(data);
   };
 
   return (

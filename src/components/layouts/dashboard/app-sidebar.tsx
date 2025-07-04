@@ -1,4 +1,4 @@
-import { Banknote, Cog, Home, PencilRuler, UsersRound } from 'lucide-react';
+import { Banknote, NotebookTabs, Home, UsersRound } from 'lucide-react';
 import * as React from 'react';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -54,58 +54,32 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
             icon: Banknote,
             items: [
               {
-                title: 'Pengeluaran',
+                title: 'Transaksi',
                 url: '#',
               },
               {
-                title: 'Pemasukan',
+                title: 'Laporan',
+                url: '#',
+              },
+            ],
+          },
+          {
+            title: 'Catatan',
+            url: '#',
+            icon: NotebookTabs,
+            items: [
+              {
+                title: 'Artikel',
                 url: '#',
               },
               {
-                title: 'Biaya Pendidikan',
+                title: 'Wasiat',
+                url: '#',
+              },
+              {
+                title: 'Catatan Rahasia',
                 url: '#',
                 roles: [UserRole.FATHER],
-              },
-              {
-                title: 'Tabungan',
-                url: '#',
-                roles: [UserRole.FATHER, UserRole.MOTHER],
-              },
-            ],
-          },
-          {
-            title: 'Alat',
-            url: '#',
-            icon: PencilRuler,
-            roles: [UserRole.FATHER, UserRole.MOTHER],
-            items: [
-              {
-                title: 'Kalkulator Waris',
-                url: '#',
-              },
-              {
-                title: 'Kalkulator Pajak',
-                url: '#',
-              },
-              {
-                title: 'PPDB',
-                url: '#',
-              },
-            ],
-          },
-          {
-            title: 'Pengaturan',
-            url: '#',
-            icon: Cog,
-            roles: [UserRole.FATHER],
-            items: [
-              {
-                title: 'Batas Akhir',
-                url: '#',
-              },
-              {
-                title: 'Keluarga',
-                url: '#',
               },
             ],
           },

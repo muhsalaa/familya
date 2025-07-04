@@ -8,11 +8,10 @@ import { api } from '@/lib/api-client';
 import { MutationConfig, queryKeys } from '@/lib/react-query';
 import { IFamily } from '@/types/api';
 
-export const updateFamily: MutationFunction<
-  IFamily,
-  { familyId: string; family: Partial<IFamily> }
-> = async ({ familyId, family }) => {
-  return api.put('/family/' + familyId, family);
+export const updateFamily: MutationFunction<IFamily, Partial<IFamily>> = async (
+  family,
+) => {
+  return api.put('/family', family);
 };
 
 export const useUpdateFamily = (

@@ -13,17 +13,38 @@
     "important-numbers": "Nomor Penting",
     "name-form": "Nama Keluarga",
     "mission-placeholder": "Menjadi keluarga yang membawa manfaat untuk umat",
+    "date-placeholder": "Pilih Tanggal",
     "family-image": "Foto Keluarga",
     "add-number": "Tambah Nomor",
     "validation": {
-      "postal-code": "Kode pos harus berupa angka."
+      "postal-code": "Kode pos harus berupa angka.",
+      "phone-number": "Nomor HP harus menggunakan format 62xxxxxx."
     },
     "create-family": "Tidak ada siapa-siapa disini 🍃",
     "create-family-description": "Kamu belum tergabung di keluarga manapun. Klik tombol dibawah untuk membuat keluarga baru.",
     "create-family-button": "Buat Keluarga",
     "create-family-desc": "Masukkan data yang dibutuhkan pada tiap input, lalu klik simpan untuk menuju ke halaman utama Familya.",
     "success-edit-family": "Data keluarga berhasil diperbarui",
-    "success-create-family": "Keluarga berhasil dibuat"
+    "success-create-family": "Keluarga berhasil dibuat",
+    "member-data": "Data Anggota",
+    "success-add-family-member": "Data anggota berhasil ditambahkan",
+    "member-status": {
+      "ACTIVE": "Aktif",
+      "INACTIVE": "Inaktif",
+      "BLOCKED": "Diblokir",
+      "NONE": "Tidak Ada",
+      "PENDING": "Menunggu",
+      "REJECTED": "Ditolak",
+      "EXPIRED": "Kadaluarsa",
+      "ACCEPTED": "Diterima"
+    },
+    "success-reject-family": "Undangan berhasil ditolak. Jika kamu berubah pikiran, mintalah kepala keluarga untuk mengirim undangan ulang.",
+    "success-join-family": "Berhasil bergabung bersama keluarga {{arg1}}. Kamu dapat mengganti keluraga aktif di beranda",
+    "success-register": "Kamu berhasil bergabung dengan keluarga {{arg1}}. Silahkan menuju ke halaman masuk dan masukkan emailmu untuk mendapatkan link masuk.",
+    "success-register-general": "Pendaftaran berhasil!",
+    "manage-access": "Kelola Akses",
+    "reinvite": "Undang ulang",
+    "delete-member": "Hapus Anggota"
   },
   "notFound": {
     "title": "Halaman tidak ditemukan",
@@ -72,7 +93,9 @@
       "SUPER_ADMIN": "Super Admin",
       "ADMIN": "Admin",
       "MEMBER": "Anggota"
-    }
+    },
+    "go-to-login": "Menuju ke halaman masuk",
+    "go-to-dashboard": "Menuju ke beranda"
   },
   "auth": {
     "welcome": "Selamat datang",
@@ -108,7 +131,13 @@
     "familyImage": "Foto Keluarga",
     "importantNumbers": "Nomor Penting",
     "title": "Judul",
-    "value": "Nilai"
+    "value": "Nilai",
+    "phoneNumber": "Nomor HP",
+    "name": "Nama",
+    "email": "Email",
+    "image": "Foto",
+    "role": "Peran",
+    "dateOfBirth": "Tanggal Lahir"
   },
   "error": {
     "general": "Terjadi kesalahan, silahkan coba lagi nanti.",
@@ -118,10 +147,17 @@
     "length": "{{field}} harus {{arg1}} karakter",
     "regex": "Format {{field}} tidak valid{{arg1}}",
     "email": "Format email salah",
+    "enum": "{{field}} harus salah satu diantara {{arg1}}",
+    "url": "{{field}} memiliki format URL yang salah",
+    "isoTimestamp": "{{field}} memiliki format waktu yang salah",
     "422": "Terdapat kesalahan pada data yang kamu kirim.",
     "404": "Data tidak ditemukan",
     "404-family-not-found": "Keluarga tidak ditemukan",
-    "400-invalid-email": "Penyedia email <strong>{{arg1}}</strong> tidak diperbolehkan, silahkan gunakan penyedia lain.",
-    "400-already-created-1-family": "TBD"
+    "400-already-created-1-family": "TBD",
+    "400-invalid-email-provider": "Penyedia email <strong>{{arg1}}</strong> tidak diperbolehkan, silahkan gunakan penyedia lain.",
+    "400-email-already-invited": "Email <strong>{{arg1}}</strong> telah terdaftar sebagai anggota keluarga ini.",
+    "400-token-expired": "Token tidak valid atau kadaluarsa, silahkan minta ulang link verifikasi ke kepala keluarga.",
+    "400-invalid-token": "Token tidak valid atau kadaluarsa, silahkan minta ulang link verifikasi ke kepala keluarga.",
+    "400-family-member-not-found": "Keluarga tidak ditemukan"
   }
 }

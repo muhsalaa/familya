@@ -20,7 +20,11 @@ export const ErrorDisplay = ({
       <AlertCircleIcon />
       <AlertTitle>{t('general.some-error-occurred')}</AlertTitle>
       <AlertDescription>
-        <p>{t(`error.${error.messageCode}`)}</p>
+        <p
+          dangerouslySetInnerHTML={{
+            __html: t(`error.${error.messageCode}`, error.errorArgs),
+          }}
+        />
         <ul className="list-inside list-disc text-sm">
           {error?.details?.map((detail) => (
             <li key={detail.field}>

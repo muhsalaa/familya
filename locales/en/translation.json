@@ -13,17 +13,38 @@
     "important-numbers": "Important Numbers",
     "name-form": "Family Name",
     "mission-placeholder": "Be a family that brings benefits to the community",
+    "date-placeholder": "Pick a date",
     "family-image": "Family Image",
     "add-number": "Add Number",
     "validation": {
-      "postal-code": "Postal code must be a number."
+      "postal-code": "Postal code must be a number.",
+      "phone-number": "Phone number must be in the format 62xxxxxx."
     },
     "create-family": "No one here 🍃",
     "create-family-description": "You haven't joined a family or created a new one. Click the button below to start creating.",
     "create-family-button": "Create Family",
     "create-family-desc": "Enter the required data in each input, then click save to go to the Familya main page.",
     "success-edit-family": "Family data successfully updated",
-    "success-create-family": "Family successfully created"
+    "success-create-family": "Family successfully created",
+    "member-data": "Member Data",
+    "success-add-family-member": "Family member successfully added",
+    "member-status": {
+      "ACTIVE": "Active",
+      "INACTIVE": "Inactive",
+      "BLOCKED": "Blocked",
+      "NONE": "None",
+      "PENDING": "Pending",
+      "REJECTED": "Rejected",
+      "EXPIRED": "Expired",
+      "ACCEPTED": "Accepted"
+    },
+    "success-reject-family": "Invitation successfully rejected. If you change your mind, ask the family head to resend the invitation.",
+    "success-join-family": "Successfully joined family {{arg1}}. You can change the active family on the dashboard.",
+    "success-register": "You successfully joined family {{arg1}}. Please go to the login page and enter your email to get the login link.",
+    "success-register-general": "Registration successful!",
+    "manage-access": "Manage Access",
+    "reinvite": "Reinvite",
+    "delete-member": "Delete Member"
   },
   "notFound": {
     "title": "Page not found",
@@ -72,14 +93,16 @@
       "SUPER_ADMIN": "Super Admin",
       "ADMIN": "Admin",
       "MEMBER": "Member"
-    }
+    },
+    "go-to-login": "Go to login",
+    "go-to-dashboard": "Go to dashboard"
   },
   "auth": {
     "welcome": "Welcome",
     "login-with-email": "Login with email",
     "login-with-email-description": "Login with email using Magic Link",
     "magic-link-sent": "Magic link sent!",
-    "check-your-email": "Check your email at <strong><em>{{arg1}}</em></strong> to get login link",
+    "check-your-email": "Check your email at <strong> {{arg1}}</em></strong> to get login link",
     "resend-in": "Don't receive email? Recheck your input email and Resend in",
     "send-magic-link": "Send Magic Link",
     "email": "Email",
@@ -108,7 +131,13 @@
     "familyImage": "Family Image",
     "importantNumbers": "Important Numbers",
     "title": "Title",
-    "value": "Value"
+    "value": "Value",
+    "phoneNumber": "Phone Number",
+    "name": "Name",
+    "email": "Email",
+    "image": "Image",
+    "role": "Role",
+    "dateOfBirth": "Date of Birth"
   },
   "error": {
     "general": "An error occurred, please try again later.",
@@ -118,10 +147,17 @@
     "length": "{{field}} must be {{arg1}} characters",
     "regex": "{{field}} format is invalid{{arg1}}",
     "email": "Invalid email format",
+    "enum": "{{field}} must be on of {{arg1}}",
+    "url": "{{field}} has invalid URL format",
+    "isoTimestamp": "{{field}} has invalid date time format",
     "422": "There is a problem with data you submitted.",
     "404": "Data not found",
     "404-family-not-found": "Family not found",
-    "400-invalid-email": "Email provider <strong>{{arg1}}</strong> is not in allowed list, please use another email provider.",
-    "400-already-created-1-family": "TBD"
+    "400-already-created-1-family": "TBD",
+    "400-invalid-email-provider": "Email provider <strong>{{arg1}}</strong> is not in allowed list, please use another email provider.",
+    "400-email-already-invited": "Email <strong>{{arg1}}</strong> has already been invited to this family.",
+    "400-token-expired": "Token is invalid or expired. Request the invitation again to your family head.",
+    "400-invalid-token": "Token is invalid or expired. Request the invitation again to your family head.",
+    "400-family-member-not-found": "Family not found"
   }
 }

@@ -4,7 +4,6 @@ import { ApiError } from '@/types/api';
 
 export const queryConfig = {
   queries: {
-    refetchOnWindowFocus: false,
     retry: 2,
     staleTime: 1000 * 60,
   },

@@ -177,5 +177,3 @@ export function LoginForm() {
     </div>
   );
 }
-
-// "cookie": "lang=en; sidebar_state=true",

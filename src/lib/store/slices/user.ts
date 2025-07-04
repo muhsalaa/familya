@@ -80,7 +80,7 @@ export const createUserSlice: SliceType<UserSlice> = (set) => ({
       postalCode: userData.family?.postalCode || '',
       activeFamilyId: userData.activeFamilyId || '',
       family: userData.family || null,
-      isFamilyHead: [UserRole.FATHER, UserRole.SUPER_ADMIN].includes(
+      isFamilyHead: [UserRole.FATHER].includes(
         userData.familyMembers?.find(
           (member) => member.familyId === userData.activeFamilyId,
         )?.role as UserRole,
