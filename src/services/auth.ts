@@ -3,7 +3,11 @@ import { auth } from "@/lib/auth";
 import { findUserRole } from "./user";
 import { decode, verify } from "hono/jwt";
 import { createUser, getUserByEmail } from "@/repository/user";
-import { updateFamilyMember } from "@/repository/family-member";
+import {
+  getFamilyMemberById,
+  updateFamilyMember,
+} from "@/repository/family-member";
+import { getFamily } from "@/repository/family";
 import { InvitationStatus, MemberStatus } from "@/entity/family-member";
 
 export const authService = (c: Context) => auth.handler(c.req.raw);
@@ -34,16 +38,30 @@ export const registerUserToFamily = async ({
       familyMemberId: string;
     };
 
+    const family = await getFamily(decoded.familyId);
+
     if (!acceptance) {
       await updateFamilyMember(decoded.familyMemberId, {
         invitationStatus: InvitationStatus.REJECTED,
         invitationExpiry: undefined,
       });
 
-      return "SUCCESS_REJECT_FAMILY";
+      return {
+        status: "SUCCESS_REJECT_FAMILY",
+        familyName: family?.familyName || "",
+      };
     }
 
     const { email, familyId, familyMemberId } = decoded;
+
+    const familyMember = await getFamilyMemberById(familyMemberId);
+
+    if (
+      !familyMember ||
+      familyMember.invitationStatus !== InvitationStatus.PENDING
+    ) {
+      throw new Error("FAMILY_MEMBER_NOT_FOUND");
+    }
 
     const user = await getUserByEmail(email);
 
@@ -54,7 +72,10 @@ export const registerUserToFamily = async ({
         invitationExpiry: undefined,
       });
 
-      return "SUCCESS_JOIN_FAMILY";
+      return {
+        status: "SUCCESS_JOIN_FAMILY",
+        familyName: family?.familyName || "",
+      };
     } else {
       await createUser({
         email,
@@ -70,7 +91,10 @@ export const registerUserToFamily = async ({
         memberStatus: MemberStatus.ACTIVE,
       });
 
-      return "SUCCESS_REGISTER";
+      return {
+        status: "SUCCESS_REGISTER",
+        familyName: family?.familyName || "",
+      };
     }
   } catch (error) {
     if (error instanceof Error) {

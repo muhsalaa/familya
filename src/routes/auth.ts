@@ -29,9 +29,7 @@ authRoutes.on("POST", "/register", async (c) => {
     return c.json(
       generateSuccessResponse({
         message: "register family success",
-        data: {
-          successStatus: result,
-        },
+        data: result,
       }),
       statusCode.success
     );
@@ -39,25 +37,27 @@ authRoutes.on("POST", "/register", async (c) => {
     console.error(error);
 
     if (error instanceof Error) {
+      let messageCode = "";
+
       if (error.message === "TOKEN_EXPIRED") {
-        return c.json(
-          generateErrorResponse({
-            code: statusCode.badRequest,
-            messageCode: `${statusCode.badRequest}-token-expired`,
-          }),
-          statusCode.badRequest
-        );
+        messageCode = `${statusCode.badRequest}-token-expired`;
       }
 
       if (error.message === "INVALID_TOKEN") {
-        return c.json(
-          generateErrorResponse({
-            code: statusCode.badRequest,
-            messageCode: `${statusCode.badRequest}-invalid-token`,
-          }),
-          statusCode.badRequest
-        );
+        messageCode = `${statusCode.badRequest}-invalid-token`;
       }
+
+      if (error.message === "FAMILY_MEMBER_NOT_FOUND") {
+        messageCode = `${statusCode.badRequest}-family-member-not-found`;
+      }
+
+      return c.json(
+        generateErrorResponse({
+          code: statusCode.badRequest,
+          messageCode,
+        }),
+        statusCode.badRequest
+      );
     }
 
     return c.json(

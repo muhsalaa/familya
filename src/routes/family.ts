@@ -13,6 +13,7 @@ import { createNewFamily, updateFamilyData } from "@/services/family";
 import {
   createFamilyMember,
   createFamilyMemberInvitation,
+  deleteFamilyMember,
   getFamilyMembersByFamilyId,
   reinviteFamilyMember,
 } from "@/services/family-member";
@@ -416,6 +417,67 @@ familyRoutes.put("/members/reinvite/:id", async (c) => {
         );
       }
     }
+
+    return c.json(
+      generateErrorResponse({
+        code: statusCode.internalError,
+      }),
+      statusCode.internalError
+    );
+  }
+});
+
+familyRoutes.delete("/members/:id", async (c) => {
+  const session = c.get("session");
+
+  /**
+   * AUTHORIZATION
+   */
+
+  // check if user has active family
+  const data = await getUserFamilyIds(session.userId);
+
+  if (!data?.activeFamilyId) {
+    return c.json(
+      generateErrorResponse({
+        code: statusCode.notFound,
+        messageCode: `${statusCode.notFound}-family-not-found`,
+        fatal: true,
+      }),
+      statusCode.notFound
+    );
+  }
+
+  const familyId = data.activeFamilyId;
+
+  // check if user is father of the family
+  const authorized = await authorizeUser({
+    roles: [MemberRole.FATHER],
+    familyId,
+    userId: session.userId,
+  });
+
+  if (!authorized) {
+    return c.json(
+      generateErrorResponse({
+        code: statusCode.forbidden,
+      }),
+      statusCode.forbidden
+    );
+  }
+
+  const familyMemberId = c.req.param("id");
+
+  try {
+    await deleteFamilyMember(familyMemberId);
+    return c.json(
+      generateSuccessResponse({
+        message: "Family member deleted successfully",
+      }),
+      statusCode.success
+    );
+  } catch (error) {
+    console.error(error);
 
     return c.json(
       generateErrorResponse({

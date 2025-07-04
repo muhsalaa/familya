@@ -56,3 +56,9 @@ export const getFamilyMemberById = async (familyMemberId: string) => {
     where: eq(familyMember.id, familyMemberId),
   });
 };
+
+export const deleteFamilyMemberById = async (familyMemberId: string) => {
+  return await db
+    .delete(familyMember)
+    .where(eq(familyMember.id, familyMemberId));
+};

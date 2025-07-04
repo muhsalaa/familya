@@ -6,6 +6,7 @@ import {
 
 import {
   createFamilyMember as _createFamilyMember,
+  deleteFamilyMemberById,
   getFamilyMemberById,
   getFamilyMembers,
   updateFamilyMember,
@@ -54,8 +55,7 @@ export const createFamilyMemberInvitation = async (
   }
 
   // create family member
-  // const exp = Math.floor(Date.now() / 1000) + 2 * 24 * 60 * 60;
-  const exp = Math.floor(Date.now() / 1000); // simulate expired token
+  const exp = Math.floor(Date.now() / 1000) + 2 * 24 * 60 * 60;
   const familyMember = await _createFamilyMember({
     familyId,
     name: memberData.name,
@@ -118,4 +118,8 @@ export const reinviteFamilyMember = async (
     invitationExpiry: new Date(exp * 1000),
     reinviteCount: familyMember.reinviteCount + 1,
   });
+};
+
+export const deleteFamilyMember = async (familyMemberId: string) => {
+  await deleteFamilyMemberById(familyMemberId);
 };
