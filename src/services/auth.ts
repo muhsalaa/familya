@@ -103,7 +103,6 @@ export const registerUserToFamily = async ({
         const { payload } = decode(token);
         await updateFamilyMember(payload?.familyMemberId as string, {
           invitationStatus: InvitationStatus.EXPIRED,
-          invitationExpiry: undefined,
         });
         throw new Error("TOKEN_EXPIRED");
       }

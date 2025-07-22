@@ -100,6 +100,16 @@ export const reinviteFamilyMember = async (
     throw new Error("REINVITE_LIMIT_REACHED");
   }
 
+  if (
+    familyMember.invitationStatus === InvitationStatus.EXPIRED ||
+    familyMember.invitationStatus === InvitationStatus.ACCEPTED ||
+    familyMember.invitationExpiry
+      ? new Date(familyMember.invitationExpiry as Date) < new Date()
+      : false
+  ) {
+    throw new Error("FAMILY_MEMBER_NOT_PENDING");
+  }
+
   // get family name
   const family = await getFamily(familyId);
 

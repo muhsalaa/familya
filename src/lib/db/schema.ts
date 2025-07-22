@@ -160,9 +160,9 @@ export const familyMember = pgTable("family_member", {
   name: text("name"),
   memberStatus: memberStatusEnum("member_status").notNull().default("ACTIVE"),
   phoneNumber: text("phone_number"),
-  invitationExpiry: timestamp("invitation_expiry")
-    .default(sql`now() + interval '2 days'`)
-    .notNull(),
+  invitationExpiry: timestamp("invitation_expiry").default(
+    sql`now() + interval '2 days'`
+  ),
   createdAt: timestamp("created_at").notNull().defaultNow(),
   updatedAt: timestamp("updated_at").notNull().defaultNow(),
 });

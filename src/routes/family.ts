@@ -416,6 +416,16 @@ familyRoutes.put("/members/reinvite/:id", async (c) => {
           statusCode.badRequest
         );
       }
+
+      if (error.message === "FAMILY_MEMBER_NOT_PENDING") {
+        return c.json(
+          generateErrorResponse({
+            code: statusCode.badRequest,
+            messageCode: `${statusCode.badRequest}-family-member-not-pending`,
+          }),
+          statusCode.badRequest
+        );
+      }
     }
 
     return c.json(
