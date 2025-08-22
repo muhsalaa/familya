@@ -35,6 +35,7 @@ export interface IFamilyMember {
   dateOfBirth?: Date | string;
   role: UserRole;
   memberStatus: MemberStatus;
+  reinviteCount: number;
   user?: IUser;
   invitationStatus?: InvitationStatus;
   invitationEmail?: string; // Email used for invitation

@@ -1,13 +1,18 @@
+import { TFunction } from 'i18next';
 import {
   ArrowsUpFromLine,
   Edit,
+  Loader,
+  Mail,
   MoreHorizontal,
   Trash2,
+  User,
   UserRoundPen,
 } from 'lucide-react';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
+import { toast } from 'sonner';
 
 import { AppContentLoader } from '@/components/common/app-loader';
 import {
@@ -35,6 +40,7 @@ import {
 import { paths } from '@/config/paths';
 import { roleName } from '@/config/settings';
 import { useGetFamilyMembers } from '@/features/family/api/get-family-members';
+import { useUpdateMemberInvitation } from '@/features/family/api/update-member-invitation';
 import { useStore } from '@/lib/store';
 import { InvitationStatus, UserRole } from '@/types/api';
 
@@ -48,10 +54,15 @@ const userStatusVariant = {
   EXPIRED: 'bg-destructive text-white',
 };
 
+const maxReinviteAttempt = 2;
+
 export const FamilyMemberList = () => {
   const { t } = useTranslation();
 
-  // const [open, setOpen] = React.useState(false);
+  const [open, setOpen] = React.useState(false);
+
+  const actionRef = React.useRef(() => {});
+  const actionDescriptionRef = React.useRef('mantap sekali bossss');
 
   const activeFamilyId = useStore((state) => state.activeFamilyId);
   const roleConfig = useStore((state) => state.roleConfig);
@@ -60,10 +71,34 @@ export const FamilyMemberList = () => {
   const { data: response, isLoading } = useGetFamilyMembers({
     familyId: activeFamilyId,
   });
+  const { mutate: updateMemberInvitation, isPending: isUpdatePending } =
+    useUpdateMemberInvitation({
+      onSuccess: () => {
+        setOpen(false);
+        toast.success(t('family.success-reinvite-family'));
+      },
+    });
 
-  const handleReinvite = (e: React.MouseEvent) => {
-    e.preventDefault();
-    // setOpen(true);
+  const handleReinvite = () => {
+    updateMemberInvitation(activeFamilyId);
+  };
+
+  const handleDelete = () => {
+    console.log('delete');
+  };
+
+  const toggleDialog = (type: 'reinvite' | 'delete', id: string) => {
+    actionDescriptionRef.current =
+      type === 'reinvite'
+        ? t('family.reinvite-desc', {
+            arg1:
+              maxReinviteAttempt -
+              (response?.data?.find((member) => member.id === id)
+                ?.reinviteCount || 0),
+          })
+        : t('family.delete-member-desc');
+    actionRef.current = type === 'reinvite' ? handleReinvite : handleDelete;
+    setOpen(!open);
   };
 
   if (isLoading) {
@@ -74,7 +109,7 @@ export const FamilyMemberList = () => {
     <>
       <Card>
         <CardHeader>
-          <CardTitle>Daftar Anggota</CardTitle>
+          <CardTitle>{t('family.member-list')}</CardTitle>
         </CardHeader>
         <CardContent>
           <ul className="space-y-4">
@@ -119,18 +154,26 @@ export const FamilyMemberList = () => {
                         userStatusVariant[
                           (member.invitationStatus !== InvitationStatus.ACCEPTED
                             ? member.invitationStatus
-                            : member.memberStatus) as keyof typeof userStatusVariant
+                            : member.invitationExpiry &&
+                                new Date(member.invitationExpiry) < new Date()
+                              ? InvitationStatus.EXPIRED
+                              : member.memberStatus) as keyof typeof userStatusVariant
                         ]
                       }
                     >
+                      {member.invitationStatus !== InvitationStatus.ACCEPTED ? (
+                        <Mail />
+                      ) : (
+                        <User />
+                      )}
                       {member.invitationStatus !== InvitationStatus.ACCEPTED
                         ? t(`family.member-status.${member.invitationStatus}`)
                         : t(`family.member-status.${member.memberStatus}`)}
                     </Badge>
                   </div>{' '}
                   {member.role !== UserRole.FATHER && isFamilyHead && (
-                    <AlertDialog>
-                      <DropdownMenu>
+                    <AlertDialog open={open}>
+                      <DropdownMenu modal={false}>
                         <DropdownMenuTrigger asChild>
                           <Button variant="ghost" className="h-5 w-4 p-0">
                             <span className="sr-only">Open menu</span>
@@ -152,38 +195,34 @@ export const FamilyMemberList = () => {
                             InvitationStatus.REJECTED ||
                             (member.invitationStatus ===
                               InvitationStatus.EXPIRED && (
-                              <DropdownMenuItem asChild>
-                                <AlertDialogTrigger className="w-full">
-                                  <ArrowsUpFromLine /> Reinvite
-                                </AlertDialogTrigger>
-                              </DropdownMenuItem>
+                              <AlertDialogTrigger asChild>
+                                <DropdownMenuItem
+                                  onClick={() =>
+                                    toggleDialog('reinvite', member.id)
+                                  }
+                                >
+                                  <ArrowsUpFromLine /> {t('family.reinvite')}
+                                </DropdownMenuItem>
+                              </AlertDialogTrigger>
                             ))}
                           <DropdownMenuSeparator />
-                          <DropdownMenuItem asChild variant="destructive">
-                            <AlertDialogTrigger className="w-full">
+                          <AlertDialogTrigger asChild>
+                            <DropdownMenuItem
+                              onClick={() => toggleDialog('delete', member.id)}
+                              variant="destructive"
+                            >
                               <Trash2 /> {t('family.delete-member')}
-                            </AlertDialogTrigger>
-                          </DropdownMenuItem>
+                            </DropdownMenuItem>
+                          </AlertDialogTrigger>
                         </DropdownMenuContent>
                       </DropdownMenu>
-                      <AlertDialogContent>
-                        <AlertDialogHeader>
-                          <AlertDialogTitle>
-                            Are you absolutely sure?
-                          </AlertDialogTitle>
-                          <AlertDialogDescription>
-                            This action cannot be undone. This will permanently
-                            delete your account and remove your data from our
-                            servers.
-                          </AlertDialogDescription>
-                        </AlertDialogHeader>
-                        <AlertDialogFooter>
-                          <AlertDialogCancel>Cancel</AlertDialogCancel>
-                          <AlertDialogAction onClick={handleReinvite}>
-                            Continue
-                          </AlertDialogAction>
-                        </AlertDialogFooter>
-                      </AlertDialogContent>
+                      <DialogContent
+                        t={t}
+                        isLoading={isUpdatePending}
+                        action={actionRef.current}
+                        desc={actionDescriptionRef.current}
+                        cancel={() => setOpen(false)}
+                      />
                     </AlertDialog>
                   )}
                 </div>
@@ -193,5 +232,39 @@ export const FamilyMemberList = () => {
         </CardContent>
       </Card>
     </>
+  );
+};
+
+const DialogContent = ({
+  t,
+  isLoading,
+  action,
+  desc,
+  cancel,
+}: {
+  t: TFunction<'translation', undefined>;
+  isLoading: boolean;
+  action: () => void;
+  desc: string;
+  cancel: () => void;
+}) => {
+  return (
+    <AlertDialogContent>
+      <AlertDialogHeader>
+        <AlertDialogTitle>
+          {t('general.are-you-absolutely-sure')}
+        </AlertDialogTitle>
+        <AlertDialogDescription>{desc}</AlertDialogDescription>
+      </AlertDialogHeader>
+      <AlertDialogFooter>
+        <AlertDialogCancel onClick={cancel}>
+          {t('general.cancel')}
+        </AlertDialogCancel>
+        <AlertDialogAction onClick={action} disabled={isLoading}>
+          {isLoading && <Loader className="h-4 w-4 animate-spin" />}{' '}
+          {t('general.continue')}
+        </AlertDialogAction>
+      </AlertDialogFooter>
+    </AlertDialogContent>
   );
 };

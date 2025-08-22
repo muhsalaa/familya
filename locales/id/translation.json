@@ -42,9 +42,12 @@
     "success-join-family": "Berhasil bergabung bersama keluarga {{arg1}}. Kamu dapat mengganti keluraga aktif di beranda",
     "success-register": "Kamu berhasil bergabung dengan keluarga {{arg1}}. Silahkan menuju ke halaman masuk dan masukkan emailmu untuk mendapatkan link masuk.",
     "success-register-general": "Pendaftaran berhasil!",
+    "success-reinvite-family": "Berhasil mengirim undangan ulang",
     "manage-access": "Kelola Akses",
     "reinvite": "Undang ulang",
-    "delete-member": "Hapus Anggota"
+    "delete-member": "Hapus Anggota",
+    "member-list": "Daftar Anggota",
+    "reinvite-desc": "Kamu memiliki {{arg1}} kesempatan lagi untuk mengirim undangan ulang. Jika kesempatan habis, kamu perlu menghapus anggota ini dahulu sebelum mengirim undangan ulang lagi."
   },
   "notFound": {
     "title": "Halaman tidak ditemukan",
@@ -95,7 +98,10 @@
       "MEMBER": "Anggota"
     },
     "go-to-login": "Menuju ke halaman masuk",
-    "go-to-dashboard": "Menuju ke beranda"
+    "go-to-dashboard": "Menuju ke beranda",
+    "are-you-absolutely-sure": "Apakah kamu yakin?",
+    "cancel": "Batal",
+    "continue": "Lanjutkan"
   },
   "auth": {
     "welcome": "Selamat datang",

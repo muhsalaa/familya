@@ -28,6 +28,7 @@ export const FamilyMemberEdit = () => {
     <div>
       FamilyMemberEdit {id}{' '}
       <div className="mt-10">
+        {new Date(member.invitationExpiry) < new Date() && <div>Expired</div>}
         <pre>{JSON.stringify(member, null, 2)}</pre>
       </div>
     </div>

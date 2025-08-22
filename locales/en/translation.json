@@ -42,9 +42,12 @@
     "success-join-family": "Successfully joined family {{arg1}}. You can change the active family on the dashboard.",
     "success-register": "You successfully joined family {{arg1}}. Please go to the login page and enter your email to get the login link.",
     "success-register-general": "Registration successful!",
+    "success-reinvite-family": "Reinvite successfully sent",
     "manage-access": "Manage Access",
     "reinvite": "Reinvite",
-    "delete-member": "Delete Member"
+    "delete-member": "Delete Member",
+    "member-list": "Member List",
+    "reinvite-desc": "You have {{arg1}} attempts left to invite again. If the attempt is 0, you must delete this member first before inviting again."
   },
   "notFound": {
     "title": "Page not found",
@@ -95,7 +98,10 @@
       "MEMBER": "Member"
     },
     "go-to-login": "Go to login",
-    "go-to-dashboard": "Go to dashboard"
+    "go-to-dashboard": "Go to dashboard",
+    "are-you-absolutely-sure": "Are you absolutely sure?",
+    "cancel": "Cancel",
+    "continue": "Continue"
   },
   "auth": {
     "welcome": "Welcome",
