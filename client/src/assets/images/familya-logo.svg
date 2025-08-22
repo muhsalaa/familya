@@ -1,0 +1,12 @@
+<svg width="1000" height="1000" viewBox="0 0 1000 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="599.999" y="600" width="200" height="200" transform="rotate(-180 599.999 600)" fill="currentColor"/>
+<rect x="200" y="200" width="200" height="200" transform="rotate(-180 200 200)" fill="#149954"/>
+<rect x="799.999" y="800" width="200" height="200" transform="rotate(-180 799.999 800)" fill="currentColor"/>
+<rect x="999.999" y="1000" width="200" height="200" transform="rotate(-180 999.999 1000)" fill="#E4312B"/>
+<rect x="1000" y="600" width="200" height="400" transform="rotate(-180 1000 600)" fill="currentColor"/>
+<rect x="1000" width="200" height="400" transform="rotate(90 1000 0)" fill="currentColor"/>
+<rect x="600" width="200" height="400" transform="rotate(90 600 0)" fill="currentColor"/>
+<rect x="200" y="600" width="200" height="400" transform="rotate(-180 200 600)" fill="currentColor"/>
+<rect x="200" y="1000" width="200" height="400" transform="rotate(-180 200 1000)" fill="currentColor"/>
+<rect x="600" y="800" width="200" height="400" transform="rotate(90 600 800)" fill="currentColor"/>
+</svg>
