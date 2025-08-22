@@ -14,6 +14,7 @@ import {
 import type { FamilyMemberInputData } from "@/schema/family";
 import { getFamily } from "@/repository/family";
 import { sendInvitationEmail } from "@/helpers/email";
+import { APP_CONSTANTS } from "@/configs/constants";
 
 export const createFamilyMember = async (data: Partial<FamilyMember>) => {
   await _createFamilyMember({
@@ -41,9 +42,7 @@ export const createFamilyMemberInvitation = async (
     (member) => member.invitationStatus === InvitationStatus.PENDING
   ).length;
 
-  const MAX_PENDING_INVITATIONS = 4;
-
-  if (pendingInvitationsCount >= MAX_PENDING_INVITATIONS) {
+  if (pendingInvitationsCount >= APP_CONSTANTS.MAX_PENDING_INVITATIONS) {
     throw new Error("FAMILY_MEMBER_INVITATION_LIMIT_REACHED");
   }
 
@@ -55,7 +54,7 @@ export const createFamilyMemberInvitation = async (
   }
 
   // create family member
-  const exp = Math.floor(Date.now() / 1000) + 2 * 24 * 60 * 60;
+  const exp = Math.floor(Date.now() / 1000) + APP_CONSTANTS.INVITATION_EXPIRY_HOURS * 60 * 60;
   const familyMember = await _createFamilyMember({
     familyId,
     name: memberData.name,
@@ -88,7 +87,7 @@ export const reinviteFamilyMember = async (
   lang: "id" | "en",
   familyMemberId: string
 ) => {
-  const exp = Math.floor(Date.now() / 1000) + 2 * 24 * 60 * 60;
+  const exp = Math.floor(Date.now() / 1000) + APP_CONSTANTS.INVITATION_EXPIRY_HOURS * 60 * 60;
 
   const familyMember = await getFamilyMemberById(familyMemberId);
 
@@ -96,7 +95,7 @@ export const reinviteFamilyMember = async (
     throw new Error("FAMILY_MEMBER_NOT_FOUND");
   }
 
-  if (familyMember.reinviteCount >= 2) {
+  if (familyMember.reinviteCount >= APP_CONSTANTS.MAX_REINVITE_COUNT) {
     throw new Error("REINVITE_LIMIT_REACHED");
   }
 

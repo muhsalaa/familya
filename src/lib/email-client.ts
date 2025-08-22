@@ -1,4 +1,5 @@
 import { Resend } from "resend";
+import { APP_CONSTANTS } from "@/configs/constants";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -12,7 +13,7 @@ const sendEmail = ({
   html: string;
 }) =>
   resend.emails.send({
-    from: "Familya <auth@mail.lorongwaktu.xyz>",
+    from: APP_CONSTANTS.EMAIL_FROM,
     to,
     subject,
     html,

@@ -16,50 +16,51 @@ import {
   url,
 } from "valibot";
 import { MemberRole } from "@/entity/family-member";
+import { APP_CONSTANTS } from "@/configs/constants";
 
 export const FamilyMemberInputSchema = object({
-  name: pipe(string(), minLength(1), maxLength(120)),
+  name: pipe(string(), minLength(APP_CONSTANTS.VALIDATION_LIMITS.NAME_MIN_LENGTH), maxLength(APP_CONSTANTS.VALIDATION_LIMITS.NAME_MAX_LENGTH)),
   email: pipe(string(), email()),
   role: enum_(MemberRole),
   phoneNumber: pipe(
     string(),
-    minLength(9),
-    maxLength(15),
-    regex(/^628\d{6,12}$/)
+    minLength(APP_CONSTANTS.VALIDATION_LIMITS.PHONE_MIN_LENGTH),
+    maxLength(APP_CONSTANTS.VALIDATION_LIMITS.PHONE_MAX_LENGTH),
+    regex(APP_CONSTANTS.PHONE_REGEX)
   ),
-  image: union([pipe(string(), url(), maxLength(2500)), literal("")]),
+  image: union([pipe(string(), url(), maxLength(APP_CONSTANTS.VALIDATION_LIMITS.URL_MAX_LENGTH)), literal("")]),
   dateOfBirth: pipe(string(), isoTimestamp()),
 });
 
 export const FamilyInputSchema = object({
-  familyName: pipe(string(), minLength(1), maxLength(120)),
-  familyVision: pipe(string(), maxLength(500)),
-  familyMission: pipe(string(), maxLength(20000)),
-  homeAddress: pipe(string(), maxLength(500)),
-  postalCode: union([pipe(string(), length(5), regex(/^\d+$/)), literal("")]),
-  familyImage: pipe(string(), url(), maxLength(2500)),
+  familyName: pipe(string(), minLength(APP_CONSTANTS.VALIDATION_LIMITS.NAME_MIN_LENGTH), maxLength(APP_CONSTANTS.VALIDATION_LIMITS.NAME_MAX_LENGTH)),
+  familyVision: pipe(string(), maxLength(APP_CONSTANTS.VALIDATION_LIMITS.VISION_MAX_LENGTH)),
+  familyMission: pipe(string(), maxLength(APP_CONSTANTS.VALIDATION_LIMITS.MISSION_MAX_LENGTH)),
+  homeAddress: pipe(string(), maxLength(APP_CONSTANTS.VALIDATION_LIMITS.ADDRESS_MAX_LENGTH)),
+  postalCode: union([pipe(string(), length(APP_CONSTANTS.VALIDATION_LIMITS.POSTAL_CODE_LENGTH), regex(APP_CONSTANTS.POSTAL_CODE_REGEX)), literal("")]),
+  familyImage: pipe(string(), url(), maxLength(APP_CONSTANTS.VALIDATION_LIMITS.URL_MAX_LENGTH)),
   importantNumbers: pipe(
     array(
       object({
-        title: pipe(string(), minLength(1), maxLength(120)),
+        title: pipe(string(), minLength(APP_CONSTANTS.VALIDATION_LIMITS.NAME_MIN_LENGTH), maxLength(APP_CONSTANTS.VALIDATION_LIMITS.IMPORTANT_NUMBER_TITLE_MAX_LENGTH)),
         value: pipe(
           string(),
           regex(/^[^<>&'"]*$/),
-          minLength(1),
-          maxLength(200)
+          minLength(APP_CONSTANTS.VALIDATION_LIMITS.NAME_MIN_LENGTH),
+          maxLength(APP_CONSTANTS.VALIDATION_LIMITS.IMPORTANT_NUMBER_DESC_MAX_LENGTH)
         ),
       })
     ),
-    maxLength(12)
+    maxLength(APP_CONSTANTS.VALIDATION_LIMITS.IMPORTANT_NUMBERS_MAX_COUNT)
   ),
 });
 
 export const InitialFamilyInputSchema = object({
-  familyHeadName: pipe(string(), minLength(1), maxLength(120)),
-  familyName: pipe(string(), minLength(1), maxLength(120)),
-  homeAddress: pipe(string(), maxLength(500)),
-  postalCode: union([pipe(string(), length(5), regex(/^\d+$/)), literal("")]),
-  familyImage: pipe(string(), url(), maxLength(1000)),
+  familyHeadName: pipe(string(), minLength(APP_CONSTANTS.VALIDATION_LIMITS.NAME_MIN_LENGTH), maxLength(APP_CONSTANTS.VALIDATION_LIMITS.NAME_MAX_LENGTH)),
+  familyName: pipe(string(), minLength(APP_CONSTANTS.VALIDATION_LIMITS.NAME_MIN_LENGTH), maxLength(APP_CONSTANTS.VALIDATION_LIMITS.NAME_MAX_LENGTH)),
+  homeAddress: pipe(string(), maxLength(APP_CONSTANTS.VALIDATION_LIMITS.ADDRESS_MAX_LENGTH)),
+  postalCode: union([pipe(string(), length(APP_CONSTANTS.VALIDATION_LIMITS.POSTAL_CODE_LENGTH), regex(APP_CONSTANTS.POSTAL_CODE_REGEX)), literal("")]),
+  familyImage: pipe(string(), url(), maxLength(APP_CONSTANTS.VALIDATION_LIMITS.URL_MAX_LENGTH)),
 });
 
 export type FamilyMemberInputData = InferOutput<typeof FamilyMemberInputSchema>;

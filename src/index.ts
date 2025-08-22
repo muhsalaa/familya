@@ -7,6 +7,7 @@ import { languageMiddleware } from "@/middleware/language";
 import { authRoutes } from "@/routes/auth";
 import { familyRoutes } from "@/routes/family";
 import { userRoutes } from "@/routes/user";
+import { APP_CONSTANTS } from "@/configs/constants";
 
 const appBase = new Hono<{
 	Variables: {
@@ -22,7 +23,7 @@ appBase.get("/", (c) => {
 	return c.text(randomString);
 });
 
-const app = appBase.basePath("/api");
+const app = appBase.basePath(APP_CONSTANTS.API_BASE_PATH);
 
 // middleware
 app.use("*", corsMiddleware);

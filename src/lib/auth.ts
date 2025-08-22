@@ -9,6 +9,7 @@ import { sendEmail } from "./email-client";
 import { translateManually } from "@/utils/language";
 import { checkEmailProvider } from "@/helpers/email";
 import { statusCode } from "@/configs/reqres";
+import { APP_CONSTANTS } from "@/configs/constants";
 
 // auth.$context.then((ctx) => {
 //   console.log(ctx);
@@ -48,8 +49,8 @@ export const auth = betterAuth({
     enabled: true,
     customRules: {
       "/sign-in/magic-link": {
-        window: 120,
-        max: 1,
+        window: APP_CONSTANTS.AUTH_RATE_LIMIT_WINDOW_SECONDS,
+        max: APP_CONSTANTS.AUTH_RATE_LIMIT_MAX_REQUESTS,
       },
     },
   },
@@ -60,7 +61,7 @@ export const auth = betterAuth({
         const cookiesMap = new Bun.CookieMap(cookieString || "");
         const lang = (cookiesMap.get("language") || "id") as "id" | "en";
 
-        if (email === "test@proton.me") {
+        if (email === APP_CONSTANTS.TEST_EMAIL) {
           return;
         }
 
@@ -87,7 +88,7 @@ export const auth = betterAuth({
         });
       },
       disableSignUp: false,
-      expiresIn: 600,
+      expiresIn: APP_CONSTANTS.AUTH_TOKEN_EXPIRY_SECONDS,
     }),
   ],
   hooks: {
