@@ -1,0 +1,44 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    environment:
+      - NODE_ENV=development
+      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/familya_db
+      - BETTER_AUTH_SECRET=hahahasdkjhadksfhjsjk
+      - CLIENT_BASE_URL=http://localhost:5173
+      - RESEND_API_KEY=re_gcoTnnZw_7125YcXKf3DNTTuFaTxvpaYU
+      - JWT_SECRET=kljkn212_kjdsdjfg23k_34jkg
+    volumes:
+      # link to local directory (current directory), so the files will mirror in the container
+      # this is useful to develop without need to rebuild the container
+      - .:/app
+      # useing container node modules instead of host machine to avoid conflict
+      - /app/node_modules
+    ports:
+      - "3000:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:17
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=familya_db
+    ports:
+      - "5432:5432"
+    volumes:
+      # using named volume postgress, and the data location inside container
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+# this is named volume, managed by docker. will not lost even the container is removed
+volumes:
+  postgres_data:
