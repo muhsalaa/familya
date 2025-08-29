@@ -1,0 +1,31 @@
+{
+  "name": "familya",
+  "description": "A monorepo for Familya project",
+  "version": "0.0.0",
+  "private": true,
+  "author": "Muhammad Salma",
+  "packageManager": "bun@1.2.21",
+  "scripts": {
+    "build": "turbo run build",
+    "build:client": "turbo build --filter=client",
+    "build:server": "turbo build --filter=server",
+    "dev": "turbo run dev",
+    "dev:client": "turbo dev --filter=client",
+    "dev:server": "turbo dev --filter=server",
+    "lint": "turbo run lint"
+  },
+  "workspaces": [
+    "./server",
+    "./client"
+  ],
+  "devDependencies": {
+    "bun-types": "latest",
+    "turbo": "^2.5.6"
+  },
+  "peerDependencies": {
+    "typescript": "^5.7.3"
+  },
+  "dependencies": {
+    "hono": "^4.9.4"
+  }
+}

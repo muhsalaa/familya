@@ -15,26 +15,28 @@ export function VerifyPage() {
   const [searchParams] = useSearchParams();
   const [error, setError] = React.useState(false);
 
+  const tokenRef = React.useRef<string | null>(null);
+
   const token = searchParams.get('token');
   const callbackURL = searchParams.get('callbackURL');
 
   React.useEffect(() => {
     const handleTokenVerification = async (token: string) => {
       const { error, data } = await verifyToken(token);
-
-      if (error?.status === 0) {
-        setError(true);
-      }
+      console.log({ data });
+      tokenRef.current = token;
 
       if (data) {
         session.refetch();
+      } else if (error?.status === 0) {
+        setError(true);
       }
     };
 
-    if (token && !session.data && !session.isPending) {
+    if (token && !session.data && !session.isPending && !tokenRef.current) {
       handleTokenVerification(token);
     }
-  }, [callbackURL, token, session]);
+  }, [token, session]);
 
   if (session.data) {
     return (
@@ -46,7 +48,7 @@ export function VerifyPage() {
     return <Navigate to={paths.auth.login.getHref()} replace />;
   }
 
-  if (error) {
+  if (error && !session.isPending) {
     return (
       <div className="flex h-screen items-center justify-center flex-col px-8">
         <div className="flex items-center gap-2 self-center mb-10">

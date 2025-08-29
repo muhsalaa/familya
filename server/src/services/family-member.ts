@@ -54,7 +54,9 @@ export const createFamilyMemberInvitation = async (
   }
 
   // create family member
-  const exp = Math.floor(Date.now() / 1000) + APP_CONSTANTS.INVITATION_EXPIRY_HOURS * 60 * 60;
+  const exp =
+    Math.floor(Date.now() / 1000) +
+    APP_CONSTANTS.INVITATION_EXPIRY_HOURS * 60 * 60;
   const familyMember = await _createFamilyMember({
     familyId,
     name: memberData.name,
@@ -74,7 +76,7 @@ export const createFamilyMemberInvitation = async (
   // send invitation
   await sendInvitationEmail({
     email: memberData.email,
-    familyMemberId: familyMember.id,
+    familyMemberId: familyMember?.id as string,
     familyName: family?.familyName || "",
     familyId,
     lang,
@@ -87,7 +89,9 @@ export const reinviteFamilyMember = async (
   lang: "id" | "en",
   familyMemberId: string
 ) => {
-  const exp = Math.floor(Date.now() / 1000) + APP_CONSTANTS.INVITATION_EXPIRY_HOURS * 60 * 60;
+  const exp =
+    Math.floor(Date.now() / 1000) +
+    APP_CONSTANTS.INVITATION_EXPIRY_HOURS * 60 * 60;
 
   const familyMember = await getFamilyMemberById(familyMemberId);
 

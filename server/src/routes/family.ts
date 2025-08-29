@@ -164,8 +164,9 @@ familyRoutes.post("/", async (c) => {
       familyHeadId: session.userId,
       ...rest,
     });
+    const familyId = family?.id as string;
     await createFamilyMember({
-      familyId: family.id,
+      familyId,
       userId: session.userId,
       role: MemberRole.FATHER,
       name: familyHeadName,
@@ -174,7 +175,7 @@ familyRoutes.post("/", async (c) => {
       invitationExpiry: undefined,
       invitationEmail: data?.email,
     });
-    await updateUserActiveFamilyId(session.userId, family.id);
+    await updateUserActiveFamilyId(session.userId, familyId);
 
     return c.json(
       generateSuccessResponse({

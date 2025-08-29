@@ -7,10 +7,10 @@ export const APP_CONSTANTS = {
   // Auth rate limiting
   AUTH_RATE_LIMIT_WINDOW_SECONDS: 120,
   AUTH_RATE_LIMIT_MAX_REQUESTS: 1,
-  AUTH_TOKEN_EXPIRY_SECONDS: 600,
+  AUTH_TOKEN_EXPIRY_SECONDS: 6000,
 
   // Email settings
-  EMAIL_FROM: "Familya <auth@mail.lorongwaktu.xyz>",
+  EMAIL_FROM: `Familya <auth@${process.env.MAIL_SENDER}>`,
 
   // Test email for development
   TEST_EMAIL: "test@proton.me",
