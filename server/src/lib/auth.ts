@@ -16,13 +16,10 @@ import { APP_CONSTANTS } from "@/configs/constants";
 // });
 
 export const auth = betterAuth({
+  appName: "Familya",
+  baseURL: devAndProd("http://localhost:3002", "https://api.familya.id"),
   trustedOrigins: devAndProd(
-    [
-      "http://localhost:3000",
-      "http://localhost:5173",
-      "http://localhost:4173",
-      "http://localhost:4000",
-    ],
+    ["http://localhost:5173"],
     ["https://rumah.familya.id"]
   ),
   advanced: {

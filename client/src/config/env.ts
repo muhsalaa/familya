@@ -3,7 +3,7 @@ import { string, object, optional, safeParse, flatten } from 'valibot';
 const createEnv = () => {
   const EnvSchema = object({
     API_URL: string(),
-    BETTER_AUTH_URL: optional(string(), 'http://localhost:3000'),
+    BETTER_AUTH_URL: optional(string(), 'https://localhost:3002'),
   });
 
   const envVars = Object.entries(import.meta.env).reduce<

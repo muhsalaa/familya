@@ -24,7 +24,6 @@ export function VerifyPage() {
     const handleTokenVerification = async (token: string) => {
       const { error, data } = await verifyToken(token);
       console.log({ data });
-      tokenRef.current = token;
 
       if (data) {
         session.refetch();
@@ -34,6 +33,7 @@ export function VerifyPage() {
     };
 
     if (token && !session.data && !session.isPending && !tokenRef.current) {
+      tokenRef.current = token;
       handleTokenVerification(token);
     }
   }, [token, session]);
